@@ -604,16 +604,17 @@
     100% { transform: translateY(105vh) rotate(360deg); }
   }
 
-  /* Phần chân trang (Footer) */
-  .chan-trang {
-    margin-top: 40px;
-    padding-top: 15px;
-    padding-bottom: 15px;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  /* Phần chân trang (Footer) làm lớn và rõ trên mọi màn hình */
+  .chan-trang,
+  footer.chan-trang {
+    max-width: 720px;
+    margin: 40px auto 16px auto;
+    padding: 16px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
     text-align: center;
-    font-size: 12px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.5);
+    font-size: clamp(14px, 3.8vw, 17px);
+    line-height: 1.65;
+    color: #e2e8f0;
   }
 </style>
 </head>
