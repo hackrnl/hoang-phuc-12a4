@@ -75,6 +75,98 @@
     }
   }
 
+  /* Bong bóng Zalo có nút X ở góc */
+  .bong-bong-zalo-wrap {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+    z-index: 950;
+    animation: hienViewMuot 0.28s ease;
+  }
+
+  .bong-bong-zalo-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    padding: 0;
+    border: 2px solid rgba(186, 230, 253, 0.8);
+    background: linear-gradient(145deg, #0ea5e9 0%, #0068ff 100%);
+    box-shadow:
+      0 10px 26px rgba(0, 104, 255, 0.45),
+      0 0 0 0 rgba(56, 189, 248, 0.5);
+    cursor: pointer;
+    animation: nhipBongBongZalo 2.4s ease-in-out infinite;
+    transition: transform 0.16s ease, filter 0.2s ease;
+  }
+
+  .bong-bong-zalo-btn:hover {
+    transform: scale(1.06);
+    filter: brightness(1.08);
+  }
+
+  .bong-bong-zalo-btn:active {
+    transform: scale(0.95);
+  }
+
+  .zalo-logo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #0068ff;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: -0.4px;
+    box-shadow: inset 0 -2px 0 rgba(0, 104, 255, 0.18);
+  }
+
+  .nut-x-bong-bong {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    background: rgba(15, 23, 42, 0.94);
+    color: #f8fafc;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: transform 0.14s ease, background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .nut-x-bong-bong:hover {
+    background: #ef4444;
+    border-color: #fca5a5;
+    color: #ffffff;
+    transform: scale(1.08);
+  }
+
+  @keyframes nhipBongBongZalo {
+    0%, 100% {
+      box-shadow:
+        0 10px 26px rgba(0, 104, 255, 0.45),
+        0 0 0 0 rgba(56, 189, 248, 0.45);
+    }
+    50% {
+      box-shadow:
+        0 12px 30px rgba(0, 104, 255, 0.6),
+        0 0 0 9px rgba(56, 189, 248, 0);
+    }
+  }
+
   /* Toast thông báo mượt */
   .toast-khung {
     position: fixed;
@@ -993,6 +1085,14 @@
 
 <div id="toast-thong-bao" class="toast-khung" role="status" aria-live="polite"></div>
 
+<!-- BONG BÓNG ZALO CÓ NÚT X ĐỂ TẮT BỎ -->
+<div id="bong-bong-zalo" class="bong-bong-zalo-wrap" aria-label="Bong bóng Zalo">
+  <button type="button" class="nut-x-bong-bong" aria-label="Tắt bong bóng Zalo" title="Tắt bong bóng Zalo" onclick="tatBongBongZalo(event)">&times;</button>
+  <button type="button" class="bong-bong-zalo-btn" aria-label="Mở trang Zalo của tôi" title="Mở trang Zalo của tôi" onclick="moTrangZaloTuBongBong()">
+    <span class="zalo-logo-badge">Zalo</span>
+  </button>
+</div>
+
 <!-- MENU DẤU 3 GẠCH Ở GÓC TRÊN BÊN PHẢI KHI ĐÃ ĐĂNG NHẬP -->
 <div id="thanh-tai-khoan" class="khu-vuc-menu-goc" style="display: none;">
   <span id="ten-tk-goc" class="ten-hien-thi"></span>
@@ -1005,6 +1105,7 @@
       <button type="button" class="muc-menu" onclick="chonChucNangMenu('bao-mat')">Bảo mật</button>
       <button type="button" id="muc-giam-sat-tk" class="muc-menu muc-admin" style="display: none;" onclick="chonChucNangMenu('giam-sat-tai-khoan')">Giám Sát Tài Khoản</button>
       <button type="button" class="muc-menu muc-ho-tro" onclick="moHoTro()">Hỗ trợ</button>
+      <button type="button" class="muc-menu muc-ho-tro" onclick="hienLaiBongBongZalo()">Hiện bong bóng Zalo</button>
       <button type="button" class="muc-menu muc-admin" onclick="chonChucNangMenu('danh-sach-admin')">Danh sách admin</button>
       <button type="button" class="muc-menu muc-dang-xuat" onclick="dangXuat()">Đăng xuất</button>
     </div>
@@ -1553,6 +1654,8 @@
     prefsKey: "tuy_chon_giao_dien_kc",
     notesKey: "ghi_chu_hoc_tap_12_kc",
     logsKey: "nhat_ky_admin_kc",
+    zaloBubbleHiddenKey: "an_bong_bong_zalo_kc",
+    zaloUrl: "https://zaloapp.com/qr/p/oz4qxnue3gb9?src=qr",
     supportUrl: "https://zaloapp.com/qr/p/oz4qxnue3gb9?src=qr",
     adminUsername: "PhucADMIN",
     adminPassword: "phuc2009.?",
@@ -1642,6 +1745,42 @@
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch (e) {}
+  }
+
+  function moTrangZaloTuBongBong() {
+    if (state.currentUser) capNhatHoatDongPhien();
+    window.open(CONFIG.zaloUrl, "_blank", "noopener,noreferrer");
+  }
+
+  function tatBongBongZalo(ev) {
+    if (ev) ev.stopPropagation();
+    const el = document.getElementById("bong-bong-zalo");
+    if (el) el.style.display = "none";
+    try {
+      localStorage.setItem(CONFIG.zaloBubbleHiddenKey, "1");
+    } catch (e) {}
+    hienToast("Đã tắt bong bóng Zalo", "ok");
+  }
+
+  function hienLaiBongBongZalo() {
+    dongMenu3Gach();
+    const el = document.getElementById("bong-bong-zalo");
+    if (el) el.style.display = "block";
+    try {
+      localStorage.removeItem(CONFIG.zaloBubbleHiddenKey);
+    } catch (e) {}
+    hienToast("Đã hiện lại bong bóng Zalo", "ok");
+  }
+
+  function khoiPhucTrangThaiBongBongZalo() {
+    let daAn = false;
+    try {
+      daAn = localStorage.getItem(CONFIG.zaloBubbleHiddenKey) === "1";
+    } catch (e) {}
+    const el = document.getElementById("bong-bong-zalo");
+    if (el) {
+      el.style.display = daAn ? "none" : "block";
+    }
   }
 
   function hienToast(msg, loai) {
@@ -3321,6 +3460,7 @@
     return false;
   }
 
+  khoiPhucTrangThaiBongBongZalo();
   apDungTuyChonGiaoDien();
   capNhatDemNguocTotNghiep();
   state.examCountdownTimer = setInterval(capNhatDemNguocTotNghiep, 30000);
