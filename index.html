@@ -117,6 +117,14 @@
     background-color: rgba(255, 255, 255, 0.2);
   }
 
+  /* Phóng to tiêu đề chính */
+  #tieu-de-chinh {
+    font-size: clamp(28px, 7.5vw, 40px);
+    line-height: 1.25;
+    margin-top: 4px;
+    margin-bottom: 10px;
+  }
+
   /* Hiệu ứng sấm sét màu đen cho chữ ADMINWEB khi đăng nhập PhucADMIN */
   .tieu-de-adminweb {
     display: inline-flex;
@@ -303,17 +311,17 @@
 
   /* 2 dòng lựa chọn Đăng Nhập / Đăng Ký */
   .danh-sach-lua-chon {
-    margin-bottom: 12px;
-    line-height: 1.8;
+    margin-bottom: 16px;
+    line-height: 2;
   }
 
   .nut-lua-chon {
     background: transparent;
     border: none;
     color: #00ffff;
-    font-size: 16px;
+    font-size: clamp(20px, 5.4vw, 26px);
     font-weight: bold;
-    padding: 2px 0;
+    padding: 6px 2px;
     cursor: pointer;
     text-decoration: underline;
   }
@@ -322,13 +330,51 @@
     color: #7dd3fc;
   }
 
+  /* Phóng to chữ và ô nhập trong form Đăng nhập / Đăng ký */
+  #form-dang-nhap h3,
+  #form-dang-ky h3 {
+    font-size: clamp(20px, 5.2vw, 25px);
+    margin-bottom: 12px;
+    color: #7dd3fc;
+  }
+
+  #form-dang-nhap label,
+  #form-dang-ky label {
+    font-size: clamp(16px, 4.3vw, 19px);
+    font-weight: bold;
+  }
+
+  #form-dang-nhap input[type="text"],
+  #form-dang-nhap input[type="password"],
+  #form-dang-ky input[type="text"],
+  #form-dang-ky input[type="password"] {
+    font-size: clamp(16px, 4.3vw, 18px);
+    padding: 9px 11px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  #form-dang-nhap input[type="submit"],
+  #form-dang-nhap button,
+  #form-dang-ky input[type="submit"],
+  #form-dang-ky button {
+    font-size: clamp(15px, 4.1vw, 18px);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
   .nut-quen-mk {
     background: transparent;
     border: none;
     color: #7dd3fc;
-    font-size: 13px;
-    padding: 0;
-    margin-top: 8px;
+    font-size: clamp(15px, 4vw, 17px);
+    padding: 4px 0;
+    margin-top: 10px;
     cursor: pointer;
     text-decoration: underline;
   }
@@ -549,7 +595,7 @@
   /* Hiệu ứng chữ in đậm 7 màu chuyển động */
   .bay-mau {
     font-weight: bold;
-    font-size: 20px;
+    font-size: clamp(22px, 5.8vw, 30px);
     background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #00ffff, #0080ff, #ff00ff, #ff0000);
     background-size: 300% auto;
     color: transparent;
@@ -571,7 +617,7 @@
   /* Dòng thông báo lỗi/trạng thái */
   .thong-bao {
     margin-top: 8px;
-    font-size: 13px;
+    font-size: 15px;
     color: #ff6b6b;
   }
 
