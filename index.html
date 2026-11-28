@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hoang Phuc Film🪽</title>
+<title>KHOFILM🪽</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
@@ -25,6 +25,21 @@
     --text-muted: #94a3b8;
   }
 
+  body.theme-white {
+    --bg-main: #ffffff;
+    --bg-grad: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    --bg-card: #ffffff;
+    --bg-panel: #f1f5f9;
+    --border-soft: #e2e8f0;
+    --border-accent: #cbd5e1;
+    --accent-sky: #0284c7;
+    --accent-cyan: #0369a1;
+    --accent-green: #15803d;
+    --accent-gold: #b45309;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+  }
+
   body.theme-indigo {
     --bg-main: #100e26;
     --bg-grad: radial-gradient(circle at 16% 10%, rgba(168, 85, 247, 0.16), transparent 44%),
@@ -34,17 +49,7 @@
     --bg-panel: rgba(13, 10, 34, 0.86);
   }
 
-  body.theme-obsidian {
-    --bg-main: #060910;
-    --bg-grad: radial-gradient(circle at 20% 10%, rgba(148, 163, 184, 0.08), transparent 40%),
-               linear-gradient(180deg, #090d16 0%, #05070c 100%);
-    --bg-card: rgba(17, 23, 35, 0.78);
-    --bg-panel: rgba(8, 11, 18, 0.9);
-  }
-
-  * {
-    box-sizing: border-box;
-  }
+  * { box-sizing: border-box; }
 
   body {
     background-color: var(--bg-main);
@@ -57,31 +62,45 @@
     padding: 18px 16px 24px 16px;
     font-size: clamp(15px, 3.8vw, 16.5px);
     line-height: 1.55;
-    transition: background-color 0.35s ease;
   }
 
-  .view-muot {
-    animation: hienViewMuot 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-  }
+  .view-muot { animation: hienViewMuot 0.24s ease; }
 
   @keyframes hienViewMuot {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Bong bóng Zalo có nút X ở góc */
+  .dau-trang-logo {
+    max-width: 720px;
+    margin: 0 auto 12px auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 2px;
+  }
+
+  .logo-chu-khofilm {
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: clamp(24px, 6.2vw, 34px);
+    letter-spacing: 1px;
+    color: var(--accent-sky);
+    cursor: pointer;
+  }
+
+  .logo-chu-khofilm span.chu-film { color: var(--text-main); }
+
   .bong-bong-zalo-wrap {
     position: fixed;
     right: 18px;
     bottom: 20px;
     z-index: 950;
-    animation: hienViewMuot 0.28s ease;
   }
 
   .bong-bong-zalo-btn {
@@ -94,21 +113,8 @@
     padding: 0;
     border: 2px solid rgba(186, 230, 253, 0.8);
     background: linear-gradient(145deg, #0ea5e9 0%, #0068ff 100%);
-    box-shadow:
-      0 10px 26px rgba(0, 104, 255, 0.45),
-      0 0 0 0 rgba(56, 189, 248, 0.5);
+    box-shadow: 0 10px 26px rgba(0, 104, 255, 0.45);
     cursor: pointer;
-    animation: nhipBongBongZalo 2.4s ease-in-out infinite;
-    transition: transform 0.16s ease, filter 0.2s ease;
-  }
-
-  .bong-bong-zalo-btn:hover {
-    transform: scale(1.06);
-    filter: brightness(1.08);
-  }
-
-  .bong-bong-zalo-btn:active {
-    transform: scale(0.95);
   }
 
   .zalo-logo-badge {
@@ -122,8 +128,6 @@
     color: #0068ff;
     font-weight: 900;
     font-size: 14px;
-    letter-spacing: -0.4px;
-    box-shadow: inset 0 -2px 0 rgba(0, 104, 255, 0.18);
   }
 
   .nut-x-bong-bong {
@@ -138,43 +142,18 @@
     color: #f8fafc;
     font-size: 14px;
     font-weight: 800;
-    line-height: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-    transition: transform 0.14s ease, background-color 0.18s ease, color 0.18s ease;
   }
 
-  .nut-x-bong-bong:hover {
-    background: #ef4444;
-    border-color: #fca5a5;
-    color: #ffffff;
-    transform: scale(1.08);
-  }
-
-  @keyframes nhipBongBongZalo {
-    0%, 100% {
-      box-shadow:
-        0 10px 26px rgba(0, 104, 255, 0.45),
-        0 0 0 0 rgba(56, 189, 248, 0.45);
-    }
-    50% {
-      box-shadow:
-        0 12px 30px rgba(0, 104, 255, 0.6),
-        0 0 0 9px rgba(56, 189, 248, 0);
-    }
-  }
-
-  /* Toast thông báo mượt */
   .toast-khung {
     position: fixed;
     top: 16px;
     left: 50%;
     transform: translateX(-50%) translateY(-20px);
-    background: rgba(10, 20, 36, 0.94);
-    backdrop-filter: blur(12px);
+    background: rgba(10, 20, 36, 0.95);
     color: #f8fafc;
     border: 1px solid rgba(56, 189, 248, 0.5);
     border-radius: 12px;
@@ -185,7 +164,7 @@
     z-index: 999;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    transition: opacity 0.22s ease, transform 0.22s ease;
     max-width: 90vw;
     text-align: center;
   }
@@ -195,23 +174,17 @@
     transform: translateX(-50%) translateY(0);
   }
 
-  .toast-khung.toast-ok {
-    border-color: rgba(74, 222, 128, 0.7);
-    color: #4ade80;
-  }
+  .toast-khung.toast-ok { border-color: rgba(74, 222, 128, 0.7); color: #4ade80; }
+  .toast-khung.toast-err { border-color: rgba(248, 113, 113, 0.75); color: #fca5a5; }
 
-  .toast-khung.toast-err {
-    border-color: rgba(248, 113, 113, 0.75);
-    color: #fca5a5;
-  }
-
-  /* Cụm menu dấu 3 gạch ở góc trên bên phải */
   .khu-vuc-menu-goc {
+    max-width: 720px;
+    margin: 0 auto 14px auto;
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
     position: relative;
   }
 
@@ -221,35 +194,31 @@
     font-weight: 700;
     padding: 6px 12px;
     border-radius: 999px;
-    background: rgba(74, 222, 128, 0.1);
-    border: 1px solid rgba(74, 222, 128, 0.28);
+    background: rgba(74, 222, 128, 0.12);
+    border: 1px solid rgba(74, 222, 128, 0.32);
   }
 
-  .hop-menu-3-gach {
-    position: relative;
+  .the-vip-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(250, 204, 21, 0.18);
+    color: var(--accent-gold);
+    border: 1px solid rgba(250, 204, 21, 0.5);
   }
+
+  .hop-menu-3-gach { position: relative; }
 
   .nut-3-gach {
     background: var(--bg-card);
-    backdrop-filter: blur(10px);
-    color: white;
+    color: var(--text-main);
     border: 1px solid var(--border-accent);
     border-radius: 10px;
     padding: 8px 14px;
     font-size: 19px;
     line-height: 1;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-    transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
-  }
-
-  .nut-3-gach:hover {
-    background-color: rgba(56, 189, 248, 0.2);
-    border-color: var(--accent-sky);
-  }
-
-  .nut-3-gach:active {
-    transform: scale(0.96);
   }
 
   .danh-sach-menu {
@@ -257,14 +226,12 @@
     right: 0;
     top: 46px;
     min-width: 248px;
-    background-color: rgba(14, 29, 51, 0.96);
-    backdrop-filter: blur(14px);
+    background-color: var(--bg-card);
     border: 1px solid var(--border-accent);
     border-radius: 14px;
-    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
     z-index: 30;
     overflow: hidden;
-    animation: hienViewMuot 0.18s ease;
   }
 
   .muc-menu {
@@ -272,88 +239,50 @@
     width: 100%;
     text-align: left;
     background: transparent;
-    color: #f1f5f9;
+    color: var(--text-main);
     border: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--border-soft);
     padding: 12px 16px;
     font-size: 14.5px;
     font-weight: 500;
     font-family: inherit;
     cursor: pointer;
-    transition: background-color 0.18s ease, padding-left 0.18s ease;
   }
 
-  .muc-menu:last-child {
-    border-bottom: none;
-  }
+  .muc-menu:last-child { border-bottom: none; }
+  .muc-menu:hover { background-color: rgba(56, 189, 248, 0.12); }
 
-  .muc-menu:hover {
-    background-color: rgba(255, 255, 255, 0.11);
-    padding-left: 20px;
-  }
-
-  .muc-trang-chu {
-    color: #4ade80;
-    font-weight: 700;
-  }
-
-  .muc-hoc-tap {
-    color: #c4b5fd;
-    font-weight: 700;
-  }
-
-  .muc-ho-tro {
-    color: #7dd3fc;
-  }
-
-  .muc-admin {
-    color: #fde047;
-    font-weight: 700;
-  }
-
-  .muc-dang-xuat {
-    color: #fca5a5;
-  }
-
-  .muc-dang-xuat:hover {
-    background-color: rgba(239, 68, 68, 0.24);
-  }
+  .muc-trang-chu { color: var(--accent-green); font-weight: 700; }
+  .muc-hoc-tap { color: #a78bfa; font-weight: 700; }
+  .muc-vip { color: var(--accent-gold); font-weight: 800; }
+  .muc-ho-tro { color: var(--accent-sky); }
+  .muc-admin { color: var(--accent-gold); font-weight: 700; }
+  .muc-dang-xuat { color: #ef4444; font-weight: 600; }
 
   .nut-menu {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #f8fafc;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--border-accent);
     border-radius: 8px;
     padding: 8px 13px;
     font-size: 13.5px;
     font-weight: 600;
     font-family: inherit;
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.12s ease, border-color 0.2s ease;
   }
 
-  .nut-menu:hover {
-    background-color: rgba(56, 189, 248, 0.2);
-    border-color: rgba(125, 211, 252, 0.5);
-  }
+  .nut-menu:hover { border-color: var(--accent-sky); color: var(--accent-sky); }
 
-  .nut-menu:active {
-    transform: scale(0.97);
-  }
+  .khung-noi-dung-chinh { max-width: 720px; margin: 0 auto; }
 
-  /* Tiêu đề chính */
   #tieu-de-chinh {
-    font-size: clamp(27px, 7.2vw, 42px);
+    font-size: clamp(27px, 7.2vw, 40px);
     font-weight: 900;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-    margin-top: 6px;
-    margin-bottom: 10px;
+    margin: 6px 0 10px 0;
+    color: var(--text-main);
   }
 
-  /* Ô chữ ADMINWEB với hiệu ứng lửa cháy nhẹ nhàng màu vàng xung quanh */
   .tieu-de-adminweb {
-    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -361,101 +290,75 @@
     border-radius: 13px;
     background: linear-gradient(135deg, #fef9c3 0%, #facc15 52%, #fde047 100%);
     border: 1.5px solid rgba(245, 158, 11, 0.85);
-    animation: luaChayVangNhe 2s ease-in-out infinite;
   }
 
-  .tieu-de-adminweb::before,
-  .tieu-de-adminweb::after {
-    content: "🔥";
-    position: absolute;
-    font-size: 13px;
-    line-height: 1;
-    pointer-events: none;
-    opacity: 0.78;
-    animation: ngonLuaNhoNhe 1.8s ease-in-out infinite alternate;
+  .chu-adminweb-den { font-weight: 900; letter-spacing: 2px; color: #1e1b08; }
+  .icon-set-den { color: #b45309; }
+
+  .hop-gioi-thieu-khofilm {
+    margin: 12px 0 16px 0;
+    padding: 15px 17px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-soft);
+    border-left: 4px solid var(--accent-sky);
+    border-radius: 12px;
+    font-size: clamp(14px, 3.7vw, 15.5px);
   }
 
-  .tieu-de-adminweb::before {
-    top: -8px;
-    left: 12px;
+  .hop-gioi-thieu-khofilm p { margin: 0 0 8px 0; }
+  .hop-gioi-thieu-khofilm p:last-child { margin-bottom: 0; }
+
+  .hop-de-xuat-video {
+    margin: 14px 0 18px 0;
+    padding: 16px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-accent);
+    border-radius: 14px;
   }
 
-  .tieu-de-adminweb::after {
-    top: -8px;
-    right: 12px;
-    animation-delay: 0.8s;
+  .hop-de-xuat-video h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent-sky);
   }
 
-  .chu-adminweb-den {
-    font-weight: 900;
-    letter-spacing: 2.2px;
-    color: #1e1b08;
-    text-shadow:
-      0 0 8px rgba(254, 240, 138, 0.95),
-      0 1px 1px rgba(180, 83, 9, 0.35);
+  .luoi-de-xuat-video {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 10px;
   }
 
-  .icon-set-den {
-    display: inline-block;
-    color: #b45309;
-    text-shadow: 0 0 8px rgba(250, 204, 21, 0.85);
-    animation: ngonLuaNhoNhe 1.6s ease-in-out infinite alternate;
+  .the-de-xuat-video {
+    padding: 11px 12px;
+    border-radius: 10px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-soft);
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
   }
 
-  @keyframes luaChayVangNhe {
-    0%, 100% {
-      box-shadow:
-        0 0 11px rgba(250, 204, 21, 0.55),
-        0 -4px 16px rgba(253, 224, 71, 0.45),
-        0 0 24px rgba(245, 158, 11, 0.28),
-        inset 0 0 8px rgba(254, 249, 195, 0.65);
-      transform: translateY(0);
-    }
-    50% {
-      box-shadow:
-        0 0 16px rgba(253, 224, 71, 0.78),
-        0 -7px 22px rgba(250, 204, 21, 0.6),
-        0 0 32px rgba(251, 191, 36, 0.4),
-        inset 0 0 12px rgba(254, 240, 138, 0.8);
-      transform: translateY(-1px);
-    }
-  }
+  .the-de-xuat-video:hover { border-color: var(--accent-sky); }
+  .the-de-xuat-ten { font-weight: 800; font-size: 14px; color: var(--text-main); margin-bottom: 3px; }
+  .the-de-xuat-mo-ta { font-size: 12.5px; color: var(--text-muted); }
 
-  @keyframes ngonLuaNhoNhe {
-    0% {
-      transform: translateY(0) scale(0.95);
-      opacity: 0.58;
-    }
-    100% {
-      transform: translateY(-2.5px) scale(1.06);
-      opacity: 0.9;
-    }
-  }
-
-  /* Khung vuông bo tròn cạnh cho Đăng Nhập / Đăng Ký */
   .khung-xac-thuc-bo-tron {
-    max-width: 520px;
-    margin-top: 14px;
-    margin-bottom: 18px;
+    max-width: 540px;
+    margin: 14px 0 18px 0;
     padding: 22px;
     background-color: var(--bg-card);
-    backdrop-filter: blur(12px);
     border: 1.5px solid var(--border-accent);
     border-radius: 16px;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
   }
 
-  /* Khung giải trí Trang Chủ sau khi đăng nhập */
   .hop-nhac-trang-chu {
-    margin-top: 14px;
-    margin-bottom: 18px;
+    margin: 14px 0 18px 0;
     padding: 16px;
     background-color: var(--bg-card);
-    backdrop-filter: blur(12px);
     border: 1px solid var(--border-accent);
     border-radius: 16px;
-    max-width: 700px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    max-width: 720px;
   }
 
   .thanh-tien-ich-nhac {
@@ -466,10 +369,7 @@
     margin-bottom: 12px;
   }
 
-  .o-tim-kiem-nhanh {
-    flex: 1 1 180px;
-    min-width: 150px;
-  }
+  .o-tim-kiem-nhanh { flex: 1 1 180px; min-width: 150px; }
 
   .hang-the-loai-nhac {
     display: flex;
@@ -479,60 +379,54 @@
   }
 
   .nut-the-loai {
-    background-color: rgba(14, 165, 233, 0.14);
-    color: #7dd3fc;
-    border: 1px solid rgba(125, 211, 252, 0.38);
+    background-color: var(--bg-panel);
+    color: var(--accent-cyan);
+    border: 1px solid var(--border-accent);
     border-radius: 9px;
     padding: 8px 13px;
     font-size: 13.5px;
     font-weight: 700;
     font-family: inherit;
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
 
   .nut-the-loai:hover,
   .nut-the-loai.dang-mo {
-    background-color: rgba(56, 189, 248, 0.28);
+    background-color: var(--accent-sky);
     color: #ffffff;
-    border-color: #38bdf8;
+    border-color: var(--accent-sky);
   }
 
   .danh-sach-bai-nhac {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 8px;
-    margin-bottom: 10px;
+    margin: 8px 0 10px 0;
     padding: 11px;
     background-color: var(--bg-panel);
     border-radius: 12px;
     border: 1px solid var(--border-soft);
-    animation: hienViewMuot 0.2s ease;
   }
 
-  .khoi-phim-tau {
-    width: 100%;
-  }
+  .khoi-phim-tau { width: 100%; }
 
   .nut-bai-nhac {
-    background-color: rgba(255, 255, 255, 0.07);
-    color: #e2e8f0;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-accent);
     border-radius: 8px;
     padding: 8px 12px;
     font-size: 13.5px;
     font-weight: 600;
     font-family: inherit;
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
 
   .nut-bai-nhac:hover,
   .nut-bai-nhac.dang-phat {
     background-color: rgba(74, 222, 128, 0.2);
-    color: #4ade80;
-    border-color: #4ade80;
+    color: var(--accent-green);
+    border-color: var(--accent-green);
   }
 
   .danh-sach-tap-con {
@@ -542,14 +436,13 @@
     margin-top: 8px;
     padding-top: 8px;
     padding-left: 12px;
-    border-left: 2px solid rgba(125, 211, 252, 0.45);
+    border-left: 2px solid var(--accent-sky);
   }
 
   .khung-video-nhac {
     margin-top: 12px;
     padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    animation: hienViewMuot 0.22s ease;
+    border-top: 1px solid var(--border-soft);
   }
 
   .tieu-de-bai-dang-phat {
@@ -561,22 +454,19 @@
     margin-bottom: 8px;
     font-size: 14px;
     font-weight: 700;
-    color: #fde047;
+    color: var(--accent-gold);
   }
 
-  .cum-nut-dieu-khien-phat {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
+  .cum-nut-dieu-khien-phat { display: flex; flex-wrap: wrap; gap: 6px; }
 
   .ghi-chu-bai-hat {
     margin-top: 8px;
     padding: 9px 12px;
     border-radius: 9px;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--bg-panel);
+    border: 1px solid var(--border-soft);
     font-size: 13px;
-    color: #cbd5e1;
+    color: var(--text-muted);
   }
 
   .khung-iframe-yt {
@@ -586,7 +476,7 @@
     border-radius: 12px;
     overflow: hidden;
     background-color: #020617;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid var(--border-accent);
   }
 
   .khung-iframe-yt iframe {
@@ -598,80 +488,46 @@
     border: 0;
   }
 
-  /* 2 dòng lựa chọn Đăng Nhập / Đăng Ký */
-  .danh-sach-lua-chon {
-    margin-bottom: 6px;
-    line-height: 1.95;
-  }
+  .danh-sach-lua-chon { margin-bottom: 6px; line-height: 1.95; }
 
   .nut-lua-chon {
     background: transparent;
     border: none;
     color: var(--accent-cyan);
-    font-size: clamp(20px, 5.4vw, 26px);
+    font-size: clamp(20px, 5.4vw, 25px);
     font-weight: 800;
     font-family: inherit;
     padding: 5px 2px;
     cursor: pointer;
     text-decoration: underline;
     text-underline-offset: 4px;
-    transition: color 0.2s ease, transform 0.15s ease;
   }
 
-  .nut-lua-chon:hover {
-    color: #7dd3fc;
-    transform: translateX(3px);
-  }
-
-  /* Form Đăng nhập / Đăng ký / Chức năng */
   #form-dang-nhap h3,
   #form-dang-ky h3 {
     margin-top: 0;
-    font-size: clamp(19px, 5vw, 24px);
+    font-size: clamp(19px, 5vw, 23px);
     font-weight: 800;
     margin-bottom: 12px;
-    color: #7dd3fc;
+    color: var(--accent-sky);
   }
 
-  table td {
-    padding: 5px 4px;
-    vertical-align: middle;
-  }
-
-  label {
-    font-size: clamp(14.5px, 4vw, 16.5px);
-    font-weight: 700;
-  }
+  table td { padding: 5px 4px; vertical-align: middle; }
+  label { font-size: clamp(14.5px, 4vw, 16px); font-weight: 700; }
 
   input[type="text"],
   input[type="password"],
   input[type="tel"],
   input[type="email"],
-  select,
-  textarea {
+  select {
     font-size: clamp(14px, 3.8vw, 15.5px);
     padding: 8px 12px;
     border-radius: 9px;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    background-color: rgba(255, 255, 255, 0.09);
-    color: #ffffff;
+    border: 1px solid var(--border-accent);
+    background-color: var(--bg-panel);
+    color: var(--text-main);
     max-width: 100%;
     font-family: inherit;
-    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  input:focus,
-  select:focus,
-  textarea:focus {
-    outline: none;
-    border-color: var(--accent-sky);
-    background-color: rgba(255, 255, 255, 0.14);
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
-  }
-
-  select option {
-    background-color: #0f172a;
-    color: #ffffff;
   }
 
   input[type="submit"],
@@ -688,23 +544,14 @@
   input[type="submit"] {
     background: linear-gradient(135deg, #0284c7, #0ea5e9);
     color: #ffffff;
-    border: 1px solid rgba(125, 211, 252, 0.45);
-    transition: filter 0.2s ease, transform 0.12s ease;
-  }
-
-  input[type="submit"]:hover {
-    filter: brightness(1.08);
-  }
-
-  input[type="submit"]:active {
-    transform: scale(0.97);
+    border: 1px solid #0284c7;
   }
 
   .nut-quen-mk {
     background: transparent;
     border: none;
-    color: #7dd3fc;
-    font-size: clamp(14px, 3.8vw, 15.5px);
+    color: var(--accent-cyan);
+    font-size: clamp(14px, 3.8vw, 15px);
     font-weight: 600;
     font-family: inherit;
     padding: 4px 0;
@@ -714,101 +561,80 @@
     text-underline-offset: 3px;
   }
 
-  .nut-quen-mk:hover {
-    color: #bae6fd;
-  }
-
-  /* Khung chức năng tài khoản khi bấm chọn */
   .hop-chuc-nang {
-    margin-top: 14px;
-    margin-bottom: 18px;
+    margin: 14px 0 18px 0;
     padding: 18px;
     background-color: var(--bg-card);
-    backdrop-filter: blur(12px);
     border: 1px solid var(--border-soft);
     border-radius: 16px;
     font-size: 15px;
-    max-width: 760px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
-    animation: hienViewMuot 0.24s ease;
+    max-width: 720px;
   }
 
-  .hop-chuc-nang h3 {
-    margin-top: 0;
-    margin-bottom: 10px;
-    font-size: 19px;
-    font-weight: 800;
-    color: var(--accent-cyan);
-  }
-
-  .hop-chuc-nang h4 {
-    margin-top: 14px;
-    margin-bottom: 8px;
-    font-size: 15px;
-    font-weight: 700;
-    color: #7dd3fc;
-  }
-
-  .hop-chuc-nang p {
-    margin: 6px 0;
-    color: #e6eef8;
-  }
+  .hop-chuc-nang h3 { margin: 0 0 10px 0; font-size: 19px; font-weight: 800; color: var(--accent-cyan); }
+  .hop-chuc-nang h4 { margin: 14px 0 8px 0; font-size: 15px; font-weight: 700; color: var(--accent-sky); }
+  .hop-chuc-nang p { margin: 6px 0; }
 
   .khoi-lien-ket-trong {
     margin-top: 14px;
     padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid var(--border-soft);
   }
 
-  /* Học tập 12 & Flashcard */
+  .the-goi-vip {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--bg-panel);
+    border: 1.5px solid rgba(250, 204, 21, 0.55);
+    margin: 10px 0 12px 0;
+  }
+
+  .gia-vip-noi-bat { font-size: 17px; font-weight: 900; color: var(--accent-gold); margin-bottom: 6px; }
+
+  .danh-sach-ghi-chu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    margin-top: 8px;
+    border-radius: 10px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-soft);
+    font-size: 14px;
+  }
+
+  .the-thu-admin {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-accent);
+    margin-top: 10px;
+    font-size: 13.5px;
+  }
+
   .hop-dem-nguoc-thi {
     padding: 12px 14px;
     border-radius: 12px;
-    background: rgba(124, 58, 237, 0.18);
-    border: 1px solid rgba(196, 181, 253, 0.35);
+    background: var(--bg-panel);
+    border: 1px solid var(--border-accent);
     margin-bottom: 12px;
     font-weight: 700;
-    font-family: "JetBrains Mono", "Be Vietnam Pro", monospace;
-    font-size: 14px;
-    color: #ede9fe;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13.5px;
+    color: var(--accent-cyan);
   }
 
   .the-flashcard {
     padding: 14px;
     border-radius: 12px;
     background: var(--bg-panel);
-    border: 1px solid rgba(125, 211, 252, 0.32);
+    border: 1px solid var(--border-accent);
     margin-top: 8px;
   }
 
-  .danh-sach-ghi-chu-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 9px 12px;
-    margin-top: 8px;
-    border-radius: 10px;
-    background: var(--bg-panel);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 14px;
-  }
-
-  /* Bộ lọc & Bảng giám sát tài khoản */
-  .thanh-bo-loc-gs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-
-  .khung-bang-cuon {
-    width: 100%;
-    overflow-x: auto;
-    margin-top: 10px;
-    margin-bottom: 14px;
-    border-radius: 12px;
-  }
+  .thanh-bo-loc-gs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .khung-bang-cuon { width: 100%; overflow-x: auto; margin: 10px 0 14px 0; border-radius: 12px; }
 
   .bang-giam-sat {
     width: 100%;
@@ -819,22 +645,18 @@
 
   .bang-giam-sat th,
   .bang-giam-sat td {
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid var(--border-soft);
     padding: 8px 10px;
     text-align: left;
     white-space: nowrap;
   }
 
-  .bang-giam-sat th {
-    background-color: rgba(56, 189, 248, 0.22);
-    color: #7dd3fc;
-    font-weight: 700;
-  }
+  .bang-giam-sat th { color: var(--accent-cyan); font-weight: 700; }
 
   .nut-chon-tk {
-    background-color: rgba(253, 224, 71, 0.16);
-    color: #fde047;
-    border: 1px solid rgba(253, 224, 71, 0.42);
+    background-color: rgba(250, 204, 21, 0.16);
+    color: var(--accent-gold);
+    border: 1px solid rgba(250, 204, 21, 0.42);
     border-radius: 6px;
     padding: 4px 8px;
     font-size: 12px;
@@ -844,13 +666,9 @@
     margin-right: 4px;
   }
 
-  .nut-chon-tk:hover {
-    background-color: rgba(253, 224, 71, 0.28);
-  }
-
   .nut-xoa-tk {
-    background-color: rgba(239, 68, 68, 0.18);
-    color: #fca5a5;
+    background-color: rgba(239, 68, 68, 0.16);
+    color: #ef4444;
     border: 1px solid rgba(248, 113, 113, 0.42);
     border-radius: 6px;
     padding: 4px 8px;
@@ -860,147 +678,35 @@
     cursor: pointer;
   }
 
-  .nut-xoa-tk:hover {
-    background-color: rgba(239, 68, 68, 0.34);
-  }
-
   .nhat-ky-admin-box {
     max-height: 170px;
     overflow-y: auto;
     padding: 10px 12px;
     border-radius: 10px;
     background: var(--bg-panel);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--border-soft);
     font-size: 13px;
-    font-family: "JetBrains Mono", "Be Vietnam Pro", monospace;
+    font-family: "JetBrains Mono", monospace;
   }
 
-  .nhat-ky-dong {
-    padding: 5px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    color: #cbd5e1;
-  }
+  .nhat-ky-dong { padding: 5px 0; border-bottom: 1px solid var(--border-soft); color: var(--text-muted); }
+  .nhat-ky-dong:last-child { border-bottom: none; }
 
-  .nhat-ky-dong:last-child {
-    border-bottom: none;
-  }
-
-  /* Lưới ảnh admin + hiệu ứng sấm sét xung quanh từng ảnh */
-  .luoi-admin {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
-    margin-top: 14px;
-    margin-bottom: 14px;
-  }
-
-  .khung-anh-sam-set {
-    position: relative;
-    width: 152px;
-    padding: 6px;
-    border-radius: 12px;
-    background: rgba(14, 165, 233, 0.08);
-    border: 2px solid #38bdf8;
-    box-shadow:
-      0 0 10px rgba(56, 189, 248, 0.85),
-      0 0 22px rgba(129, 140, 248, 0.65),
-      inset 0 0 10px rgba(56, 189, 248, 0.45);
-    animation: xungDien 1.2s infinite alternate;
-    text-align: center;
-  }
-
-  @keyframes xungDien {
-    0% {
-      border-color: #38bdf8;
-      box-shadow:
-        0 0 8px rgba(56, 189, 248, 0.8),
-        0 0 18px rgba(59, 130, 246, 0.55);
-      transform: translateY(0);
-    }
-    50% {
-      border-color: #fde047;
-      box-shadow:
-        0 0 14px rgba(253, 224, 71, 0.95),
-        0 0 28px rgba(56, 189, 248, 0.85);
-      transform: translateY(-2px);
-    }
-    100% {
-      border-color: #7dd3fc;
-      box-shadow:
-        0 0 12px rgba(125, 211, 252, 0.95),
-        0 0 26px rgba(168, 85, 247, 0.7);
-      transform: translateY(0);
-    }
-  }
-
-  .tia-set {
-    position: absolute;
-    font-size: 16px;
-    line-height: 1;
-    pointer-events: none;
-    filter: drop-shadow(0 0 6px #fde047);
-    animation: samChop 0.9s infinite;
-  }
-
-  .tia-set.goc-trai-tren { top: -10px; left: -9px; animation-delay: 0s; }
-  .tia-set.goc-phai-tren { top: -10px; right: -9px; animation-delay: 0.25s; }
-  .tia-set.goc-trai-duoi { bottom: 24px; left: -9px; animation-delay: 0.5s; }
-  .tia-set.goc-phai-duoi { bottom: 24px; right: -9px; animation-delay: 0.75s; }
-
-  @keyframes samChop {
-    0%, 100% { opacity: 0.25; transform: scale(0.85) rotate(-8deg); }
-    45% { opacity: 1; transform: scale(1.22) rotate(10deg); }
-    70% { opacity: 0.5; transform: scale(0.95) rotate(-4deg); }
-  }
-
-  .anh-admin {
-    width: 100%;
-    height: 168px;
-    object-fit: cover;
-    border-radius: 8px;
-    display: block;
-    background-color: rgba(15, 23, 42, 0.85);
-  }
-
-  .nhan-admin {
-    margin-top: 6px;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #fde047;
-    word-break: break-word;
-  }
-
-  .vai-tro-admin {
-    font-size: 11px;
-    color: #bae6fd;
-    margin-top: 2px;
-  }
-
-  /* Hộp mô phỏng tin nhắn SMS / Gmail trả về */
   .hop-ma-mo-phong {
-    margin-top: 10px;
-    margin-bottom: 10px;
+    margin: 10px 0;
     padding: 10px 12px;
-    background-color: rgba(56, 189, 248, 0.14);
-    border-left: 3px solid #38bdf8;
+    background-color: var(--bg-panel);
+    border-left: 3px solid var(--accent-sky);
     border-radius: 8px;
     font-size: 14px;
-    color: #bae6fd;
   }
 
-  .ma-otp-noi-bat {
-    font-weight: 700;
-    font-family: "JetBrains Mono", monospace;
-    color: #fde047;
-    letter-spacing: 1px;
-  }
+  .ma-otp-noi-bat { font-weight: 700; font-family: "JetBrains Mono", monospace; color: var(--accent-gold); }
 
-  /* Hiệu ứng chữ in đậm 7 màu chuyển động */
   .bay-mau {
     font-weight: 900;
-    font-size: clamp(21px, 5.5vw, 29px);
-    background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #00ffff, #0080ff, #ff00ff, #ff0000);
+    font-size: clamp(19px, 5vw, 26px);
+    background: linear-gradient(90deg, #ff0000, #ff7f00, #eab308, #16a34a, #0284c7, #9333ea, #ff0000);
     background-size: 300% auto;
     color: transparent;
     -webkit-background-clip: text;
@@ -1015,41 +721,17 @@
 
   .nut-phu {
     margin-left: 6px;
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #e2e8f0;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    transition: background-color 0.2s ease, transform 0.12s ease;
+    background-color: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--border-accent);
   }
 
-  .nut-phu:hover {
-    background-color: rgba(255, 255, 255, 0.16);
-  }
+  .thong-bao { margin-top: 8px; font-size: 14px; color: #ef4444; font-weight: 600; }
+  .thong-bao-thanh-cong { color: var(--accent-green); }
 
-  .nut-phu:active {
-    transform: scale(0.97);
-  }
+  #phan-thong-tin { margin-top: 15px; }
+  .chao-mung { color: var(--accent-green); font-weight: 700; margin-bottom: 12px; }
 
-  .thong-bao {
-    margin-top: 8px;
-    font-size: 14.5px;
-    color: #ff6b6b;
-  }
-
-  .thong-bao-thanh-cong {
-    color: #4ade80;
-  }
-
-  #phan-thong-tin {
-    margin-top: 15px;
-  }
-
-  .chao-mung {
-    color: #4ade80;
-    font-weight: 700;
-    margin-bottom: 12px;
-  }
-
-  /* Hiệu ứng tuyết rơi */
   .snow {
     position: fixed;
     top: -30px;
@@ -1058,26 +740,43 @@
     animation: roi linear infinite;
   }
 
-  body.tat-tuyet .snow {
-    display: none !important;
-  }
+  body.tat-tuyet .snow { display: none !important; }
 
   @keyframes roi {
     0% { transform: translateY(0) rotate(0deg); }
     100% { transform: translateY(105vh) rotate(360deg); }
   }
 
-  /* Phần chân trang (Footer) */
-  .chan-trang,
   footer.chan-trang {
-    max-width: 760px;
-    margin: 36px auto 16px auto;
-    padding: 16px 18px;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    max-width: 720px;
+    margin: 34px auto 14px auto;
+    padding: 16px 12px;
+    border-top: 1px solid var(--border-soft);
     text-align: center;
-    font-size: clamp(13px, 3.5vw, 15px);
+    font-size: 12px;
     line-height: 1.65;
-    color: rgba(255, 255, 255, 0.72);
+    color: var(--text-muted);
+    opacity: 0.78;
+  }
+
+  .thanh-dieu-huong-cuoi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .nut-cuoi-trang-chu,
+  .nut-goi-y-tim {
+    background: var(--bg-panel);
+    color: var(--text-muted);
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 11.5px;
+    font-family: inherit;
+    cursor: pointer;
   }
 </style>
 </head>
@@ -1085,421 +784,448 @@
 
 <div id="toast-thong-bao" class="toast-khung" role="status" aria-live="polite"></div>
 
-<!-- BONG BÓNG ZALO CÓ NÚT X ĐỂ TẮT BỎ -->
+<header class="dau-trang-logo">
+  <button type="button" class="logo-chu-khofilm" onclick="veTrangChuTuLogo()">
+    <span>KHO<span class="chu-film">FILM</span></span>
+  </button>
+</header>
+
 <div id="bong-bong-zalo" class="bong-bong-zalo-wrap" aria-label="Bong bóng Zalo">
-  <button type="button" class="nut-x-bong-bong" aria-label="Tắt bong bóng Zalo" title="Tắt bong bóng Zalo" onclick="tatBongBongZalo(event)">&times;</button>
-  <button type="button" class="bong-bong-zalo-btn" aria-label="Mở trang Zalo của tôi" title="Mở trang Zalo của tôi" onclick="moTrangZaloTuBongBong()">
+  <button type="button" class="nut-x-bong-bong" aria-label="Tắt bong bóng Zalo" onclick="tatBongBongZalo(event)">&times;</button>
+  <button type="button" class="bong-bong-zalo-btn" aria-label="Mở trang Zalo của tôi" onclick="moTrangZaloTuBongBong()">
     <span class="zalo-logo-badge">Zalo</span>
   </button>
 </div>
 
-<!-- MENU DẤU 3 GẠCH Ở GÓC TRÊN BÊN PHẢI KHI ĐÃ ĐĂNG NHẬP -->
 <div id="thanh-tai-khoan" class="khu-vuc-menu-goc" style="display: none;">
   <span id="ten-tk-goc" class="ten-hien-thi"></span>
+  <span id="badge-vip-goc" class="the-vip-badge" style="display: none;">👑 VIP100</span>
   <div class="hop-menu-3-gach">
     <button type="button" class="nut-3-gach" aria-label="Menu tài khoản" onclick="batTatMenu3Gach()">&#9776;</button>
     <div id="danh-sach-menu" class="danh-sach-menu" style="display: none;">
       <button type="button" class="muc-menu muc-trang-chu" onclick="veTrangChu()">Trang Chủ</button>
+      <button type="button" class="muc-menu muc-vip" onclick="chonChucNangMenu('goi-vip-nap-the')">Gói Dịch Vụ &amp; Nạp Thẻ</button>
+      <button type="button" class="muc-menu" onclick="chonChucNangMenu('lich-su-xem')">Lịch Sử Xem</button>
       <button type="button" class="muc-menu muc-hoc-tap" onclick="chonChucNangMenu('hoc-tap')">Góc Học Tập 12</button>
       <button type="button" class="muc-menu" onclick="chonChucNangMenu('thong-tin')">Thông tin tài khoản</button>
       <button type="button" class="muc-menu" onclick="chonChucNangMenu('bao-mat')">Bảo mật</button>
+      <button type="button" id="muc-hop-thu-admin" class="muc-menu muc-admin" style="display: none;" onclick="chonChucNangMenu('hop-thu-admin')">Hộp Thư Admin</button>
       <button type="button" id="muc-giam-sat-tk" class="muc-menu muc-admin" style="display: none;" onclick="chonChucNangMenu('giam-sat-tai-khoan')">Giám Sát Tài Khoản</button>
       <button type="button" class="muc-menu muc-ho-tro" onclick="moHoTro()">Hỗ trợ</button>
       <button type="button" class="muc-menu muc-ho-tro" onclick="hienLaiBongBongZalo()">Hiện bong bóng Zalo</button>
-      <button type="button" class="muc-menu muc-admin" onclick="chonChucNangMenu('danh-sach-admin')">Danh sách admin</button>
       <button type="button" class="muc-menu muc-dang-xuat" onclick="dangXuat()">Đăng xuất</button>
     </div>
   </div>
 </div>
 
-<!-- PHẦN TRANG CHỦ -->
-<div id="phan-trang-chu" class="view-muot">
-  <h1 id="tieu-de-chinh">🫥Hoàng Phúc 12A3🪽</h1>
-  <p>👉<b class="bay-mau">WEB BY HOANG PHUC</b>👈.</p>
+<div class="khung-noi-dung-chinh">
+  <div id="phan-trang-chu" class="view-muot">
+    <h1 id="tieu-de-chinh">KHOFILM🪽</h1>
+    <p>👉<b class="bay-mau">WEB BY HOANG PHUC</b>👈.</p>
 
-  <!-- KHUNG NHẠC & PHIM TRANG CHỦ (CHỈ HIỆN SAU KHI ĐĂNG NHẬP) -->
-  <div id="hop-nhac-trang-chu" class="hop-nhac-trang-chu" style="display: none;">
-    <!-- Thanh cài đặt giao diện + tìm kiếm nhanh -->
-    <div class="thanh-tien-ich-nhac">
-      <input type="text" id="input-tim-nhac" class="o-tim-kiem-nhanh" placeholder="Tìm nhanh nhạc, phim, truyện ma..." oninput="renderKetQuaTimNhac()">
-      <button type="button" id="btn-toggle-tuyet" class="nut-menu" onclick="batTatHieuUngTuyet()">Tuyết: Bật</button>
-      <select id="select-chu-de" onchange="doiChuDeNen(this.value)" aria-label="Chọn chủ đề nền">
-        <option value="default">Nền: Xanh Đêm</option>
-        <option value="theme-indigo">Nền: Tím Than</option>
-        <option value="theme-obsidian">Nền: Tối Sâu</option>
-      </select>
-    </div>
+    <section class="hop-gioi-thieu-khofilm" aria-label="Giới thiệu Khofilm">
+      <p>Khofilm - Xem phim online miễn phí chất lượng cao với phụ đề tiếng việt - thuyết minh - lồng tiếng. Mọt phim có nhiều thể loại phim phong phú, đặc sắc, nhiều bộ phim hay nhất - mới nhất.</p>
+      <p>Website đến từ khofilm - khofilm có giao diện trực quan, thuận tiện, tốc độ tải nhanh, thường xuyên cập nhật các bộ phim mới hứa hẹn sẽ mang lại nhiều cảm xúc</p>
+    </section>
 
-    <!-- Kết quả tìm kiếm nhanh -->
-    <div id="khung-ket-qua-tim-nhac" class="danh-sach-bai-nhac" style="display: none;"></div>
+    <div id="hop-nhac-trang-chu" class="hop-nhac-trang-chu" style="display: none;">
+      <div class="thanh-tien-ich-nhac">
+        <input type="text" id="input-tim-nhac" class="o-tim-kiem-nhanh" placeholder="Tìm nhanh nhạc, phim, truyện ma..." oninput="renderKetQuaTimNhac()">
+        <button type="button" id="btn-toggle-tuyet" class="nut-menu" onclick="batTatHieuUngTuyet()">Tuyết: Bật</button>
+        <select id="select-chu-de" onchange="doiChuDeNen(this.value)" aria-label="Chọn chủ đề nền">
+          <option value="default">Nền: Đen Mặc Định</option>
+          <option value="theme-white">Nền: Trắng</option>
+          <option value="theme-indigo">Nền: Tím Than</option>
+        </select>
+      </div>
 
-    <div class="hang-the-loai-nhac">
-      <button type="button" id="btn-nhac-remix" class="nut-the-loai" onclick="batTatTheLoaiNhac('remix')">Nhạc Remix</button>
-      <button type="button" id="btn-nhac-chill" class="nut-the-loai" onclick="batTatTheLoaiNhac('chill')">Nhạc Chill</button>
-      <button type="button" id="btn-nhac-hoat-hinh" class="nut-the-loai" onclick="batTatTheLoaiNhac('hoat-hinh')">Phim Hoạt Hình</button>
-      <button type="button" id="btn-nhac-tau-khua" class="nut-the-loai" onclick="batTatTheLoaiNhac('tau-khua')">Phim Tàu Khựa</button>
-      <button type="button" id="btn-nhac-truyen-ma" class="nut-the-loai" onclick="batTatTheLoaiNhac('truyen-ma')">Truyện Ma</button>
-      <button type="button" id="btn-nhac-hp-eric" class="nut-the-loai" onclick="batTatTheLoaiNhac('hp-eric')">HP Eric Music</button>
-      <button type="button" id="btn-nhac-yeu-thich" class="nut-the-loai" onclick="batTatYeuThich()">★ Yêu Thích</button>
-    </div>
+      <div id="khung-ket-qua-tim-nhac" class="danh-sach-bai-nhac" style="display: none;"></div>
 
-    <!-- Danh sách bài của Nhạc Remix -->
-    <div id="ds-nhac-remix" class="danh-sach-bai-nhac" style="display: none;">
-      <button type="button" id="btn-bai-remix-1" class="nut-bai-nhac" onclick="chonBaiNhac('remix', 1)">Nhạc Remix 1</button>
-      <button type="button" id="btn-bai-remix-2" class="nut-bai-nhac" onclick="chonBaiNhac('remix', 2)">Nhạc Remix 2</button>
-      <button type="button" id="btn-bai-remix-3" class="nut-bai-nhac" onclick="chonBaiNhac('remix', 3)">Nhạc Remix 3</button>
-      <button type="button" id="btn-bai-remix-4" class="nut-bai-nhac" onclick="chonBaiNhac('remix', 4)">Nhạc Remix 4</button>
-      <button type="button" id="btn-bai-remix-5" class="nut-bai-nhac" onclick="chonBaiNhac('remix', 5)">Nhạc Remix 5</button>
-    </div>
+      <div class="hang-the-loai-nhac">
+        <button type="button" id="btn-nhac-remix" class="nut-the-loai" onclick="batTatTheLoaiNhac('remix')">Nhạc Remix</button>
+        <button type="button" id="btn-nhac-chill" class="nut-the-loai" onclick="batTatTheLoaiNhac('chill')">Nhạc Chill</button>
+        <button type="button" id="btn-nhac-hoat-hinh" class="nut-the-loai" onclick="batTatTheLoaiNhac('hoat-hinh')">Phim Hoạt Hình</button>
+        <button type="button" id="btn-nhac-tau-khua" class="nut-the-loai" onclick="batTatTheLoaiNhac('tau-khua')">Phim Tàu Khựa</button>
+        <button type="button" id="btn-nhac-truyen-ma" class="nut-the-loai" onclick="batTatTheLoaiNhac('truyen-ma')">Truyện Ma</button>
+        <button type="button" id="btn-nhac-hp-eric" class="nut-the-loai" onclick="batTatTheLoaiNhac('hp-eric')">HP Eric Music</button>
+        <button type="button" id="btn-nhac-yeu-thich" class="nut-the-loai" onclick="batTatYeuThich()">★ Yêu Thích</button>
+      </div>
 
-    <!-- Danh sách bài của Nhạc Chill -->
-    <div id="ds-nhac-chill" class="danh-sach-bai-nhac" style="display: none;">
-      <button type="button" id="btn-bai-chill-1" class="nut-bai-nhac" onclick="chonBaiNhac('chill', 1)">Nhạc Chill 1</button>
-      <button type="button" id="btn-bai-chill-2" class="nut-bai-nhac" onclick="chonBaiNhac('chill', 2)">Nhạc Chill 2</button>
-    </div>
+      <div id="ds-nhac-remix" class="danh-sach-bai-nhac" style="display: none;">
+        <button type="button" id="btn-bai-remix-1" class="nut-bai-nhac" onclick="chonBaiNhac('remix', 1)">Nhạc Remix 1</button>
+        <button type="button" id="btn-bai-remix-2" class="nut-bai-nhac" onclick="chonBaiNhac('remix', 2)">Nhạc Remix 2</button>
+        <button type="button" id="btn-bai-remix-3" class="nut-bai-nhac" onclick="chonBaiNhac('remix', 3)">Nhạc Remix 3</button>
+        <button type="button" id="btn-bai-remix-4" class="nut-bai-nhac" onclick="chonBaiNhac('remix', 4)">Nhạc Remix 4</button>
+        <button type="button" id="btn-bai-remix-5" class="nut-bai-nhac" onclick="chonBaiNhac('remix', 5)">Nhạc Remix 5</button>
+      </div>
 
-    <!-- Danh sách Phim Hoạt Hình -->
-    <div id="ds-nhac-hoat-hinh" class="danh-sach-bai-nhac" style="display: none;">
-      <button type="button" id="btn-bai-hoat-hinh-1" class="nut-bai-nhac" onclick="chonBaiNhac('hoat-hinh', 1)">Ấu Trùng Tinh Nghịch</button>
-      <button type="button" id="btn-bai-hoat-hinh-2" class="nut-bai-nhac" onclick="chonBaiNhac('hoat-hinh', 2)">Doreamon Chú Mèo Béo Đến Từ Tương Lai</button>
-      <button type="button" id="btn-bai-hoat-hinh-3" class="nut-bai-nhac" onclick="chonBaiNhac('hoat-hinh', 3)">Thám Tử Lừng Danh Conan</button>
-      <button type="button" id="btn-bai-hoat-hinh-4" class="nut-bai-nhac" onclick="chonBaiNhac('hoat-hinh', 4)">Pokemon</button>
-    </div>
+      <div id="ds-nhac-chill" class="danh-sach-bai-nhac" style="display: none;">
+        <button type="button" id="btn-bai-chill-1" class="nut-bai-nhac" onclick="chonBaiNhac('chill', 1)">Nhạc Chill 1</button>
+        <button type="button" id="btn-bai-chill-2" class="nut-bai-nhac" onclick="chonBaiNhac('chill', 2)">Nhạc Chill 2</button>
+      </div>
 
-    <!-- Danh sách Phim Tàu Khựa -->
-    <div id="ds-nhac-tau-khua" class="danh-sach-bai-nhac" style="display: none;">
-      <div class="khoi-phim-tau">
-        <button type="button" id="btn-tay-du-ki" class="nut-bai-nhac" onclick="batTatTayDuKi()">Tây Du Kí</button>
-        <div id="ds-tap-tay-du-ki" class="danh-sach-tap-con" style="display: none;">
-          <button type="button" id="btn-bai-tau-khua-1" class="nut-bai-nhac" onclick="chonBaiNhac('tau-khua', 1)">Tập 1</button>
-          <button type="button" id="btn-bai-tau-khua-2" class="nut-bai-nhac" onclick="chonBaiNhac('tau-khua', 2)">Tập Cuối</button>
+      <div id="ds-nhac-hoat-hinh" class="danh-sach-bai-nhac" style="display: none;">
+        <button type="button" id="btn-bai-hoat-hinh-1" class="nut-bai-nhac" onclick="chonBaiNhac('hoat-hinh', 1)">Ấu Trùng Tinh Nghịch</button>
+        <button type="button" id="btn-bai-hoat-hinh-2" class="nut-bai-nhac" onclick="chonBaiNhac('hoat-hinh', 2)">Doreamon Chú Mèo Béo Đến Từ Tương Lai</button>
+        <button type="button" id="btn-bai-hoat-hinh-3" class="nut-bai-nhac" onclick="chonBaiNhac('hoat-hinh', 3)">Thám Tử Lừng Danh Conan</button>
+        <button type="button" id="btn-bai-hoat-hinh-4" class="nut-bai-nhac" onclick="chonBaiNhac('hoat-hinh', 4)">Pokemon</button>
+      </div>
+
+      <div id="ds-nhac-tau-khua" class="danh-sach-bai-nhac" style="display: none;">
+        <div class="khoi-phim-tau">
+          <button type="button" id="btn-tay-du-ki" class="nut-bai-nhac" onclick="batTatTayDuKi()">Tây Du Kí</button>
+          <div id="ds-tap-tay-du-ki" class="danh-sach-tap-con" style="display: none;">
+            <button type="button" id="btn-bai-tau-khua-1" class="nut-bai-nhac" onclick="chonBaiNhac('tau-khua', 1)">Tập 1</button>
+            <button type="button" id="btn-bai-tau-khua-2" class="nut-bai-nhac" onclick="chonBaiNhac('tau-khua', 2)">Tập Cuối</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Danh sách Truyện Ma -->
-    <div id="ds-nhac-truyen-ma" class="danh-sach-bai-nhac" style="display: none;">
-      <button type="button" id="btn-bai-truyen-ma-1" class="nut-bai-nhac" onclick="chonBaiNhac('truyen-ma', 1)">Chú Ba Duy</button>
-      <button type="button" id="btn-bai-truyen-ma-2" class="nut-bai-nhac" onclick="chonBaiNhac('truyen-ma', 2)">Thy Thanh Phạm</button>
-    </div>
+      <div id="ds-nhac-truyen-ma" class="danh-sach-bai-nhac" style="display: none;">
+        <button type="button" id="btn-bai-truyen-ma-1" class="nut-bai-nhac" onclick="chonBaiNhac('truyen-ma', 1)">Chú Ba Duy</button>
+        <button type="button" id="btn-bai-truyen-ma-2" class="nut-bai-nhac" onclick="chonBaiNhac('truyen-ma', 2)">Thy Thanh Phạm</button>
+      </div>
 
-    <!-- Danh sách HP Eric Music -->
-    <div id="ds-nhac-hp-eric" class="danh-sach-bai-nhac" style="display: none;">
-      <button type="button" id="btn-bai-hp-eric-1" class="nut-bai-nhac" onclick="chonBaiNhac('hp-eric', 1)">Lời Nhắn Gửi Cơn Mưa (Demo)</button>
-      <button type="button" id="btn-bai-hp-eric-2" class="nut-bai-nhac" onclick="chonBaiNhac('hp-eric', 2)">HP Eric - Lofi Night</button>
-    </div>
+      <div id="ds-nhac-hp-eric" class="danh-sach-bai-nhac" style="display: none;">
+        <button type="button" id="btn-bai-hp-eric-1" class="nut-bai-nhac" onclick="chonBaiNhac('hp-eric', 1)">Lời Nhắn Gửi Cơn Mưa (Demo)</button>
+        <button type="button" id="btn-bai-hp-eric-2" class="nut-bai-nhac" onclick="chonBaiNhac('hp-eric', 2)">HP Eric - Lofi Night</button>
+      </div>
 
-    <!-- Danh sách Yêu Thích -->
-    <div id="ds-nhac-yeu-thich" class="danh-sach-bai-nhac" style="display: none;"></div>
+      <div id="ds-nhac-yeu-thich" class="danh-sach-bai-nhac" style="display: none;"></div>
 
-    <!-- Khung phát video YouTube khi chọn 1 mục -->
-    <div id="khung-video-nhac" class="khung-video-nhac" style="display: none;">
-      <div class="tieu-de-bai-dang-phat">
-        <span id="ten-bai-dang-phat"></span>
-        <div class="cum-nut-dieu-khien-phat">
-          <button type="button" class="nut-menu" onclick="chuyenBaiKeTiep(-1)">◀ Trước</button>
-          <button type="button" class="nut-menu" onclick="chuyenBaiKeTiep(1)">Sau ▶</button>
-          <button type="button" id="btn-luu-yeu-thich" class="nut-menu" onclick="batTatYeuThichBaiHienTai()">☆ Lưu</button>
-          <button type="button" class="nut-menu" onclick="dongVideoNhac()">Ẩn video</button>
+      <div id="khung-video-nhac" class="khung-video-nhac" style="display: none;">
+        <div class="tieu-de-bai-dang-phat">
+          <span id="ten-bai-dang-phat"></span>
+          <div class="cum-nut-dieu-khien-phat">
+            <button type="button" class="nut-menu" onclick="chuyenBaiKeTiep(-1)">◀ Trước</button>
+            <button type="button" class="nut-menu" onclick="chuyenBaiKeTiep(1)">Sau ▶</button>
+            <button type="button" id="btn-luu-yeu-thich" class="nut-menu" onclick="batTatYeuThichBaiHienTai()">☆ Lưu</button>
+            <button type="button" class="nut-menu" onclick="dongVideoNhac()">Ẩn video</button>
+          </div>
         </div>
-      </div>
-      <div class="khung-iframe-yt">
-        <iframe id="iframe-video-nhac" src="" allow="autoplay; encrypted-media" allowfullscreen title="Video phát"></iframe>
-      </div>
-      <div id="ghi-chu-bai-hat" class="ghi-chu-bai-hat" style="display: none;"></div>
-    </div>
-  </div>
-</div>
-
-<!-- KHU VỰC ĐĂNG NHẬP / ĐĂNG KÝ TRONG Ô VUÔNG BO TRÒN CẠNH -->
-<div id="khu-vuc-xac-thuc" class="khung-xac-thuc-bo-tron view-muot">
-  <div id="hai-dong-lua-chon" class="danh-sach-lua-chon">
-    <div><button type="button" class="nut-lua-chon" onclick="hienFormDangNhap()">Đăng Nhập</button></div>
-    <div><button type="button" class="nut-lua-chon" onclick="hienFormDangKy()">Đăng Ký</button></div>
-  </div>
-
-  <!-- TRANG / FORM ĐĂNG NHẬP -->
-  <div id="form-dang-nhap" class="view-muot" style="display: none;">
-    <h3>Đăng nhập</h3>
-    <form onsubmit="return xuLyDangNhap()">
-      <table>
-        <tr>
-          <td><label for="taikhoan">Tài Khoản:</label></td>
-          <td><input type="text" id="taikhoan" name="taikhoan"></td>
-        </tr>
-        <tr>
-          <td><label for="matkhau">Mật Khẩu:</label></td>
-          <td><input type="password" id="matkhau" name="matkhau"></td>
-        </tr>
-        <tr id="dong-ma-bao-mat-admin" style="display: none;">
-          <td><label for="ma-bao-mat-admin">Mã bảo mật:</label></td>
-          <td><input type="password" id="ma-bao-mat-admin" name="ma_bao_mat_admin" placeholder="Nhập mã bảo mật"></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>
-            <input type="submit" id="btn-submit-dang-nhap" value="Đăng nhập">
-            <button type="button" class="nut-phu" onclick="veHaiDongLuaChon()">Quay lại</button>
-          </td>
-        </tr>
-      </table>
-      <div>
-        <button type="button" class="nut-quen-mk" onclick="batTatQuenMatKhau()">Quên mật khẩu</button>
-      </div>
-      <div id="loi-dang-nhap" class="thong-bao"></div>
-    </form>
-
-    <!-- KHUNG QUÊN MẬT KHẨU NẰM DƯỚI ĐĂNG NHẬP -->
-    <div id="hop-quen-mat-khau" class="hop-chuc-nang" style="display: none;">
-      <h3>Khôi phục / Đặt lại mật khẩu</h3>
-      <form onsubmit="return xuLyDatLaiMatKhau()">
-        <table>
-          <tr>
-            <td><label for="qmk-taikhoan">Tài Khoản:</label></td>
-            <td><input type="text" id="qmk-taikhoan"></td>
-          </tr>
-          <tr>
-            <td><label for="qmk-matkhau-moi">Mật khẩu mới:</label></td>
-            <td><input type="password" id="qmk-matkhau-moi"></td>
-          </tr>
-          <tr>
-            <td><label for="qmk-nhap-lai">Nhập lại MK mới:</label></td>
-            <td><input type="password" id="qmk-nhap-lai"></td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>
-              <input type="submit" value="Đặt lại mật khẩu">
-              <button type="button" class="nut-phu" onclick="dongQuenMatKhau()">Đóng</button>
-            </td>
-          </tr>
-        </table>
-        <div id="tb-quen-mk" class="thong-bao"></div>
-      </form>
-    </div>
-  </div>
-
-  <!-- TRANG / FORM ĐĂNG KÝ TÀI KHOẢN -->
-  <div id="form-dang-ky" class="view-muot" style="display: none;">
-    <h3>Tạo tài khoản mới</h3>
-    <form onsubmit="return xuLyDangKy()">
-      <table>
-        <tr>
-          <td><label for="dk-taikhoan">Tài Khoản:</label></td>
-          <td><input type="text" id="dk-taikhoan" name="dk_taikhoan"></td>
-        </tr>
-        <tr>
-          <td><label for="dk-matkhau">Mật Khẩu:</label></td>
-          <td><input type="password" id="dk-matkhau" name="dk_matkhau"></td>
-        </tr>
-        <tr>
-          <td><label for="dk-nhaplaimk">Nhập lại MK:</label></td>
-          <td><input type="password" id="dk-nhaplaimk" name="dk_nhaplaimk"></td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>
-            <input type="submit" value="Xác nhận đăng ký">
-            <button type="button" class="nut-phu" onclick="veHaiDongLuaChon()">Quay lại</button>
-          </td>
-        </tr>
-      </table>
-      <div id="loi-dang-ky" class="thong-bao"></div>
-    </form>
-  </div>
-</div>
-
-<!-- PHẦN THÔNG TIN & CÁC TRANG CHỨC NĂNG -->
-<div id="phan-thong-tin">
-  <div id="loi-chao-dang-nhap" class="chao-mung" style="display: none;"></div>
-
-  <!-- 0. KHUNG GÓC HỌC TẬP 12 -->
-  <div id="hop-hoc-tap" class="hop-chuc-nang" style="display: none;">
-    <h3>📚 Góc Học Tập Lớp 12</h3>
-    <div id="dem-nguoc-tot-nghiep" class="hop-dem-nguoc-thi">Đang tính thời gian đếm ngược...</div>
-
-    <div class="khoi-lien-ket-trong">
-      <h4>Flashcard ôn tập nhanh</h4>
-      <div class="the-flashcard">
-        <p id="fc-mon-tieu-de" style="color:#fde047; font-weight:700;">Môn học</p>
-        <p id="fc-noi-dung-hien-tai">Đang tải thẻ...</p>
-        <div style="margin-top:10px;">
-          <button type="button" class="nut-menu" onclick="latFlashcard()">Lật đáp án</button>
-          <button type="button" class="nut-phu" onclick="doiFlashcardTiep()">Thẻ tiếp theo</button>
+        <div class="khung-iframe-yt">
+          <iframe id="iframe-video-nhac" src="" allow="autoplay; encrypted-media" allowfullscreen title="Video phát"></iframe>
         </div>
+        <div id="ghi-chu-bai-hat" class="ghi-chu-bai-hat" style="display: none;"></div>
       </div>
     </div>
 
-    <div class="khoi-lien-ket-trong">
-      <h4>Sổ tay ghi chú ôn tập</h4>
-      <form onsubmit="return themGhiChuHocTap()">
-        <table>
-          <tr>
-            <td><label for="gc-mon">Môn:</label></td>
-            <td>
-              <select id="gc-mon">
-                <option value="Toán">Toán</option>
-                <option value="Vật lí">Vật lí</option>
-                <option value="Hóa học">Hóa học</option>
-                <option value="Sinh học">Sinh học</option>
-                <option value="Tiếng Anh">Tiếng Anh</option>
-                <option value="Lịch sử">Lịch sử</option>
-              </select>
-            </td>
-          </tr>
-          <tr>
-            <td><label for="gc-noidung">Ghi chú:</label></td>
-            <td><input type="text" id="gc-noidung" placeholder="Nhập công thức hoặc ý cần nhớ..."></td>
-          </tr>
-          <tr>
-            <td></td>
-            <td><input type="submit" value="Lưu ghi chú"></td>
-          </tr>
-        </table>
-      </form>
-      <div id="danh-sach-ghi-chu-12"></div>
-    </div>
-
-    <div style="margin-top: 14px;">
-      <button type="button" class="nut-menu" onclick="veTrangChu()">Quay lại Trang Chủ</button>
-      <button type="button" class="nut-phu" onclick="dongTatCaHop()">Đóng</button>
-    </div>
+    <section id="phan-de-xuat-video" class="hop-de-xuat-video" aria-label="Đề xuất video" style="display: none;">
+      <h3>🎬 Đề Xuất Video</h3>
+      <div class="luoi-de-xuat-video">
+        <button type="button" class="the-de-xuat-video" onclick="phatVideoDeXuat('hoat-hinh', 2)">
+          <div class="the-de-xuat-ten">Doreamon Chú Mèo Béo</div>
+          <div class="the-de-xuat-mo-ta">Bấm để phát video ngay</div>
+        </button>
+        <button type="button" class="the-de-xuat-video" onclick="phatVideoDeXuat('tau-khua', 1)">
+          <div class="the-de-xuat-ten">Tây Du Kí - Tập 1</div>
+          <div class="the-de-xuat-mo-ta">Bấm để phát video ngay</div>
+        </button>
+        <button type="button" class="the-de-xuat-video" onclick="phatVideoDeXuat('truyen-ma', 1)">
+          <div class="the-de-xuat-ten">Chú Ba Duy - Truyện Ma</div>
+          <div class="the-de-xuat-mo-ta">Bấm để phát video ngay</div>
+        </button>
+      </div>
+    </section>
   </div>
 
-  <!-- 1. KHUNG THÔNG TIN TÀI KHOẢN -->
-  <div id="hop-thong-tin" class="hop-chuc-nang" style="display: none;">
-    <h3>Thông tin tài khoản</h3>
-    <p><b>Tài khoản:</b> <span id="tt-taikhoan"></span></p>
-    <p><b>Số điện thoại liên kết:</b> <span id="tt-sdt">Chưa liên kết</span></p>
-    <p><b>Gmail liên kết:</b> <span id="tt-gmail">Chưa liên kết</span></p>
+  <div id="khu-vuc-xac-thuc" class="khung-xac-thuc-bo-tron view-muot">
+    <div id="hai-dong-lua-chon" class="danh-sach-lua-chon">
+      <div><button type="button" class="nut-lua-chon" onclick="hienFormDangNhap()">Đăng Nhập</button></div>
+      <div><button type="button" class="nut-lua-chon" onclick="hienFormDangKy()">Đăng Ký</button></div>
+    </div>
 
-    <div class="khoi-lien-ket-trong">
-      <h4>Liên kết số điện thoại</h4>
-      <form onsubmit="return xuLyXacNhanSdt()">
+    <div id="form-dang-nhap" class="view-muot" style="display: none;">
+      <h3>Đăng nhập</h3>
+      <form onsubmit="return xuLyDangNhap()">
         <table>
           <tr>
-            <td><label for="input-sdt">Số điện thoại:</label></td>
-            <td>
-              <input type="tel" id="input-sdt" placeholder="VD: 0912345678">
-              <button type="button" id="btn-gui-sms" class="nut-phu" onclick="guiMaSms()">Gửi mã SMS</button>
-            </td>
+            <td><label for="taikhoan">Tài Khoản:</label></td>
+            <td><input type="text" id="taikhoan" name="taikhoan"></td>
           </tr>
-          <tr id="dong-nhap-otp" style="display: none;">
-            <td><label for="input-otp">Mã xác nhận SMS:</label></td>
-            <td><input type="text" id="input-otp" maxlength="6" placeholder="Nhập mã 6 số"></td>
+          <tr>
+            <td><label for="matkhau">Mật Khẩu:</label></td>
+            <td><input type="password" id="matkhau" name="matkhau"></td>
           </tr>
-          <tr id="dong-nut-xac-nhan-sdt" style="display: none;">
+          <tr id="dong-ma-bao-mat-admin" style="display: none;">
+            <td><label for="ma-bao-mat-admin">Mã bảo mật:</label></td>
+            <td><input type="password" id="ma-bao-mat-admin" name="ma_bao_mat_admin" placeholder="Nhập mã bảo mật"></td>
+          </tr>
+          <tr>
             <td></td>
-            <td><input type="submit" value="Xác nhận liên kết"></td>
-          </tr>
-        </table>
-        <div id="hop-sms-mo-phong" class="hop-ma-mo-phong" style="display: none;"></div>
-        <div id="tb-sdt" class="thong-bao"></div>
-      </form>
-    </div>
-
-    <div class="khoi-lien-ket-trong">
-      <h4>Liên kết Gmail</h4>
-      <form onsubmit="return xuLyXacNhanGmail()">
-        <table>
-          <tr>
-            <td><label for="input-gmail">Địa chỉ Gmail:</label></td>
             <td>
-              <input type="email" id="input-gmail" placeholder="VD: tenban@gmail.com">
-              <button type="button" id="btn-gui-gmail" class="nut-phu" onclick="guiMaGmail()">Gửi mã Gmail</button>
-            </td>
-          </tr>
-          <tr id="dong-nhap-otp-gmail" style="display: none;">
-            <td><label for="input-otp-gmail">Mã xác nhận Gmail:</label></td>
-            <td><input type="text" id="input-otp-gmail" maxlength="6" placeholder="Nhập mã 6 số"></td>
-          </tr>
-          <tr id="dong-nut-xac-nhan-gmail" style="display: none;">
-            <td></td>
-            <td><input type="submit" value="Xác nhận liên kết"></td>
-          </tr>
-        </table>
-        <div id="hop-gmail-mo-phong" class="hop-ma-mo-phong" style="display: none;"></div>
-        <div id="tb-gmail" class="thong-bao"></div>
-      </form>
-    </div>
-
-    <div style="margin-top: 14px;">
-      <button type="button" class="nut-menu" onclick="veTrangChu()">Quay lại Trang Chủ</button>
-      <button type="button" class="nut-phu" onclick="dongTatCaHop()">Đóng</button>
-    </div>
-  </div>
-
-  <!-- 2. KHUNG BẢO MẬT -->
-  <div id="hop-bao-mat" class="hop-chuc-nang" style="display: none;">
-    <h3>🔒 Bảo mật</h3>
-
-    <div id="cong-vao-bao-mat" style="display: none;">
-      <p>Tài khoản đã có mã bảo mật. Vui lòng nhập mã bảo mật để vào phần Bảo mật.</p>
-      <form onsubmit="return xuLyMoKhoaBaoMat()">
-        <table>
-          <tr>
-            <td><label for="input-ma-vao-bao-mat">Mã bảo mật:</label></td>
-            <td>
-              <input type="password" id="input-ma-vao-bao-mat" placeholder="Nhập mã bảo mật">
-              <input type="submit" class="nut-phu" value="Xác nhận">
-              <button type="button" class="nut-phu" onclick="veTrangChu()">Trang Chủ</button>
+              <input type="submit" id="btn-submit-dang-nhap" value="Đăng nhập">
+              <button type="button" class="nut-phu" onclick="veHaiDongLuaChon()">Quay lại</button>
             </td>
           </tr>
         </table>
-        <div id="tb-vao-bm" class="thong-bao"></div>
+        <div><button type="button" class="nut-quen-mk" onclick="batTatQuenMatKhau()">Quên mật khẩu</button></div>
+        <div id="loi-dang-nhap" class="thong-bao"></div>
       </form>
-    </div>
 
-    <div id="noi-dung-bao-mat">
-      <p><b>Mã bảo mật hiện tại:</b> <span id="bm-hien-tai">Chưa thiết lập</span></p>
-
-      <div class="khoi-lien-ket-trong">
-        <h4>Đổi mật khẩu</h4>
-        <form onsubmit="return xuLyDoiMatKhau()">
+      <div id="hop-quen-mat-khau" class="hop-chuc-nang" style="display: none;">
+        <h3>Khôi phục / Đặt lại mật khẩu</h3>
+        <form onsubmit="return xuLyDatLaiMatKhau()">
           <table>
             <tr>
-              <td><label for="mk-cu">Mật khẩu cũ:</label></td>
-              <td><input type="password" id="mk-cu"></td>
+              <td><label for="qmk-taikhoan">Tài Khoản:</label></td>
+              <td><input type="text" id="qmk-taikhoan"></td>
             </tr>
             <tr>
-              <td><label for="mk-moi">Mật khẩu mới:</label></td>
-              <td><input type="password" id="mk-moi"></td>
+              <td><label for="qmk-matkhau-moi">Mật khẩu mới:</label></td>
+              <td><input type="password" id="qmk-matkhau-moi"></td>
             </tr>
             <tr>
-              <td><label for="mk-moi-lai">Nhập lại MK mới:</label></td>
-              <td><input type="password" id="mk-moi-lai"></td>
+              <td><label for="qmk-nhap-lai">Nhập lại MK mới:</label></td>
+              <td><input type="password" id="qmk-nhap-lai"></td>
             </tr>
             <tr>
               <td></td>
-              <td><input type="submit" value="Xác nhận đổi"></td>
+              <td>
+                <input type="submit" value="Đặt lại mật khẩu">
+                <button type="button" class="nut-phu" onclick="dongQuenMatKhau()">Đóng</button>
+              </td>
             </tr>
           </table>
-          <div id="tb-doi-mk" class="thong-bao"></div>
+          <div id="tb-quen-mk" class="thong-bao"></div>
+        </form>
+      </div>
+    </div>
+
+    <div id="form-dang-ky" class="view-muot" style="display: none;">
+      <h3>Tạo tài khoản mới</h3>
+      <form onsubmit="return xuLyDangKy()">
+        <table>
+          <tr>
+            <td><label for="dk-taikhoan">Tài Khoản:</label></td>
+            <td><input type="text" id="dk-taikhoan" name="dk_taikhoan"></td>
+          </tr>
+          <tr>
+            <td><label for="dk-matkhau">Mật Khẩu:</label></td>
+            <td><input type="password" id="dk-matkhau" name="dk_matkhau"></td>
+          </tr>
+          <tr>
+            <td><label for="dk-nhaplaimk">Nhập lại MK:</label></td>
+            <td><input type="password" id="dk-nhaplaimk" name="dk_nhaplaimk"></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>
+              <input type="submit" value="Xác nhận đăng ký">
+              <button type="button" class="nut-phu" onclick="veHaiDongLuaChon()">Quay lại</button>
+            </td>
+          </tr>
+        </table>
+        <div id="loi-dang-ky" class="thong-bao"></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="phan-thong-tin">
+    <div id="loi-chao-dang-nhap" class="chao-mung" style="display: none;"></div>
+
+    <div id="hop-goi-vip-nap-the" class="hop-chuc-nang" style="display: none;">
+      <h3>👑 Gói Dịch Vụ &amp; Nạp Thẻ</h3>
+      <p><b>Gói hiện tại:</b> <span id="trang-thai-goi-hien-tai">Thường</span></p>
+      <p><b>Số dư tài khoản:</b> <span id="so-du-tai-khoan">0 VNĐ</span></p>
+
+      <div class="the-goi-vip">
+        <div class="gia-vip-noi-bat">Gói VIP100 — 200.000 VNĐ</div>
+        <p><b>Quyền lợi:</b> Không bị kick (không bị tự động đăng xuất sau 10 phút).</p>
+        <div style="margin-top: 8px;">
+          <button type="button" id="btn-mua-vip100" class="nut-menu" onclick="muaGoiVip100()">Mua Gói VIP100 (200.000 VNĐ)</button>
+        </div>
+        <div id="tb-goi-vip" class="thong-bao"></div>
+      </div>
+
+      <div class="khoi-lien-ket-trong">
+        <h4>Nạp thẻ (Đủ loại thẻ, mệnh giá, seri, mã thẻ)</h4>
+        <form onsubmit="return xuLyNapThe()">
+          <table>
+            <tr>
+              <td><label for="nap-loai-the">Loại thẻ:</label></td>
+              <td>
+                <select id="nap-loai-the">
+                  <option value="Viettel">Viettel</option>
+                  <option value="Mobifone">Mobifone</option>
+                  <option value="Vinaphone">Vinaphone</option>
+                  <option value="Vietnamobile">Vietnamobile</option>
+                  <option value="Garena">Garena</option>
+                  <option value="Zing">Zing</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td><label for="nap-menh-gia">Mệnh giá:</label></td>
+              <td>
+                <select id="nap-menh-gia">
+                  <option value="10000">10.000 VNĐ</option>
+                  <option value="20000">20.000 VNĐ</option>
+                  <option value="50000">50.000 VNĐ</option>
+                  <option value="100000">100.000 VNĐ</option>
+                  <option value="200000">200.000 VNĐ</option>
+                  <option value="500000">500.000 VNĐ</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td><label for="nap-seri">Số seri:</label></td>
+              <td><input type="text" id="nap-seri" placeholder="Nhập số seri thẻ"></td>
+            </tr>
+            <tr>
+              <td><label for="nap-ma-the">Mã thẻ:</label></td>
+              <td><input type="text" id="nap-ma-the" placeholder="Nhập mã số thẻ"></td>
+            </tr>
+            <tr>
+              <td><label for="nap-muc-dich">Mục đích:</label></td>
+              <td>
+                <select id="nap-muc-dich">
+                  <option value="Nạp số dư tài khoản">Nạp số dư tài khoản</option>
+                  <option value="Nạp mua gói VIP100 (200.000 VNĐ)">Nạp mua gói VIP100 (200.000 VNĐ)</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>
+                <input type="submit" value="Gửi thẻ lên Admin">
+                <button type="button" class="nut-menu" onclick="veTrangChu()">Quay lại Trang Chủ</button>
+              </td>
+            </tr>
+          </table>
+          <div id="tb-nap-the" class="thong-bao"></div>
+        </form>
+      </div>
+    </div>
+
+    <div id="hop-lich-su-xem" class="hop-chuc-nang" style="display: none;">
+      <h3>🕒 Lịch Sử Xem Của Tài Khoản</h3>
+      <p>Danh sách các phim / nhạc / truyện bạn đã mở xem trên tài khoản này:</p>
+      <div id="danh-sach-lich-su-xem"></div>
+      <div style="margin-top: 14px;">
+        <button type="button" class="nut-xoa-tk" onclick="xoaLichSuXemTaiKhoan()">Xóa lịch sử xem</button>
+        <button type="button" class="nut-menu" onclick="veTrangChu()">Quay lại Trang Chủ</button>
+        <button type="button" class="nut-phu" onclick="dongTatCaHop()">Đóng</button>
+      </div>
+    </div>
+
+    <div id="hop-thu-admin" class="hop-chuc-nang" style="display: none;">
+      <h3>📩 Hộp Thư Admin — Nạp Thẻ &amp; Seri / Mã Thẻ</h3>
+      <p>Thông tin thẻ nạp từ người dùng gửi về sẽ hiển thị tại đây:</p>
+      <div id="danh-sach-thu-admin"></div>
+      <div style="margin-top: 14px;">
+        <button type="button" class="nut-menu" onclick="veTrangChu()">Quay lại Trang Chủ</button>
+        <button type="button" class="nut-phu" onclick="dongTatCaHop()">Đóng</button>
+      </div>
+    </div>
+
+    <div id="hop-hoc-tap" class="hop-chuc-nang" style="display: none;">
+      <h3>📚 Góc Học Tập Lớp 12</h3>
+      <div id="dem-nguoc-tot-nghiep" class="hop-dem-nguoc-thi">Đang tính thời gian đếm ngược...</div>
+
+      <div class="khoi-lien-ket-trong">
+        <h4>Flashcard ôn tập nhanh</h4>
+        <div class="the-flashcard">
+          <p id="fc-mon-tieu-de" style="font-weight:700;">Môn học</p>
+          <p id="fc-noi-dung-hien-tai">Đang tải thẻ...</p>
+          <div style="margin-top:10px;">
+            <button type="button" class="nut-menu" onclick="latFlashcard()">Lật đáp án</button>
+            <button type="button" class="nut-phu" onclick="doiFlashcardTiep()">Thẻ tiếp theo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="khoi-lien-ket-trong">
+        <h4>Sổ tay ghi chú ôn tập</h4>
+        <form onsubmit="return themGhiChuHocTap()">
+          <table>
+            <tr>
+              <td><label for="gc-mon">Môn:</label></td>
+              <td>
+                <select id="gc-mon">
+                  <option value="Toán">Toán</option>
+                  <option value="Vật lí">Vật lí</option>
+                  <option value="Hóa học">Hóa học</option>
+                  <option value="Sinh học">Sinh học</option>
+                  <option value="Tiếng Anh">Tiếng Anh</option>
+                  <option value="Lịch sử">Lịch sử</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td><label for="gc-noidung">Ghi chú:</label></td>
+              <td><input type="text" id="gc-noidung" placeholder="Nhập công thức hoặc ý cần nhớ..."></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td><input type="submit" value="Lưu ghi chú"></td>
+            </tr>
+          </table>
+        </form>
+        <div id="danh-sach-ghi-chu-12"></div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <button type="button" class="nut-menu" onclick="veTrangChu()">Quay lại Trang Chủ</button>
+        <button type="button" class="nut-phu" onclick="dongTatCaHop()">Đóng</button>
+      </div>
+    </div>
+
+    <div id="hop-thong-tin" class="hop-chuc-nang" style="display: none;">
+      <h3>Thông tin tài khoản</h3>
+      <p><b>Tài khoản:</b> <span id="tt-taikhoan"></span></p>
+      <p><b>Gói dịch vụ:</b> <span id="tt-goi-vip">Thường</span></p>
+      <p><b>Số dư:</b> <span id="tt-so-du">0 VNĐ</span></p>
+      <p><b>Số điện thoại liên kết:</b> <span id="tt-sdt">Chưa liên kết</span></p>
+      <p><b>Gmail liên kết:</b> <span id="tt-gmail">Chưa liên kết</span></p>
+
+      <div class="khoi-lien-ket-trong">
+        <h4>Liên kết số điện thoại</h4>
+        <form onsubmit="return xuLyXacNhanSdt()">
+          <table>
+            <tr>
+              <td><label for="input-sdt">Số điện thoại:</label></td>
+              <td>
+                <input type="tel" id="input-sdt" placeholder="VD: 0912345678">
+                <button type="button" id="btn-gui-sms" class="nut-phu" onclick="guiMaSms()">Gửi mã SMS</button>
+              </td>
+            </tr>
+            <tr id="dong-nhap-otp" style="display: none;">
+              <td><label for="input-otp">Mã xác nhận SMS:</label></td>
+              <td><input type="text" id="input-otp" maxlength="6" placeholder="Nhập mã 6 số"></td>
+            </tr>
+            <tr id="dong-nut-xac-nhan-sdt" style="display: none;">
+              <td></td>
+              <td><input type="submit" value="Xác nhận liên kết"></td>
+            </tr>
+          </table>
+          <div id="hop-sms-mo-phong" class="hop-ma-mo-phong" style="display: none;"></div>
+          <div id="tb-sdt" class="thong-bao"></div>
         </form>
       </div>
 
       <div class="khoi-lien-ket-trong">
-        <h4 id="tieu-de-them-ma-bm">Thêm mã bảo mật</h4>
-        <form onsubmit="return xuLyThemMaBaoMat()">
+        <h4>Liên kết Gmail</h4>
+        <form onsubmit="return xuLyXacNhanGmail()">
           <table>
-            <tr id="dong-ma-bm-cu" style="display: none;">
-              <td><label for="input-ma-bao-mat-cu">Mã bảo mật cũ:</label></td>
-              <td><input type="password" id="input-ma-bao-mat-cu" placeholder="Nhập mã bảo mật cũ"></td>
-            </tr>
             <tr>
-              <td><label for="input-ma-bao-mat-moi">Mã bảo mật mới:</label></td>
-              <td><input type="password" id="input-ma-bao-mat-moi" placeholder="Nhập mã bảo mật mới"></td>
+              <td><label for="input-gmail">Địa chỉ Gmail:</label></td>
+              <td>
+                <input type="email" id="input-gmail" placeholder="VD: tenban@gmail.com">
+                <button type="button" id="btn-gui-gmail" class="nut-phu" onclick="guiMaGmail()">Gửi mã Gmail</button>
+              </td>
             </tr>
-            <tr>
-              <td><label for="input-ma-bao-mat-lai">Xác nhận mã mới:</label></td>
-              <td><input type="password" id="input-ma-bao-mat-lai" placeholder="Nhập lại mã bảo mật mới"></td>
+            <tr id="dong-nhap-otp-gmail" style="display: none;">
+              <td><label for="input-otp-gmail">Mã xác nhận Gmail:</label></td>
+              <td><input type="text" id="input-otp-gmail" maxlength="6" placeholder="Nhập mã 6 số"></td>
             </tr>
-            <tr>
+            <tr id="dong-nut-xac-nhan-gmail" style="display: none;">
               <td></td>
-              <td><input type="submit" id="btn-luu-ma-bm" value="Lưu mã bảo mật"></td>
+              <td><input type="submit" value="Xác nhận liên kết"></td>
             </tr>
           </table>
-          <div id="tb-ma-bm" class="thong-bao"></div>
+          <div id="hop-gmail-mo-phong" class="hop-ma-mo-phong" style="display: none;"></div>
+          <div id="tb-gmail" class="thong-bao"></div>
         </form>
       </div>
 
@@ -1508,145 +1234,169 @@
         <button type="button" class="nut-phu" onclick="dongTatCaHop()">Đóng</button>
       </div>
     </div>
-  </div>
 
-  <!-- 3. KHUNG GIÁM SÁT TÀI KHOẢN (TRANG RIÊNG DÀNH CHO ADMIN) -->
-  <div id="hop-giam-sat-tai-khoan" class="hop-chuc-nang" style="display: none;">
-    <h3>🛡️ Giám Sát Tài Khoản</h3>
-    <p>Quản lý tài khoản người dùng (Tài Khoản, Mật Khẩu, Mã BM, SĐT, Gmail, Trạng Thái):</p>
+    <div id="hop-bao-mat" class="hop-chuc-nang" style="display: none;">
+      <h3>🔒 Bảo mật</h3>
 
-    <div class="thanh-bo-loc-gs">
-      <input type="text" id="gs-tim-kiem" placeholder="Tìm theo TK, SĐT, Gmail..." oninput="renderBangGiamSatTaiKhoan()">
-      <select id="gs-loc-bm" onchange="renderBangGiamSatTaiKhoan()">
-        <option value="all">Lọc: Tất cả</option>
-        <option value="has-bm">Đã có mã bảo mật</option>
-        <option value="no-bm">Chưa có mã bảo mật</option>
-      </select>
+      <div id="cong-vao-bao-mat" style="display: none;">
+        <p>Tài khoản đã có mã bảo mật. Vui lòng nhập mã bảo mật để vào phần Bảo mật.</p>
+        <form onsubmit="return xuLyMoKhoaBaoMat()">
+          <table>
+            <tr>
+              <td><label for="input-ma-vao-bao-mat">Mã bảo mật:</label></td>
+              <td>
+                <input type="password" id="input-ma-vao-bao-mat" placeholder="Nhập mã bảo mật">
+                <input type="submit" class="nut-phu" value="Xác nhận">
+                <button type="button" class="nut-phu" onclick="veTrangChu()">Trang Chủ</button>
+              </td>
+            </tr>
+          </table>
+          <div id="tb-vao-bm" class="thong-bao"></div>
+        </form>
+      </div>
+
+      <div id="noi-dung-bao-mat">
+        <p><b>Mã bảo mật hiện tại:</b> <span id="bm-hien-tai">Chưa thiết lập</span></p>
+
+        <div class="khoi-lien-ket-trong">
+          <h4>Đổi mật khẩu</h4>
+          <form onsubmit="return xuLyDoiMatKhau()">
+            <table>
+              <tr>
+                <td><label for="mk-cu">Mật khẩu cũ:</label></td>
+                <td><input type="password" id="mk-cu"></td>
+              </tr>
+              <tr>
+                <td><label for="mk-moi">Mật khẩu mới:</label></td>
+                <td><input type="password" id="mk-moi"></td>
+              </tr>
+              <tr>
+                <td><label for="mk-moi-lai">Nhập lại MK mới:</label></td>
+                <td><input type="password" id="mk-moi-lai"></td>
+              </tr>
+              <tr>
+                <td></td>
+                <td><input type="submit" value="Xác nhận đổi"></td>
+              </tr>
+            </table>
+            <div id="tb-doi-mk" class="thong-bao"></div>
+          </form>
+        </div>
+
+        <div class="khoi-lien-ket-trong">
+          <h4 id="tieu-de-them-ma-bm">Thêm mã bảo mật</h4>
+          <form onsubmit="return xuLyThemMaBaoMat()">
+            <table>
+              <tr id="dong-ma-bm-cu" style="display: none;">
+                <td><label for="input-ma-bao-mat-cu">Mã bảo mật cũ:</label></td>
+                <td><input type="password" id="input-ma-bao-mat-cu" placeholder="Nhập mã bảo mật cũ"></td>
+              </tr>
+              <tr>
+                <td><label for="input-ma-bao-mat-moi">Mã bảo mật mới:</label></td>
+                <td><input type="password" id="input-ma-bao-mat-moi" placeholder="Nhập mã bảo mật mới"></td>
+              </tr>
+              <tr>
+                <td><label for="input-ma-bao-mat-lai">Xác nhận mã mới:</label></td>
+                <td><input type="password" id="input-ma-bao-mat-lai" placeholder="Nhập lại mã bảo mật mới"></td>
+              </tr>
+              <tr>
+                <td></td>
+                <td><input type="submit" id="btn-luu-ma-bm" value="Lưu mã bảo mật"></td>
+              </tr>
+            </table>
+            <div id="tb-ma-bm" class="thong-bao"></div>
+          </form>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <button type="button" class="nut-menu" onclick="veTrangChu()">Quay lại Trang Chủ</button>
+          <button type="button" class="nut-phu" onclick="dongTatCaHop()">Đóng</button>
+        </div>
+      </div>
     </div>
 
-    <div class="khung-bang-cuon">
-      <table class="bang-giam-sat">
-        <thead>
-          <tr>
-            <th>Tài Khoản</th>
-            <th>Mật Khẩu</th>
-            <th>Mã BM</th>
-            <th>SĐT</th>
-            <th>Gmail</th>
-            <th>Trạng Thái</th>
-            <th>Thao tác</th>
-          </tr>
-        </thead>
-        <tbody id="tbody-giam-sat-tk"></tbody>
-      </table>
-    </div>
+    <div id="hop-giam-sat-tai-khoan" class="hop-chuc-nang" style="display: none;">
+      <h3>🛡️ Giám Sát Tài Khoản</h3>
+      <p>Quản lý tài khoản người dùng (Tài Khoản, Mật Khẩu, Gói VIP100, Số Dư, SĐT, Gmail, Trạng Thái):</p>
 
-    <div class="khoi-lien-ket-trong">
-      <h4>Đổi mật khẩu &amp; mã bảo mật cho người dùng</h4>
-      <form onsubmit="return xuLyAdminCapNhatNguoiDung()">
-        <table>
-          <tr>
-            <td><label for="gs-taikhoan">Tài Khoản người dùng:</label></td>
-            <td><input type="text" id="gs-taikhoan" placeholder="Nhập tên tài khoản"></td>
-          </tr>
-          <tr>
-            <td><label for="gs-matkhau-moi">Mật khẩu mới:</label></td>
-            <td><input type="text" id="gs-matkhau-moi" placeholder="Để trống nếu không đổi"></td>
-          </tr>
-          <tr>
-            <td><label for="gs-mabm-moi">Mã bảo mật mới:</label></td>
-            <td><input type="text" id="gs-mabm-moi" placeholder="Để trống nếu không đổi"></td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>
-              <input type="submit" value="Cập nhật cho người dùng">
-              <button type="button" class="nut-phu" onclick="veTrangChu()">Quay lại Trang Chủ</button>
-            </td>
-          </tr>
+      <div class="thanh-bo-loc-gs">
+        <input type="text" id="gs-tim-kiem" placeholder="Tìm theo TK, SĐT, Gmail..." oninput="renderBangGiamSatTaiKhoan()">
+        <select id="gs-loc-bm" onchange="renderBangGiamSatTaiKhoan()">
+          <option value="all">Lọc: Tất cả</option>
+          <option value="has-bm">Đã có mã bảo mật</option>
+          <option value="no-bm">Chưa có mã bảo mật</option>
+        </select>
+      </div>
+
+      <div class="khung-bang-cuon">
+        <table class="bang-giam-sat">
+          <thead>
+            <tr>
+              <th>Tài Khoản</th>
+              <th>Mật Khẩu</th>
+              <th>Gói</th>
+              <th>Số Dư</th>
+              <th>SĐT</th>
+              <th>Gmail</th>
+              <th>Trạng Thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-giam-sat-tk"></tbody>
         </table>
-        <div id="tb-giam-sat" class="thong-bao"></div>
-      </form>
-    </div>
+      </div>
 
-    <div class="khoi-lien-ket-trong">
-      <h4>Nhật ký thao tác Admin</h4>
-      <div id="nhat-ky-admin" class="nhat-ky-admin-box"></div>
+      <div class="khoi-lien-ket-trong">
+        <h4>Đổi mật khẩu &amp; mã bảo mật cho người dùng</h4>
+        <form onsubmit="return xuLyAdminCapNhatNguoiDung()">
+          <table>
+            <tr>
+              <td><label for="gs-taikhoan">Tài Khoản người dùng:</label></td>
+              <td><input type="text" id="gs-taikhoan" placeholder="Nhập tên tài khoản"></td>
+            </tr>
+            <tr>
+              <td><label for="gs-matkhau-moi">Mật khẩu mới:</label></td>
+              <td><input type="text" id="gs-matkhau-moi" placeholder="Để trống nếu không đổi"></td>
+            </tr>
+            <tr>
+              <td><label for="gs-mabm-moi">Mã bảo mật mới:</label></td>
+              <td><input type="text" id="gs-mabm-moi" placeholder="Để trống nếu không đổi"></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>
+                <input type="submit" value="Cập nhật cho người dùng">
+                <button type="button" class="nut-phu" onclick="veTrangChu()">Quay lại Trang Chủ</button>
+              </td>
+            </tr>
+          </table>
+          <div id="tb-giam-sat" class="thong-bao"></div>
+        </form>
+      </div>
+
+      <div class="khoi-lien-ket-trong">
+        <h4>Nhật ký thao tác Admin</h4>
+        <div id="nhat-ky-admin" class="nhat-ky-admin-box"></div>
+      </div>
     </div>
   </div>
 
-  <!-- 4. KHUNG DANH SÁCH ADMIN -->
-  <div id="hop-danh-sach-admin" class="hop-chuc-nang" style="display: none;">
-    <h3>⚡ Danh sách admin</h3>
-    <div class="luoi-admin">
-      <div class="khung-anh-sam-set">
-        <span class="tia-set goc-trai-tren">⚡</span>
-        <span class="tia-set goc-phai-tren">⚡</span>
-        <span class="tia-set goc-trai-duoi">⚡</span>
-        <span class="tia-set goc-phai-duoi">⚡</span>
-        <img class="anh-admin" src="" alt="Admin 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="anh-admin" style="display:none; align-items:center; justify-content:center; color:#fde047; font-size:12px;">Chưa gắn link ảnh 1</div>
-        <div class="nhan-admin">Ngô Hoàng Phúc</div>
-        <div class="vai-tro-admin">Founder / PhucADMIN</div>
-      </div>
-
-      <div class="khung-anh-sam-set">
-        <span class="tia-set goc-trai-tren">⚡</span>
-        <span class="tia-set goc-phai-tren">⚡</span>
-        <span class="tia-set goc-trai-duoi">⚡</span>
-        <span class="tia-set goc-phai-duoi">⚡</span>
-        <img class="anh-admin" src="" alt="Admin 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="anh-admin" style="display:none; align-items:center; justify-content:center; color:#fde047; font-size:12px;">Chưa gắn link ảnh 2</div>
-        <div class="nhan-admin">HP Eric</div>
-        <div class="vai-tro-admin">Music &amp; Creative</div>
-      </div>
-
-      <div class="khung-anh-sam-set">
-        <span class="tia-set goc-trai-tren">⚡</span>
-        <span class="tia-set goc-phai-tren">⚡</span>
-        <span class="tia-set goc-trai-duoi">⚡</span>
-        <span class="tia-set goc-phai-duoi">⚡</span>
-        <img class="anh-admin" src="" alt="Admin 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="anh-admin" style="display:none; align-items:center; justify-content:center; color:#fde047; font-size:12px;">Chưa gắn link ảnh 3</div>
-        <div class="nhan-admin">Admin #3</div>
-        <div class="vai-tro-admin">Moderator</div>
-      </div>
-
-      <div class="khung-anh-sam-set">
-        <span class="tia-set goc-trai-tren">⚡</span>
-        <span class="tia-set goc-phai-tren">⚡</span>
-        <span class="tia-set goc-trai-duoi">⚡</span>
-        <span class="tia-set goc-phai-duoi">⚡</span>
-        <img class="anh-admin" src="" alt="Admin 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="anh-admin" style="display:none; align-items:center; justify-content:center; color:#fde047; font-size:12px;">Chưa gắn link ảnh 4</div>
-        <div class="nhan-admin">Admin #4</div>
-        <div class="vai-tro-admin">Support</div>
-      </div>
-
-      <div class="khung-anh-sam-set">
-        <span class="tia-set goc-trai-tren">⚡</span>
-        <span class="tia-set goc-phai-tren">⚡</span>
-        <span class="tia-set goc-trai-duoi">⚡</span>
-        <span class="tia-set goc-phai-duoi">⚡</span>
-        <img class="anh-admin" src="" alt="Admin 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="anh-admin" style="display:none; align-items:center; justify-content:center; color:#fde047; font-size:12px;">Chưa gắn link ảnh 5</div>
-        <div class="nhan-admin">Admin #5</div>
-        <div class="vai-tro-admin">System</div>
-      </div>
-    </div>
-    <button type="button" class="nut-menu" onclick="veTrangChu()">Quay lại Trang Chủ</button>
-    <button type="button" class="nut-phu" onclick="dongTatCaHop()">Đóng</button>
-  </div>
-
-  <!-- CHÂN TRANG -->
   <footer class="chan-trang">
-    Chịu trách nhiệm nội dung: Ngô Hoàng Phúc ©2026 Công ty Cổ phần 26 Sơn La 36 Thanh Hóa<br>
-    Địa chỉ: Ngan Dừa, Hồng Dân, P.Bạc Liêu, Cà Mau. Điện thoại: 035 3772 663. Email: hoangphuc19122009@gmail.com.<br>
-    Giấy phép cung cấp dịch vụ trò chơi điện tử trên mạng số 107/GCN-PTTH&amp;TTĐT.
+    <div class="thanh-dieu-huong-cuoi">
+      <button type="button" class="nut-cuoi-trang-chu" onclick="veTrangChuTuLogo()">Trang chủ</button>
+      <button type="button" class="nut-goi-y-tim" onclick="apDungGoiYTimKiem('Doreamon')">Gợi ý: Doreamon</button>
+      <button type="button" class="nut-goi-y-tim" onclick="apDungGoiYTimKiem('Conan')">Gợi ý: Conan</button>
+      <button type="button" class="nut-goi-y-tim" onclick="apDungGoiYTimKiem('Tây Du Kí')">Gợi ý: Tây Du Kí</button>
+      <button type="button" class="nut-goi-y-tim" onclick="apDungGoiYTimKiem('Remix')">Gợi ý: Nhạc Remix</button>
+    </div>
+    Khofilm - Xem phim online miễn phí chất lượng cao với phụ đề tiếng việt - thuyết minh - lồng tiếng.<br>
+    Chịu trách nhiệm nội dung: Ngô Hoàng Phúc ©2026 KHOFILM. Liên hệ: hoangphuc19122009@gmail.com.
   </footer>
 </div>
 
 <script>
+  const VIP100_PRICE = 200000;
+
   const CONFIG = {
     storageKey: "danh_sach_tai_khoan_kc",
     sessionKey: "phien_dang_nhap_kc",
@@ -1654,6 +1404,8 @@
     prefsKey: "tuy_chon_giao_dien_kc",
     notesKey: "ghi_chu_hoc_tap_12_kc",
     logsKey: "nhat_ky_admin_kc",
+    historyKey: "lich_su_xem_tai_khoan_kc",
+    inboxKey: "hop_thu_nap_the_admin_kc",
     zaloBubbleHiddenKey: "an_bong_bong_zalo_kc",
     zaloUrl: "https://zaloapp.com/qr/p/oz4qxnue3gb9?src=qr",
     supportUrl: "https://zaloapp.com/qr/p/oz4qxnue3gb9?src=qr",
@@ -1663,13 +1415,9 @@
     maxAdminWrongCode: 5,
     adminLockMs: 5 * 60 * 1000,
     sessionTimeoutMs: 10 * 60 * 1000,
-    defaultTitle: "🫥Hoàng Phúc 12A3🪽",
+    defaultTitle: "KHOFILM🪽",
     snowCount: 35,
-    emailJs: {
-      publicKey: "",
-      serviceId: "",
-      templateId: ""
-    }
+    emailJs: { publicKey: "", serviceId: "", templateId: "" }
   };
 
   const DANH_SACH_NHAC = {
@@ -1699,7 +1447,7 @@
       { id: 2, ten: "Thy Thanh Phạm", videoId: "OeFh_8Dg1fs", ghiChu: "Truyện ma đêm khuya" }
     ],
     "hp-eric": [
-      { id: 1, ten: "Lời Nhắn Gửi Cơn Mưa (Demo)", videoId: "6tvidyY8ycE", ghiChu: "Góc sáng tác / Indie Pop Ballad — HP Eric (có thể thay videoId demo của riêng bạn)" },
+      { id: 1, ten: "Lời Nhắn Gửi Cơn Mưa (Demo)", videoId: "6tvidyY8ycE", ghiChu: "Góc sáng tác / Indie Pop Ballad — HP Eric" },
       { id: 2, ten: "HP Eric - Lofi Night", videoId: "YuUg1xxQJOA", ghiChu: "Góc Lofi / Beat cá nhân — HP Eric" }
     ]
   };
@@ -1736,15 +1484,325 @@
       if (!raw) return fallback;
       const parsed = JSON.parse(raw);
       return parsed !== null && parsed !== undefined ? parsed : fallback;
-    } catch (e) {
-      return fallback;
-    }
+    } catch (e) { return fallback; }
   }
 
   function writeJsonStorage(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch (e) {}
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  function formatVnd(soTien) {
+    return (Number(soTien) || 0).toLocaleString("vi-VN") + " VNĐ";
+  }
+
+  function isUserVip100(info) {
+    return !!(info && info.isVip100);
+  }
+
+  function capNhatHienThiVipVaSoDu() {
+    if (!state.currentUser) return;
+    const info = layThongTinTk(state.currentUser);
+    const vip = isUserVip100(info);
+    const soDu = (info && typeof info.soDu === "number") ? info.soDu : 0;
+
+    const badgeGoc = document.getElementById("badge-vip-goc");
+    if (badgeGoc) badgeGoc.style.display = vip ? "inline-flex" : "none";
+
+    const ttGoi = document.getElementById("tt-goi-vip");
+    if (ttGoi) ttGoi.innerText = vip ? "VIP100 (Không bị kick sau 10 phút)" : "Thường";
+
+    const ttSoDu = document.getElementById("tt-so-du");
+    if (ttSoDu) ttSoDu.innerText = formatVnd(soDu);
+
+    const trangThaiGoi = document.getElementById("trang-thai-goi-hien-tai");
+    if (trangThaiGoi) {
+      trangThaiGoi.innerText = vip
+        ? "👑 VIP100 — Không bị kick (không tự động đăng xuất sau 10 phút)"
+        : "Thường (tự đăng xuất sau 10 phút không hoạt động)";
+    }
+
+    const soDuEl = document.getElementById("so-du-tai-khoan");
+    if (soDuEl) soDuEl.innerText = formatVnd(soDu);
+
+    const btnMuaVip = document.getElementById("btn-mua-vip100");
+    if (btnMuaVip) {
+      btnMuaVip.innerText = vip ? "✓ Đang sở hữu Gói VIP100" : "Mua Gói VIP100 (200.000 VNĐ)";
+    }
+  }
+
+  function muaGoiVip100() {
+    capNhatHoatDongPhien();
+    if (!state.currentUser) return;
+    const info = layThongTinTk(state.currentUser);
+    const tbEl = document.getElementById("tb-goi-vip");
+    if (!info || !tbEl) return;
+
+    tbEl.className = "thong-bao";
+    tbEl.innerText = "";
+
+    if (info.isVip100) {
+      tbEl.className = "thong-bao thong-bao-thanh-cong";
+      tbEl.innerText = "Tài khoản của bạn đã kích hoạt gói VIP100 (không bị kick sau 10 phút)!";
+      return;
+    }
+
+    const soDuHienTai = Number(info.soDu) || 0;
+    if (soDuHienTai < VIP100_PRICE) {
+      tbEl.innerText = "Số dư hiện tại (" + formatVnd(soDuHienTai) + ") chưa đủ 200.000 VNĐ. Hãy nạp thẻ bên dưới và gửi lên Hộp Thư Admin!";
+      return;
+    }
+
+    luuThongTinTk(state.currentUser, {
+      ...info,
+      isVip100: true,
+      soDu: soDuHienTai - VIP100_PRICE
+    });
+
+    capNhatHienThiVipVaSoDu();
+    tbEl.className = "thong-bao thong-bao-thanh-cong";
+    tbEl.innerText = "Đã mua thành công gói VIP100! Tài khoản sẽ không bị kick sau 10 phút.";
+    hienToast("Đã kích hoạt VIP100 cho " + state.currentUser, "ok");
+  }
+
+  function layToanBoLichSuXem() {
+    const obj = readJsonStorage(CONFIG.historyKey, {});
+    return (obj && typeof obj === "object" && !Array.isArray(obj)) ? obj : {};
+  }
+
+  function layLichSuCuaTaiKhoan(tk) {
+    if (!tk) return [];
+    const list = layToanBoLichSuXem()[tk];
+    return Array.isArray(list) ? list : [];
+  }
+
+  function luuLichSuCuaTaiKhoan(tk, list) {
+    if (!tk) return;
+    const all = layToanBoLichSuXem();
+    all[tk] = list.slice(0, 40);
+    writeJsonStorage(CONFIG.historyKey, all);
+  }
+
+  function ghiNhanLichSuXem(tk, theLoai, bai) {
+    if (!tk || !bai) return;
+    const list = layLichSuCuaTaiKhoan(tk);
+    const tg = new Date().toLocaleString("vi-VN", {
+      hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit"
+    });
+    const locTrung = list.filter(function(item) {
+      return !(item.theLoai === theLoai && item.id === bai.id);
+    });
+    locTrung.unshift({ theLoai: theLoai, id: bai.id, ten: bai.ten, thoiGian: tg });
+    luuLichSuCuaTaiKhoan(tk, locTrung);
+  }
+
+  function renderLichSuXem() {
+    const box = document.getElementById("danh-sach-lich-su-xem");
+    if (!box) return;
+    const list = layLichSuCuaTaiKhoan(state.currentUser);
+    box.innerHTML = "";
+    if (list.length === 0) {
+      box.innerHTML = '<p style="font-size:13.5px; color:#94a3b8;">Tài khoản này chưa có lịch sử xem video/nhạc nào.</p>';
+      return;
+    }
+    list.forEach(function(item) {
+      const div = document.createElement("div");
+      div.className = "danh-sach-ghi-chu-item";
+
+      const infoDiv = document.createElement("div");
+      infoDiv.innerHTML = '<b>' + item.ten + '</b><div style="font-size:12px; color:#94a3b8;">Xem lúc: ' + item.thoiGian + '</div>';
+
+      const btnXemLai = document.createElement("button");
+      btnXemLai.type = "button";
+      btnXemLai.className = "nut-menu";
+      btnXemLai.innerText = "Xem lại";
+      btnXemLai.onclick = function() {
+        veTrangChu();
+        chonBaiNhac(item.theLoai, item.id);
+      };
+
+      div.appendChild(infoDiv);
+      div.appendChild(btnXemLai);
+      box.appendChild(div);
+    });
+  }
+
+  function xoaLichSuXemTaiKhoan() {
+    capNhatHoatDongPhien();
+    if (!state.currentUser) return;
+    luuLichSuCuaTaiKhoan(state.currentUser, []);
+    renderLichSuXem();
+    hienToast("Đã xóa lịch sử xem của tài khoản", "ok");
+  }
+
+  function layDanhSachThuAdmin() {
+    const arr = readJsonStorage(CONFIG.inboxKey, []);
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function luuDanhSachThuAdmin(arr) {
+    writeJsonStorage(CONFIG.inboxKey, arr);
+  }
+
+  function xuLyNapThe() {
+    capNhatHoatDongPhien();
+    if (!state.currentUser) return false;
+
+    const loaiThe = document.getElementById("nap-loai-the").value;
+    const menhGia = Number(document.getElementById("nap-menh-gia").value) || 0;
+    const seri = document.getElementById("nap-seri").value.trim();
+    const maThe = document.getElementById("nap-ma-the").value.trim();
+    const mucDich = document.getElementById("nap-muc-dich").value;
+    const tbEl = document.getElementById("tb-nap-the");
+
+    tbEl.className = "thong-bao";
+    tbEl.innerText = "";
+
+    if (!seri || !maThe) {
+      tbEl.innerText = "Vui lòng nhập đầy đủ Số seri và Mã thẻ!";
+      return false;
+    }
+
+    const thuMoi = {
+      id: "CARD_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+      taiKhoan: state.currentUser,
+      loaiThe: loaiThe,
+      menhGia: menhGia,
+      seri: seri,
+      maThe: maThe,
+      mucDich: mucDich,
+      trangThai: "Chờ Admin duyệt",
+      thoiGian: new Date().toLocaleString("vi-VN")
+    };
+
+    const dsThu = layDanhSachThuAdmin();
+    dsThu.unshift(thuMoi);
+    luuDanhSachThuAdmin(dsThu);
+
+    document.getElementById("nap-seri").value = "";
+    document.getElementById("nap-ma-the").value = "";
+
+    tbEl.className = "thong-bao thong-bao-thanh-cong";
+    tbEl.innerText = "Đã gửi thông tin thẻ (" + loaiThe + " - " + formatVnd(menhGia) + ", Seri: " + seri + ", Mã thẻ: " + maThe + ") tới Hộp Thư Admin!";
+    hienToast("Đã gửi seri & mã thẻ vào Hộp Thư Admin", "ok");
+    return false;
+  }
+
+  function duyetThuNapThe(thuId, kichHoatVip) {
+    capNhatHoatDongPhien();
+    if (state.currentUser !== CONFIG.adminUsername) return;
+    const dsThu = layDanhSachThuAdmin();
+    const idx = dsThu.findIndex(function(x) { return x.id === thuId; });
+    if (idx === -1) return;
+
+    const thu = dsThu[idx];
+    const info = layThongTinTk(thu.taiKhoan);
+    if (!info) {
+      hienToast("Tài khoản " + thu.taiKhoan + " không tồn tại", "err");
+      return;
+    }
+
+    luuThongTinTk(thu.taiKhoan, {
+      ...info,
+      isVip100: kichHoatVip ? true : !!info.isVip100,
+      soDu: (Number(info.soDu) || 0) + (Number(thu.menhGia) || 0)
+    });
+
+    dsThu[idx].trangThai = kichHoatVip ? "Đã duyệt & cấp VIP100" : ("Đã cộng " + formatVnd(thu.menhGia));
+    luuDanhSachThuAdmin(dsThu);
+    themNhatKyAdmin("Duyệt thẻ " + thu.loaiThe + " (" + formatVnd(thu.menhGia) + ") cho " + thu.taiKhoan + (kichHoatVip ? " + VIP100" : ""));
+    renderHopThuAdmin();
+    renderBangGiamSatTaiKhoan();
+    hienToast("Đã duyệt thẻ cho " + thu.taiKhoan, "ok");
+  }
+
+  function xoaThuAdmin(thuId) {
+    capNhatHoatDongPhien();
+    if (state.currentUser !== CONFIG.adminUsername) return;
+    luuDanhSachThuAdmin(layDanhSachThuAdmin().filter(function(x) { return x.id !== thuId; }));
+    renderHopThuAdmin();
+    hienToast("Đã xóa thư nạp thẻ", "ok");
+  }
+
+  function renderHopThuAdmin() {
+    const box = document.getElementById("danh-sach-thu-admin");
+    if (!box) return;
+    const dsThu = layDanhSachThuAdmin();
+    box.innerHTML = "";
+    if (dsThu.length === 0) {
+      box.innerHTML = '<p style="font-size:13.5px; color:#94a3b8;">Hộp thư Admin hiện chưa có thẻ nào được gửi tới.</p>';
+      return;
+    }
+
+    dsThu.forEach(function(thu) {
+      const div = document.createElement("div");
+      div.className = "the-thu-admin";
+      div.innerHTML =
+        '<div><b>👤 Tài khoản:</b> ' + thu.taiKhoan + ' • <span style="color:var(--accent-gold);">' + thu.trangThai + '</span></div>' +
+        '<div><b>💳 Loại thẻ &amp; mệnh giá:</b> ' + thu.loaiThe + ' — ' + formatVnd(thu.menhGia) + '</div>' +
+        '<div><b>🔢 Số seri:</b> <span class="ma-otp-noi-bat">' + thu.seri + '</span> | <b>🔑 Mã thẻ:</b> <span class="ma-otp-noi-bat">' + thu.maThe + '</span></div>' +
+        '<div style="font-size:12px; color:#94a3b8;">Mục đích: ' + thu.mucDich + ' • Lúc: ' + thu.thoiGian + '</div>';
+
+      const nutRow = document.createElement("div");
+      nutRow.style.marginTop = "8px";
+
+      const btnCongTien = document.createElement("button");
+      btnCongTien.type = "button";
+      btnCongTien.className = "nut-chon-tk";
+      btnCongTien.innerText = "Cộng số dư";
+      btnCongTien.onclick = function() { duyetThuNapThe(thu.id, false); };
+
+      const btnCapVip = document.createElement("button");
+      btnCapVip.type = "button";
+      btnCapVip.className = "nut-menu";
+      btnCapVip.innerText = "Cộng số dư + Cấp VIP100";
+      btnCapVip.onclick = function() { duyetThuNapThe(thu.id, true); };
+
+      const btnXoa = document.createElement("button");
+      btnXoa.type = "button";
+      btnXoa.className = "nut-xoa-tk";
+      btnXoa.style.marginLeft = "6px";
+      btnXoa.innerText = "Xóa";
+      btnXoa.onclick = function() { xoaThuAdmin(thu.id); };
+
+      nutRow.appendChild(btnCongTien);
+      nutRow.appendChild(btnCapVip);
+      nutRow.appendChild(btnXoa);
+      div.appendChild(nutRow);
+      box.appendChild(div);
+    });
+  }
+
+  function veTrangChuTuLogo() {
+    if (state.currentUser) veTrangChu();
+    else {
+      anCacHopChucNang();
+      hienTrangChuChinh();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function phatVideoDeXuat(theLoai, soThuTu) {
+    if (!state.currentUser) {
+      hienToast("Vui lòng đăng nhập để phát video đề xuất", "err");
+      hienFormDangNhap();
+      return;
+    }
+    chonBaiNhac(theLoai, soThuTu);
+    const khung = document.getElementById("khung-video-nhac");
+    if (khung) khung.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function apDungGoiYTimKiem(tuKhoa) {
+    if (state.currentUser) capNhatHoatDongPhien();
+    const inp = document.getElementById("input-tim-nhac");
+    if (inp) {
+      inp.value = tuKhoa;
+      inp.focus();
+      renderKetQuaTimNhac();
+    }
+    const khungKq = document.getElementById("khung-ket-qua-tim-nhac");
+    if (khungKq && khungKq.style.display === "flex") khungKq.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    else hienToast("Gợi ý tìm kiếm: " + tuKhoa, "ok");
   }
 
   function moTrangZaloTuBongBong() {
@@ -1756,9 +1814,7 @@
     if (ev) ev.stopPropagation();
     const el = document.getElementById("bong-bong-zalo");
     if (el) el.style.display = "none";
-    try {
-      localStorage.setItem(CONFIG.zaloBubbleHiddenKey, "1");
-    } catch (e) {}
+    try { localStorage.setItem(CONFIG.zaloBubbleHiddenKey, "1"); } catch (e) {}
     hienToast("Đã tắt bong bóng Zalo", "ok");
   }
 
@@ -1766,21 +1822,15 @@
     dongMenu3Gach();
     const el = document.getElementById("bong-bong-zalo");
     if (el) el.style.display = "block";
-    try {
-      localStorage.removeItem(CONFIG.zaloBubbleHiddenKey);
-    } catch (e) {}
+    try { localStorage.removeItem(CONFIG.zaloBubbleHiddenKey); } catch (e) {}
     hienToast("Đã hiện lại bong bóng Zalo", "ok");
   }
 
   function khoiPhucTrangThaiBongBongZalo() {
     let daAn = false;
-    try {
-      daAn = localStorage.getItem(CONFIG.zaloBubbleHiddenKey) === "1";
-    } catch (e) {}
+    try { daAn = localStorage.getItem(CONFIG.zaloBubbleHiddenKey) === "1"; } catch (e) {}
     const el = document.getElementById("bong-bong-zalo");
-    if (el) {
-      el.style.display = daAn ? "none" : "block";
-    }
+    if (el) el.style.display = daAn ? "none" : "block";
   }
 
   function hienToast(msg, loai) {
@@ -1790,9 +1840,7 @@
     el.innerText = msg;
     el.classList.add("hien");
     if (state.toastTimer) clearTimeout(state.toastTimer);
-    state.toastTimer = setTimeout(function() {
-      el.classList.remove("hien");
-    }, 2600);
+    state.toastTimer = setTimeout(function() { el.classList.remove("hien"); }, 2600);
   }
 
   function docTuyChonGiaoDien() {
@@ -1803,19 +1851,14 @@
     };
   }
 
-  function luuTuyChonGiaoDien(prefs) {
-    writeJsonStorage(CONFIG.prefsKey, prefs);
-  }
+  function luuTuyChonGiaoDien(prefs) { writeJsonStorage(CONFIG.prefsKey, prefs); }
 
   function apDungTuyChonGiaoDien() {
     const prefs = docTuyChonGiaoDien();
-    document.body.classList.remove("theme-indigo", "theme-obsidian");
-    if (prefs.theme === "theme-indigo" || prefs.theme === "theme-obsidian") {
-      document.body.classList.add(prefs.theme);
-    }
+    document.body.classList.remove("theme-white", "theme-indigo");
+    if (prefs.theme === "theme-white" || prefs.theme === "theme-indigo") document.body.classList.add(prefs.theme);
     const sel = document.getElementById("select-chu-de");
     if (sel) sel.value = prefs.theme;
-
     document.body.classList.toggle("tat-tuyet", !prefs.snow);
     const btnSnow = document.getElementById("btn-toggle-tuyet");
     if (btnSnow) btnSnow.innerText = prefs.snow ? "Tuyết: Bật" : "Tuyết: Tắt";
@@ -1842,15 +1885,12 @@
     return Array.isArray(arr) ? arr : [];
   }
 
-  function luuDanhSachYeuThich(arr) {
-    writeJsonStorage(CONFIG.favoritesKey, arr);
-  }
+  function luuDanhSachYeuThich(arr) { writeJsonStorage(CONFIG.favoritesKey, arr); }
 
   function capNhatNutYeuThich() {
     const btn = document.getElementById("btn-luu-yeu-thich");
     if (!btn) return;
-    const ds = layDanhSachYeuThich();
-    const daLuu = state.activeTrackKey && ds.indexOf(state.activeTrackKey) !== -1;
+    const daLuu = state.activeTrackKey && layDanhSachYeuThich().indexOf(state.activeTrackKey) !== -1;
     btn.innerText = daLuu ? "★ Đã lưu" : "☆ Lưu";
   }
 
@@ -1858,19 +1898,12 @@
     if (!state.activeTrackKey) return;
     const ds = layDanhSachYeuThich();
     const idx = ds.indexOf(state.activeTrackKey);
-    if (idx === -1) {
-      ds.push(state.activeTrackKey);
-      hienToast("Đã thêm vào Yêu Thích", "ok");
-    } else {
-      ds.splice(idx, 1);
-      hienToast("Đã bỏ khỏi Yêu Thích", "ok");
-    }
+    if (idx === -1) { ds.push(state.activeTrackKey); hienToast("Đã thêm vào Yêu Thích", "ok"); }
+    else { ds.splice(idx, 1); hienToast("Đã bỏ khỏi Yêu Thích", "ok"); }
     luuDanhSachYeuThich(ds);
     capNhatNutYeuThich();
     const hopYt = document.getElementById("ds-nhac-yeu-thich");
-    if (hopYt && hopYt.style.display === "flex") {
-      renderDanhSachYeuThich();
-    }
+    if (hopYt && hopYt.style.display === "flex") renderDanhSachYeuThich();
   }
 
   function timBaiTheoKey(keyStr) {
@@ -1878,10 +1911,8 @@
     const parts = keyStr.split("-");
     const idNum = Number(parts.pop());
     const tl = parts.join("-");
-    const list = DANH_SACH_NHAC[tl] || [];
-    const item = list.find(function(x) { return x.id === idNum; });
-    if (!item) return null;
-    return { theLoai: tl, bai: item, key: keyStr };
+    const item = (DANH_SACH_NHAC[tl] || []).find(function(x) { return x.id === idNum; });
+    return item ? { theLoai: tl, bai: item, key: keyStr } : null;
   }
 
   function renderDanhSachYeuThich() {
@@ -1890,7 +1921,7 @@
     const ds = layDanhSachYeuThich();
     box.innerHTML = "";
     if (ds.length === 0) {
-      box.innerHTML = '<span style="font-size:13px; color:#94a3b8;">Chưa có mục yêu thích nào. Khi mở nhạc/phim, hãy bấm ☆ Lưu.</span>';
+      box.innerHTML = '<span style="font-size:13px; color:#94a3b8;">Chưa có mục yêu thích nào.</span>';
       return;
     }
     ds.forEach(function(keyStr) {
@@ -1900,9 +1931,7 @@
       btn.type = "button";
       btn.className = "nut-bai-nhac" + (state.activeTrackKey === keyStr ? " dang-phat" : "");
       btn.innerText = "★ " + found.bai.ten;
-      btn.onclick = function() {
-        chonBaiNhac(found.theLoai, found.bai.id);
-      };
+      btn.onclick = function() { chonBaiNhac(found.theLoai, found.bai.id); };
       box.appendChild(btn);
     });
   }
@@ -1935,11 +1964,7 @@
     const khung = document.getElementById("khung-ket-qua-tim-nhac");
     if (!input || !khung) return;
     const q = input.value.trim().toLowerCase();
-    if (!q) {
-      khung.style.display = "none";
-      khung.innerHTML = "";
-      return;
-    }
+    if (!q) { khung.style.display = "none"; khung.innerHTML = ""; return; }
     const tatCa = layTatCaBaiPhang().filter(function(item) {
       return item.bai.ten.toLowerCase().indexOf(q) !== -1 || item.theLoai.toLowerCase().indexOf(q) !== -1;
     });
@@ -1954,9 +1979,7 @@
       btn.type = "button";
       btn.className = "nut-bai-nhac" + (state.activeTrackKey === item.key ? " dang-phat" : "");
       btn.innerText = item.bai.ten;
-      btn.onclick = function() {
-        chonBaiNhac(item.theLoai, item.bai.id);
-      };
+      btn.onclick = function() { chonBaiNhac(item.theLoai, item.bai.id); };
       khung.appendChild(btn);
     });
   }
@@ -1966,71 +1989,46 @@
     if (danhSachPhang.length === 0) return;
     let idx = danhSachPhang.findIndex(function(x) { return x.key === state.activeTrackKey; });
     if (idx === -1) idx = 0;
-    const nextIdx = (idx + buoc + danhSachPhang.length) % danhSachPhang.length;
-    const muc = danhSachPhang[nextIdx];
+    const muc = danhSachPhang[(idx + buoc + danhSachPhang.length) % danhSachPhang.length];
     chonBaiNhac(muc.theLoai, muc.bai.id);
   }
 
-  /* Học tập 12 */
   function capNhatDemNguocTotNghiep() {
     const el = document.getElementById("dem-nguoc-tot-nghiep");
     if (!el) return;
     const now = new Date();
     const namThi = (now.getMonth() > 5 || (now.getMonth() === 5 && now.getDate() > 28)) ? now.getFullYear() + 1 : now.getFullYear();
-    const ngayThi = new Date(namThi, 5, 25, 7, 30, 0);
-    const diff = ngayThi.getTime() - now.getTime();
-    if (diff <= 0) {
-      el.innerText = "🎓 Đã tới mùa thi Tốt nghiệp THPT " + namThi + " — Bình tĩnh, tự tin làm bài!";
-      return;
-    }
-    const ngay = Math.floor(diff / 86400000);
-    const gio = Math.floor((diff % 86400000) / 3600000);
-    const phut = Math.floor((diff % 3600000) / 60000);
-    el.innerText = "⏳ Đếm ngược dự kiến kỳ thi THPT " + namThi + ": còn " + ngay + " ngày " + gio + " giờ " + phut + " phút.";
+    const diff = new Date(namThi, 5, 25, 7, 30, 0).getTime() - now.getTime();
+    if (diff <= 0) { el.innerText = "🎓 Đã tới mùa thi Tốt nghiệp THPT " + namThi; return; }
+    el.innerText = "⏳ Đếm ngược THPT " + namThi + ": còn " +
+      Math.floor(diff / 86400000) + " ngày " +
+      Math.floor((diff % 86400000) / 3600000) + " giờ " +
+      Math.floor((diff % 3600000) / 60000) + " phút.";
   }
 
   function renderFlashcard() {
     const the = FLASHCARDS_12[state.flashcardIdx % FLASHCARDS_12.length];
-    const monEl = document.getElementById("fc-mon-tieu-de");
-    const ndEl = document.getElementById("fc-noi-dung-hien-tai");
-    if (monEl) monEl.innerText = "Thẻ #" + ((state.flashcardIdx % FLASHCARDS_12.length) + 1) + "/" + FLASHCARDS_12.length + " • " + the.mon;
-    if (ndEl) ndEl.innerText = state.flashcardShowAnswer ? ("💡 Đáp án: " + the.dapAn) : ("❓ Câu hỏi: " + the.cauHoi);
+    document.getElementById("fc-mon-tieu-de").innerText = "Thẻ #" + ((state.flashcardIdx % FLASHCARDS_12.length) + 1) + "/" + FLASHCARDS_12.length + " • " + the.mon;
+    document.getElementById("fc-noi-dung-hien-tai").innerText = state.flashcardShowAnswer ? ("💡 Đáp án: " + the.dapAn) : ("❓ Câu hỏi: " + the.cauHoi);
   }
 
-  function latFlashcard() {
-    state.flashcardShowAnswer = !state.flashcardShowAnswer;
-    renderFlashcard();
-  }
+  function latFlashcard() { state.flashcardShowAnswer = !state.flashcardShowAnswer; renderFlashcard(); }
+  function doiFlashcardTiep() { state.flashcardIdx = (state.flashcardIdx + 1) % FLASHCARDS_12.length; state.flashcardShowAnswer = false; renderFlashcard(); }
 
-  function doiFlashcardTiep() {
-    state.flashcardIdx = (state.flashcardIdx + 1) % FLASHCARDS_12.length;
-    state.flashcardShowAnswer = false;
-    renderFlashcard();
-  }
-
-  function layGhiChuHocTap() {
-    const arr = readJsonStorage(CONFIG.notesKey, []);
-    return Array.isArray(arr) ? arr : [];
-  }
-
-  function luuGhiChuHocTap(arr) {
-    writeJsonStorage(CONFIG.notesKey, arr);
-  }
+  function layGhiChuHocTap() { const arr = readJsonStorage(CONFIG.notesKey, []); return Array.isArray(arr) ? arr : []; }
+  function luuGhiChuHocTap(arr) { writeJsonStorage(CONFIG.notesKey, arr); }
 
   function renderGhiChuHocTap() {
     const box = document.getElementById("danh-sach-ghi-chu-12");
     if (!box) return;
     const arr = layGhiChuHocTap();
     box.innerHTML = "";
-    if (arr.length === 0) {
-      box.innerHTML = '<p style="font-size:13px; color:#94a3b8;">Chưa có ghi chú ôn tập nào.</p>';
-      return;
-    }
+    if (arr.length === 0) { box.innerHTML = '<p style="font-size:13px; color:#94a3b8;">Chưa có ghi chú ôn tập nào.</p>'; return; }
     arr.forEach(function(item, idx) {
       const div = document.createElement("div");
       div.className = "danh-sach-ghi-chu-item";
       const txt = document.createElement("div");
-      txt.innerHTML = '<b style="color:#7dd3fc;">[' + item.mon + ']</b> ' + item.noiDung;
+      txt.innerHTML = '<b>[' + item.mon + ']</b> ' + item.noiDung;
       const btnXoa = document.createElement("button");
       btnXoa.type = "button";
       btnXoa.className = "nut-xoa-tk";
@@ -2052,10 +2050,7 @@
     capNhatHoatDongPhien();
     const mon = document.getElementById("gc-mon").value;
     const nd = document.getElementById("gc-noidung").value.trim();
-    if (!nd) {
-      hienToast("Vui lòng nhập nội dung ghi chú", "err");
-      return false;
-    }
+    if (!nd) { hienToast("Vui lòng nhập nội dung ghi chú", "err"); return false; }
     const arr = layGhiChuHocTap();
     arr.unshift({ mon: mon, noiDung: nd, time: Date.now() });
     luuGhiChuHocTap(arr);
@@ -2065,40 +2060,30 @@
     return false;
   }
 
-  /* Phiên đăng nhập & tự động đăng xuất sau 10 phút */
   function dungBoDemHetHanPhien() {
-    if (state.sessionTimer) {
-      clearInterval(state.sessionTimer);
-      state.sessionTimer = null;
-    }
+    if (state.sessionTimer) { clearInterval(state.sessionTimer); state.sessionTimer = null; }
   }
 
   function docPhienDangNhap() {
-    const parsed = readJsonStorage(CONFIG.sessionKey, null);
-    if (!parsed || typeof parsed !== "object") return null;
-    if (!parsed.taiKhoan || typeof parsed.lastActiveAt !== "number") return null;
-    return parsed;
+    const p = readJsonStorage(CONFIG.sessionKey, null);
+    return (p && typeof p === "object" && p.taiKhoan && typeof p.lastActiveAt === "number") ? p : null;
   }
 
   function luuPhienDangNhap(tk, mocThoiGian) {
-    if (!tk) return;
-    writeJsonStorage(CONFIG.sessionKey, {
-      taiKhoan: tk,
-      lastActiveAt: mocThoiGian || Date.now()
-    });
+    if (tk) writeJsonStorage(CONFIG.sessionKey, { taiKhoan: tk, lastActiveAt: mocThoiGian || Date.now() });
   }
 
   function xoaPhienDangNhap() {
-    try {
-      localStorage.removeItem(CONFIG.sessionKey);
-    } catch (e) {}
+    try { localStorage.removeItem(CONFIG.sessionKey); } catch (e) {}
   }
 
   function capNhatHoatDongPhien() {
     if (!state.currentUser) return;
+    const info = layThongTinTk(state.currentUser);
+    const vip = isUserVip100(info);
     const phien = docPhienDangNhap();
     const hienTai = Date.now();
-    if (phien && (hienTai - phien.lastActiveAt >= CONFIG.sessionTimeoutMs)) {
+    if (!vip && phien && (hienTai - phien.lastActiveAt >= CONFIG.sessionTimeoutMs)) {
       dangXuat("Phiên đăng nhập đã tự động đăng xuất do không vào lại web sau 10 phút.");
       return;
     }
@@ -2108,10 +2093,9 @@
   function batDauTheoDoiHetHan10Phut() {
     dungBoDemHetHanPhien();
     state.sessionTimer = setInterval(function() {
-      if (!state.currentUser) {
-        dungBoDemHetHanPhien();
-        return;
-      }
+      if (!state.currentUser) { dungBoDemHetHanPhien(); return; }
+      const info = layThongTinTk(state.currentUser);
+      if (isUserVip100(info)) return;
       const phien = docPhienDangNhap();
       const mocCuoi = (phien && typeof phien.lastActiveAt === "number") ? phien.lastActiveAt : Date.now();
       if (Date.now() - mocCuoi >= CONFIG.sessionTimeoutMs) {
@@ -2123,26 +2107,18 @@
   function khoiPhucPhienNeuConHan() {
     const phien = docPhienDangNhap();
     if (!phien) return false;
-
-    if (Date.now() - phien.lastActiveAt >= CONFIG.sessionTimeoutMs) {
-      xoaPhienDangNhap();
-      return false;
-    }
-
     const info = layThongTinTk(phien.taiKhoan);
-    if (!info || info.biKhoa) {
+    if (!info || info.biKhoa) { xoaPhienDangNhap(); return false; }
+    if (!isUserVip100(info) && (Date.now() - phien.lastActiveAt >= CONFIG.sessionTimeoutMs)) {
       xoaPhienDangNhap();
       return false;
     }
-
     hoanTatDangNhap(phien.taiKhoan, true);
     return true;
   }
 
   function xoaTrangThaiNutBai() {
-    document.querySelectorAll(".nut-bai-nhac").forEach(function(btn) {
-      btn.classList.remove("dang-phat");
-    });
+    document.querySelectorAll(".nut-bai-nhac").forEach(function(btn) { btn.classList.remove("dang-phat"); });
   }
 
   function dongTayDuKi() {
@@ -2170,10 +2146,7 @@
     const ghiChu = document.getElementById("ghi-chu-bai-hat");
     if (iframe) iframe.src = "";
     if (tenBai) tenBai.innerText = "";
-    if (ghiChu) {
-      ghiChu.innerText = "";
-      ghiChu.style.display = "none";
-    }
+    if (ghiChu) { ghiChu.innerText = ""; ghiChu.style.display = "none"; }
     if (khung) khung.style.display = "none";
   }
 
@@ -2192,26 +2165,23 @@
 
   function resetKhungNhacTrangChu(hienThiKhung) {
     const hop = document.getElementById("hop-nhac-trang-chu");
+    const deXuat = document.getElementById("phan-de-xuat-video");
     anTatCaDanhSachTheLoai();
     dongTayDuKi();
     dongVideoNhac();
     const inpTim = document.getElementById("input-tim-nhac");
     if (inpTim) inpTim.value = "";
     renderKetQuaTimNhac();
-
-    if (hop) {
-      hop.style.display = hienThiKhung ? "block" : "none";
-    }
+    if (hop) hop.style.display = hienThiKhung ? "block" : "none";
+    if (deXuat) deXuat.style.display = hienThiKhung ? "block" : "none";
   }
 
   function batTatTheLoaiNhac(theLoai) {
     const dsChon = document.getElementById("ds-nhac-" + theLoai);
     const btnChon = document.getElementById("btn-nhac-" + theLoai);
     if (!dsChon) return;
-
     const dangMo = dsChon.style.display === "flex";
     anTatCaDanhSachTheLoai();
-
     if (!dangMo) {
       dsChon.style.display = "flex";
       if (btnChon) btnChon.classList.add("dang-mo");
@@ -2220,41 +2190,25 @@
 
   function chonBaiNhac(theLoai, soThuTu) {
     capNhatHoatDongPhien();
-    const danhSach = DANH_SACH_NHAC[theLoai] || [];
-    const bai = danhSach.find(function(item) { return item.id === soThuTu; });
+    const bai = (DANH_SACH_NHAC[theLoai] || []).find(function(item) { return item.id === soThuTu; });
     if (!bai) return;
-
     const keyMoi = theLoai + "-" + soThuTu;
-    if (state.activeTrackKey === keyMoi) {
-      dongVideoNhac();
-      return;
-    }
+    if (state.activeTrackKey === keyMoi) { dongVideoNhac(); return; }
 
     state.activeTrackKey = keyMoi;
+    ghiNhanLichSuXem(state.currentUser, theLoai, bai);
     xoaTrangThaiNutBai();
 
     const btnChon = document.getElementById("btn-bai-" + theLoai + "-" + soThuTu);
     if (btnChon) btnChon.classList.add("dang-phat");
 
-    const khung = document.getElementById("khung-video-nhac");
-    const tenBai = document.getElementById("ten-bai-dang-phat");
-    const iframe = document.getElementById("iframe-video-nhac");
+    document.getElementById("ten-bai-dang-phat").innerText = "▶️ Đang mở: " + bai.ten;
+    document.getElementById("iframe-video-nhac").src = "https://www.youtube.com/embed/" + encodeURIComponent(bai.videoId) + "?autoplay=1&rel=0";
     const ghiChu = document.getElementById("ghi-chu-bai-hat");
-
-    if (tenBai) tenBai.innerText = "▶️ Đang mở: " + bai.ten;
-    if (iframe) {
-      iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(bai.videoId) + "?autoplay=1&rel=0";
-    }
-    if (ghiChu) {
-      if (bai.ghiChu) {
-        ghiChu.innerText = bai.ghiChu;
-        ghiChu.style.display = "block";
-      } else {
-        ghiChu.style.display = "none";
-      }
-    }
+    if (bai.ghiChu) { ghiChu.innerText = bai.ghiChu; ghiChu.style.display = "block"; }
+    else { ghiChu.style.display = "none"; }
     capNhatNutYeuThich();
-    if (khung) khung.style.display = "block";
+    document.getElementById("khung-video-nhac").style.display = "block";
   }
 
   function layDanhSachTaiKhoan() {
@@ -2262,9 +2216,7 @@
     return (parsed && typeof parsed === "object" && !Array.isArray(parsed)) ? parsed : {};
   }
 
-  function luuDanhSachTaiKhoan(ds) {
-    writeJsonStorage(CONFIG.storageKey, ds);
-  }
+  function luuDanhSachTaiKhoan(ds) { writeJsonStorage(CONFIG.storageKey, ds); }
 
   function layThongTinTk(tk) {
     if (!tk) return null;
@@ -2272,29 +2224,27 @@
     if (tk === CONFIG.adminUsername) {
       const valAdmin = Object.prototype.hasOwnProperty.call(ds, tk) ? ds[tk] : {};
       return {
-        matKhau: (typeof valAdmin === "object" && valAdmin && valAdmin.matKhau) ? String(valAdmin.matKhau) : CONFIG.adminPassword,
-        sdt: (typeof valAdmin === "object" && valAdmin && valAdmin.sdt) ? String(valAdmin.sdt) : "",
-        gmail: (typeof valAdmin === "object" && valAdmin && valAdmin.gmail) ? String(valAdmin.gmail) : "",
-        maBaoMat: (typeof valAdmin === "object" && valAdmin && Object.prototype.hasOwnProperty.call(valAdmin, "maBaoMat"))
-          ? String(valAdmin.maBaoMat)
-          : CONFIG.adminSecurityCode,
-        biKhoa: false
+        matKhau: (valAdmin && valAdmin.matKhau) ? String(valAdmin.matKhau) : CONFIG.adminPassword,
+        sdt: (valAdmin && valAdmin.sdt) ? String(valAdmin.sdt) : "",
+        gmail: (valAdmin && valAdmin.gmail) ? String(valAdmin.gmail) : "",
+        maBaoMat: (valAdmin && Object.prototype.hasOwnProperty.call(valAdmin, "maBaoMat")) ? String(valAdmin.maBaoMat) : CONFIG.adminSecurityCode,
+        biKhoa: false,
+        isVip100: true,
+        soDu: (valAdmin && typeof valAdmin.soDu === "number") ? valAdmin.soDu : 0
       };
     }
     if (!Object.prototype.hasOwnProperty.call(ds, tk)) return null;
     const val = ds[tk];
-    if (typeof val === "string") {
-      return { matKhau: val, sdt: "", gmail: "", maBaoMat: "", biKhoa: false };
-    }
-    if (!val || typeof val !== "object") {
-      return { matKhau: "", sdt: "", gmail: "", maBaoMat: "", biKhoa: false };
-    }
+    if (typeof val === "string") return { matKhau: val, sdt: "", gmail: "", maBaoMat: "", biKhoa: false, isVip100: false, soDu: 0 };
+    if (!val || typeof val !== "object") return { matKhau: "", sdt: "", gmail: "", maBaoMat: "", biKhoa: false, isVip100: false, soDu: 0 };
     return {
       matKhau: val.matKhau ? String(val.matKhau) : "",
       sdt: val.sdt ? String(val.sdt) : "",
       gmail: val.gmail ? String(val.gmail) : "",
       maBaoMat: val.maBaoMat ? String(val.maBaoMat) : "",
-      biKhoa: !!val.biKhoa
+      biKhoa: !!val.biKhoa,
+      isVip100: !!val.isVip100,
+      soDu: (typeof val.soDu === "number") ? val.soDu : 0
     };
   }
 
@@ -2306,7 +2256,9 @@
       sdt: infoMoi.sdt || "",
       gmail: infoMoi.gmail || "",
       maBaoMat: infoMoi.maBaoMat || "",
-      biKhoa: !!infoMoi.biKhoa
+      biKhoa: !!infoMoi.biKhoa,
+      isVip100: !!infoMoi.isVip100,
+      soDu: (typeof infoMoi.soDu === "number") ? infoMoi.soDu : 0
     };
     luuDanhSachTaiKhoan(ds);
   }
@@ -2314,22 +2266,14 @@
   function xoaTaiKhoanKhoiStorage(tk) {
     if (!tk || tk === CONFIG.adminUsername) return;
     const ds = layDanhSachTaiKhoan();
-    if (Object.prototype.hasOwnProperty.call(ds, tk)) {
-      delete ds[tk];
-      luuDanhSachTaiKhoan(ds);
-    }
+    if (Object.prototype.hasOwnProperty.call(ds, tk)) { delete ds[tk]; luuDanhSachTaiKhoan(ds); }
   }
 
-  function layNhatKyAdmin() {
-    const arr = readJsonStorage(CONFIG.logsKey, []);
-    return Array.isArray(arr) ? arr : [];
-  }
+  function layNhatKyAdmin() { const arr = readJsonStorage(CONFIG.logsKey, []); return Array.isArray(arr) ? arr : []; }
 
   function themNhatKyAdmin(noiDung) {
-    let arr = layNhatKyAdmin();
     const tg = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    arr.unshift("[" + tg + "] " + noiDung);
-    arr = arr.slice(0, 30);
+    const arr = ["[" + tg + "] " + noiDung, ...layNhatKyAdmin()].slice(0, 30);
     writeJsonStorage(CONFIG.logsKey, arr);
     renderNhatKyAdmin();
   }
@@ -2338,73 +2282,45 @@
     const box = document.getElementById("nhat-ky-admin");
     if (!box) return;
     const arr = layNhatKyAdmin();
-    if (arr.length === 0) {
-      box.innerHTML = '<div class="nhat-ky-dong" style="color:#94a3b8;">Chưa có nhật ký thao tác nào.</div>';
-      return;
-    }
-    box.innerHTML = arr.map(function(d) {
-      return '<div class="nhat-ky-dong">' + d + '</div>';
-    }).join("");
+    box.innerHTML = arr.length ? arr.map(function(d) { return '<div class="nhat-ky-dong">' + d + '</div>'; }).join("")
+      : '<div class="nhat-ky-dong">Chưa có nhật ký thao tác nào.</div>';
   }
 
   function capNhatTieuDeTheoTaiKhoan(tk) {
     const h1 = document.getElementById("tieu-de-chinh");
     if (!h1) return;
-
     if (tk === CONFIG.adminUsername) {
-      h1.innerHTML =
-        '<span class="tieu-de-adminweb">' +
-          '<span class="icon-set-den">⚡</span>' +
-          '<span class="chu-adminweb-den">ADMINWEB</span>' +
-          '<span class="icon-set-den">⚡</span>' +
-        '</span>';
+      h1.innerHTML = '<span class="tieu-de-adminweb"><span class="icon-set-den">⚡</span><span class="chu-adminweb-den">ADMINWEB</span><span class="icon-set-den">⚡</span></span>';
     } else {
       h1.textContent = CONFIG.defaultTitle;
     }
   }
 
   function dinhDangGiay(tongGiay) {
-    const phut = Math.floor(tongGiay / 60);
-    const giay = tongGiay % 60;
-    return String(phut).padStart(2, "0") + ":" + String(giay).padStart(2, "0");
+    return String(Math.floor(tongGiay / 60)).padStart(2, "0") + ":" + String(tongGiay % 60).padStart(2, "0");
   }
 
-  function dungBoDemKhoaAdmin() {
-    if (state.adminLockTimer) {
-      clearInterval(state.adminLockTimer);
-      state.adminLockTimer = null;
-    }
-  }
+  function dungBoDemKhoaAdmin() { if (state.adminLockTimer) { clearInterval(state.adminLockTimer); state.adminLockTimer = null; } }
 
   function capNhatTrangThaiKhoaAdmin() {
     const loiEl = document.getElementById("loi-dang-nhap");
     const inputMa = document.getElementById("ma-bao-mat-admin");
     const btnSubmit = document.getElementById("btn-submit-dang-nhap");
     const conLaiMs = state.adminLockUntil - Date.now();
-
     if (conLaiMs > 0) {
-      const conLaiGiay = Math.ceil(conLaiMs / 1000);
       if (inputMa) inputMa.disabled = true;
       if (btnSubmit) btnSubmit.disabled = true;
       if (loiEl) {
         loiEl.className = "thong-bao";
-        loiEl.innerText = "Bạn đã nhập sai mã bảo mật 5 lần. Tài khoản admin bị khóa " + dinhDangGiay(conLaiGiay) + " mới có thể đăng nhập tiếp!";
+        loiEl.innerText = "Bạn đã nhập sai mã bảo mật 5 lần. Tài khoản admin bị khóa " + dinhDangGiay(Math.ceil(conLaiMs / 1000)) + " mới có thể đăng nhập tiếp!";
       }
       return true;
     }
-
     if (state.adminLockUntil > 0) {
       state.adminLockUntil = 0;
       state.wrongAdminCodeCount = 0;
-      if (inputMa) {
-        inputMa.disabled = false;
-        inputMa.value = "";
-      }
+      if (inputMa) { inputMa.disabled = false; inputMa.value = ""; }
       if (btnSubmit) btnSubmit.disabled = false;
-      if (loiEl && state.waitingAdminCode) {
-        loiEl.className = "thong-bao";
-        loiEl.innerText = "Đã hết thời gian khóa 5 phút. Vui lòng nhập lại mã bảo mật!";
-      }
     }
     dungBoDemKhoaAdmin();
     return false;
@@ -2414,9 +2330,7 @@
     state.adminLockUntil = Date.now() + CONFIG.adminLockMs;
     dungBoDemKhoaAdmin();
     capNhatTrangThaiKhoaAdmin();
-    state.adminLockTimer = setInterval(function() {
-      capNhatTrangThaiKhoaAdmin();
-    }, 1000);
+    state.adminLockTimer = setInterval(capNhatTrangThaiKhoaAdmin, 1000);
   }
 
   function resetXacThucAdmin() {
@@ -2425,84 +2339,56 @@
     const inputMa = document.getElementById("ma-bao-mat-admin");
     const btnSubmit = document.getElementById("btn-submit-dang-nhap");
     if (dongMa) dongMa.style.display = "none";
-    if (inputMa) {
-      inputMa.value = "";
-      inputMa.disabled = (state.adminLockUntil > Date.now());
-    }
-    if (btnSubmit) {
-      btnSubmit.disabled = (state.adminLockUntil > Date.now());
-    }
+    if (inputMa) { inputMa.value = ""; inputMa.disabled = (state.adminLockUntil > Date.now()); }
+    if (btnSubmit) btnSubmit.disabled = (state.adminLockUntil > Date.now());
   }
 
-  function dongMenu3Gach() {
-    const menu = document.getElementById("danh-sach-menu");
-    if (menu) menu.style.display = "none";
-  }
+  function dongMenu3Gach() { const menu = document.getElementById("danh-sach-menu"); if (menu) menu.style.display = "none"; }
 
   function batTatMenu3Gach() {
     capNhatHoatDongPhien();
     if (!state.currentUser) return;
     const menu = document.getElementById("danh-sach-menu");
-    if (!menu) return;
-    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    if (menu) menu.style.display = (menu.style.display === "block") ? "none" : "block";
   }
 
   document.addEventListener("click", function(e) {
     const khuMenu = document.querySelector(".hop-menu-3-gach");
-    if (khuMenu && !khuMenu.contains(e.target)) {
-      dongMenu3Gach();
-    }
-    if (state.currentUser) {
-      capNhatHoatDongPhien();
-    }
+    if (khuMenu && !khuMenu.contains(e.target)) dongMenu3Gach();
+    if (state.currentUser) capNhatHoatDongPhien();
   });
 
   document.addEventListener("visibilitychange", function() {
     if (!state.currentUser) return;
-    if (document.hidden) {
-      luuPhienDangNhap(state.currentUser, Date.now());
-    } else {
+    if (isUserVip100(layThongTinTk(state.currentUser))) return;
+    if (document.hidden) luuPhienDangNhap(state.currentUser, Date.now());
+    else {
       const phien = docPhienDangNhap();
       if (!phien || (Date.now() - phien.lastActiveAt >= CONFIG.sessionTimeoutMs)) {
         dangXuat("Phiên đăng nhập đã hết hạn sau 10 phút không vào lại web.");
-      } else {
-        luuPhienDangNhap(state.currentUser, Date.now());
-      }
+      } else luuPhienDangNhap(state.currentUser, Date.now());
     }
   });
 
-  function moHoTro() {
-    dongMenu3Gach();
-    window.location.href = CONFIG.supportUrl;
-  }
+  function moHoTro() { dongMenu3Gach(); window.location.href = CONFIG.supportUrl; }
 
   function anCacHopChucNang() {
     resetTrangThaiSms();
     resetTrangThaiGmail();
-    document.getElementById("hop-hoc-tap").style.display = "none";
-    document.getElementById("hop-thong-tin").style.display = "none";
-    document.getElementById("hop-bao-mat").style.display = "none";
-    document.getElementById("hop-giam-sat-tai-khoan").style.display = "none";
-    document.getElementById("hop-danh-sach-admin").style.display = "none";
-    document.getElementById("tb-vao-bm").innerText = "";
-    document.getElementById("tb-doi-mk").innerText = "";
-    document.getElementById("tb-ma-bm").innerText = "";
-    document.getElementById("tb-giam-sat").innerText = "";
+    ["hop-goi-vip-nap-the", "hop-lich-su-xem", "hop-thu-admin", "hop-hoc-tap", "hop-thong-tin", "hop-bao-mat", "hop-giam-sat-tai-khoan"].forEach(function(id) {
+      document.getElementById(id).style.display = "none";
+    });
+    ["tb-vao-bm", "tb-doi-mk", "tb-ma-bm", "tb-giam-sat", "tb-goi-vip", "tb-nap-the"].forEach(function(id) {
+      document.getElementById(id).innerText = "";
+    });
   }
 
   function hienTrangChuChinh() {
-    const trangChu = document.getElementById("phan-trang-chu");
-    const chaoEl = document.getElementById("loi-chao-dang-nhap");
-    if (trangChu) trangChu.style.display = "block";
-    if (chaoEl && state.currentUser) chaoEl.style.display = "block";
+    document.getElementById("phan-trang-chu").style.display = "block";
+    if (state.currentUser) document.getElementById("loi-chao-dang-nhap").style.display = "block";
   }
 
-  function dongTatCaHop() {
-    capNhatHoatDongPhien();
-    if (!state.currentUser) return;
-    anCacHopChucNang();
-    hienTrangChuChinh();
-  }
+  function dongTatCaHop() { capNhatHoatDongPhien(); if (state.currentUser) { anCacHopChucNang(); hienTrangChuChinh(); } }
 
   function veTrangChu() {
     capNhatHoatDongPhien();
@@ -2514,18 +2400,10 @@
   }
 
   function resetTrangThaiSms() {
-    state.sms.code = "";
-    state.sms.phone = "";
-    state.sms.expiresAt = 0;
-    if (state.sms.timer) {
-      clearInterval(state.sms.timer);
-      state.sms.timer = null;
-    }
+    state.sms.code = ""; state.sms.phone = ""; state.sms.expiresAt = 0;
+    if (state.sms.timer) { clearInterval(state.sms.timer); state.sms.timer = null; }
     const btnGui = document.getElementById("btn-gui-sms");
-    if (btnGui) {
-      btnGui.disabled = false;
-      btnGui.innerText = "Gửi mã SMS";
-    }
+    if (btnGui) { btnGui.disabled = false; btnGui.innerText = "Gửi mã SMS"; }
     document.getElementById("dong-nhap-otp").style.display = "none";
     document.getElementById("dong-nut-xac-nhan-sdt").style.display = "none";
     document.getElementById("hop-sms-mo-phong").style.display = "none";
@@ -2535,19 +2413,10 @@
   }
 
   function resetTrangThaiGmail() {
-    state.gmail.code = "";
-    state.gmail.email = "";
-    state.gmail.expiresAt = 0;
-    state.gmail.sentReal = false;
-    if (state.gmail.timer) {
-      clearInterval(state.gmail.timer);
-      state.gmail.timer = null;
-    }
+    state.gmail.code = ""; state.gmail.email = ""; state.gmail.expiresAt = 0; state.gmail.sentReal = false;
+    if (state.gmail.timer) { clearInterval(state.gmail.timer); state.gmail.timer = null; }
     const btnGui = document.getElementById("btn-gui-gmail");
-    if (btnGui) {
-      btnGui.disabled = false;
-      btnGui.innerText = "Gửi mã Gmail";
-    }
+    if (btnGui) { btnGui.disabled = false; btnGui.innerText = "Gửi mã Gmail"; }
     document.getElementById("dong-nhap-otp-gmail").style.display = "none";
     document.getElementById("dong-nut-xac-nhan-gmail").style.display = "none";
     document.getElementById("hop-gmail-mo-phong").style.display = "none";
@@ -2556,10 +2425,7 @@
     document.getElementById("tb-gmail").innerText = "";
   }
 
-  function dongQuenMatKhau() {
-    document.getElementById("hop-quen-mat-khau").style.display = "none";
-    document.getElementById("tb-quen-mk").innerText = "";
-  }
+  function dongQuenMatKhau() { document.getElementById("hop-quen-mat-khau").style.display = "none"; document.getElementById("tb-quen-mk").innerText = ""; }
 
   function batTatQuenMatKhau() {
     const hop = document.getElementById("hop-quen-mat-khau");
@@ -2578,52 +2444,24 @@
     const mkMoi = document.getElementById("qmk-matkhau-moi").value;
     const nhapLai = document.getElementById("qmk-nhap-lai").value;
     const tbEl = document.getElementById("tb-quen-mk");
-
-    tbEl.className = "thong-bao";
-    tbEl.innerText = "";
-
-    if (tk === CONFIG.adminUsername) {
-      tbEl.innerText = "Tài khoản admin duy nhất không thể đặt lại mật khẩu tại đây!";
-      return false;
-    }
-
-    if (tk === "" || mkMoi === "" || nhapLai === "") {
-      tbEl.innerText = "Vui lòng nhập đầy đủ Tài Khoản và mật khẩu mới!";
-      return false;
-    }
-
+    tbEl.className = "thong-bao"; tbEl.innerText = "";
+    if (tk === CONFIG.adminUsername) { tbEl.innerText = "Tài khoản admin duy nhất không thể đặt lại mật khẩu tại đây!"; return false; }
+    if (!tk || !mkMoi || !nhapLai) { tbEl.innerText = "Vui lòng nhập đầy đủ Tài Khoản và mật khẩu mới!"; return false; }
     const info = layThongTinTk(tk);
-    if (!info) {
-      tbEl.innerText = "Tài khoản không tồn tại!";
-      return false;
-    }
-
-    if (mkMoi !== nhapLai) {
-      tbEl.innerText = "Mật khẩu mới nhập lại không khớp!";
-      return false;
-    }
-
-    luuThongTinTk(tk, {
-      matKhau: mkMoi,
-      sdt: info.sdt,
-      gmail: info.gmail,
-      maBaoMat: info.maBaoMat,
-      biKhoa: info.biKhoa
-    });
-
+    if (!info) { tbEl.innerText = "Tài khoản không tồn tại!"; return false; }
+    if (mkMoi !== nhapLai) { tbEl.innerText = "Mật khẩu mới nhập lại không khớp!"; return false; }
+    luuThongTinTk(tk, { ...info, matKhau: mkMoi });
     document.getElementById("taikhoan").value = tk;
     document.getElementById("matkhau").value = "";
     document.getElementById("loi-dang-nhap").className = "thong-bao thong-bao-thanh-cong";
     document.getElementById("loi-dang-nhap").innerText = "Đã đặt lại mật khẩu cho tài khoản: " + tk;
     hienToast("Đã đặt lại mật khẩu cho " + tk, "ok");
-
     dongQuenMatKhau();
     return false;
   }
 
   function veHaiDongLuaChon() {
-    dongQuenMatKhau();
-    resetXacThucAdmin();
+    dongQuenMatKhau(); resetXacThucAdmin();
     document.getElementById("loi-dang-nhap").className = "thong-bao";
     document.getElementById("loi-dang-nhap").innerText = "";
     document.getElementById("loi-dang-ky").innerText = "";
@@ -2637,8 +2475,7 @@
     document.getElementById("form-dang-ky").style.display = "none";
     document.getElementById("loi-dang-nhap").className = "thong-bao";
     document.getElementById("loi-dang-nhap").innerText = "";
-    dongQuenMatKhau();
-    resetXacThucAdmin();
+    dongQuenMatKhau(); resetXacThucAdmin();
     document.getElementById("form-dang-nhap").style.display = "block";
   }
 
@@ -2646,8 +2483,7 @@
     document.getElementById("hai-dong-lua-chon").style.display = "none";
     document.getElementById("form-dang-nhap").style.display = "none";
     document.getElementById("loi-dang-ky").innerText = "";
-    dongQuenMatKhau();
-    resetXacThucAdmin();
+    dongQuenMatKhau(); resetXacThucAdmin();
     document.getElementById("form-dang-ky").style.display = "block";
   }
 
@@ -2656,26 +2492,21 @@
     document.getElementById("tt-taikhoan").innerText = state.currentUser;
     document.getElementById("tt-sdt").innerText = (info && info.sdt) ? info.sdt : "Chưa liên kết";
     document.getElementById("tt-gmail").innerText = (info && info.gmail) ? info.gmail : "Chưa liên kết";
+    capNhatHienThiVipVaSoDu();
   }
 
   function hienNoiDungBaoMatDaMoKhoa() {
     const info = layThongTinTk(state.currentUser);
     const coMa = !!(info && info.maBaoMat);
-
     document.getElementById("cong-vao-bao-mat").style.display = "none";
     document.getElementById("noi-dung-bao-mat").style.display = "block";
     document.getElementById("bm-hien-tai").innerText = coMa ? info.maBaoMat : "Chưa thiết lập";
-
     document.getElementById("tieu-de-them-ma-bm").innerText = coMa ? "Đổi mã bảo mật" : "Thêm mã bảo mật";
     document.getElementById("btn-luu-ma-bm").value = coMa ? "Cập nhật mã bảo mật" : "Lưu mã bảo mật";
     document.getElementById("dong-ma-bm-cu").style.display = coMa ? "table-row" : "none";
-
-    document.getElementById("mk-cu").value = "";
-    document.getElementById("mk-moi").value = "";
-    document.getElementById("mk-moi-lai").value = "";
-    document.getElementById("input-ma-bao-mat-cu").value = "";
-    document.getElementById("input-ma-bao-mat-moi").value = "";
-    document.getElementById("input-ma-bao-mat-lai").value = "";
+    ["mk-cu", "mk-moi", "mk-moi-lai", "input-ma-bao-mat-cu", "input-ma-bao-mat-moi", "input-ma-bao-mat-lai"].forEach(function(id) {
+      document.getElementById(id).value = "";
+    });
   }
 
   function xuLyMoKhoaBaoMat() {
@@ -2683,25 +2514,10 @@
     const info = layThongTinTk(state.currentUser);
     const maNhap = document.getElementById("input-ma-vao-bao-mat").value.trim();
     const tbEl = document.getElementById("tb-vao-bm");
-
-    tbEl.className = "thong-bao";
-    tbEl.innerText = "";
-
-    if (!info || !info.maBaoMat) {
-      hienNoiDungBaoMatDaMoKhoa();
-      return false;
-    }
-
-    if (maNhap === "") {
-      tbEl.innerText = "Vui lòng nhập mã bảo mật!";
-      return false;
-    }
-
-    if (maNhap !== info.maBaoMat) {
-      tbEl.innerText = "Mã bảo mật không đúng!";
-      return false;
-    }
-
+    tbEl.className = "thong-bao"; tbEl.innerText = "";
+    if (!info || !info.maBaoMat) { hienNoiDungBaoMatDaMoKhoa(); return false; }
+    if (!maNhap) { tbEl.innerText = "Vui lòng nhập mã bảo mật!"; return false; }
+    if (maNhap !== info.maBaoMat) { tbEl.innerText = "Mã bảo mật không đúng!"; return false; }
     hienNoiDungBaoMatDaMoKhoa();
     return false;
   }
@@ -2722,13 +2538,7 @@
     const info = layThongTinTk(tk);
     if (!info) return;
     const trangThaiMoi = !info.biKhoa;
-    luuThongTinTk(tk, {
-      matKhau: info.matKhau,
-      sdt: info.sdt,
-      gmail: info.gmail,
-      maBaoMat: info.maBaoMat,
-      biKhoa: trangThaiMoi
-    });
+    luuThongTinTk(tk, { ...info, biKhoa: trangThaiMoi });
     themNhatKyAdmin((trangThaiMoi ? "Khóa tài khoản " : "Mở khóa tài khoản ") + tk);
     renderBangGiamSatTaiKhoan();
     hienToast(trangThaiMoi ? ("Đã khóa tài khoản " + tk) : ("Đã mở khóa tài khoản " + tk), "ok");
@@ -2739,9 +2549,7 @@
     if (state.currentUser !== CONFIG.adminUsername || !tk || tk === CONFIG.adminUsername) return;
     if (!confirm("Xác nhận xóa vĩnh viễn tài khoản '" + tk + "'?")) return;
     xoaTaiKhoanKhoiStorage(tk);
-    if (document.getElementById("gs-taikhoan").value.trim() === tk) {
-      document.getElementById("gs-taikhoan").value = "";
-    }
+    if (document.getElementById("gs-taikhoan").value.trim() === tk) document.getElementById("gs-taikhoan").value = "";
     themNhatKyAdmin("Xóa tài khoản " + tk);
     renderBangGiamSatTaiKhoan();
     hienToast("Đã xóa tài khoản " + tk, "ok");
@@ -2751,10 +2559,8 @@
     const tbody = document.getElementById("tbody-giam-sat-tk");
     if (!tbody) return;
     tbody.innerHTML = "";
-
     const tuKhoa = (document.getElementById("gs-tim-kiem") ? document.getElementById("gs-tim-kiem").value : "").trim().toLowerCase();
     const locBm = document.getElementById("gs-loc-bm") ? document.getElementById("gs-loc-bm").value : "all";
-
     const ds = layDanhSachTaiKhoan();
     const danhSachTk = Object.keys(ds).filter(function(tk) {
       if (tk === CONFIG.adminUsername) return false;
@@ -2770,72 +2576,38 @@
     });
 
     if (danhSachTk.length === 0) {
-      const tr = document.createElement("tr");
-      tr.innerHTML = '<td colspan="7" style="text-align:center; color:#94a3b8;">Không có tài khoản người dùng phù hợp.</td>';
-      tbody.appendChild(tr);
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">Không có tài khoản người dùng phù hợp.</td></tr>';
       return;
     }
 
     danhSachTk.forEach(function(tk) {
       const info = layThongTinTk(tk);
       const tr = document.createElement("tr");
-
-      const tdTk = document.createElement("td");
-      tdTk.innerText = tk;
-
-      const tdMk = document.createElement("td");
-      tdMk.innerText = info ? info.matKhau : "";
-
-      const tdBm = document.createElement("td");
-      tdBm.innerText = (info && info.maBaoMat) ? info.maBaoMat : "Chưa có";
-
-      const tdSdt = document.createElement("td");
-      tdSdt.innerText = (info && info.sdt) ? info.sdt : "Chưa liên kết";
-
-      const tdGmail = document.createElement("td");
-      tdGmail.innerText = (info && info.gmail) ? info.gmail : "Chưa liên kết";
-
-      const tdTrangThai = document.createElement("td");
       const daKhoa = !!(info && info.biKhoa);
-      tdTrangThai.innerText = daKhoa ? "🔒 Bị khóa" : "✅ Hoạt động";
-      tdTrangThai.style.color = daKhoa ? "#fca5a5" : "#4ade80";
+
+      tr.innerHTML =
+        '<td>' + tk + '</td>' +
+        '<td>' + (info ? info.matKhau : "") + '</td>' +
+        '<td>' + ((info && info.isVip100) ? "👑 VIP100" : "Thường") + '</td>' +
+        '<td>' + formatVnd(info ? info.soDu : 0) + '</td>' +
+        '<td>' + ((info && info.sdt) ? info.sdt : "Chưa liên kết") + '</td>' +
+        '<td>' + ((info && info.gmail) ? info.gmail : "Chưa liên kết") + '</td>' +
+        '<td>' + (daKhoa ? "🔒 Bị khóa" : "✅ Hoạt động") + '</td>';
 
       const tdThaoTac = document.createElement("td");
-
       const btnChon = document.createElement("button");
-      btnChon.type = "button";
-      btnChon.className = "nut-chon-tk";
-      btnChon.innerText = "Sửa";
-      btnChon.onclick = function() {
-        chonTaiKhoanGiamSat(tk);
-      };
+      btnChon.type = "button"; btnChon.className = "nut-chon-tk"; btnChon.innerText = "Sửa";
+      btnChon.onclick = function() { chonTaiKhoanGiamSat(tk); };
 
       const btnKhoa = document.createElement("button");
-      btnKhoa.type = "button";
-      btnKhoa.className = "nut-chon-tk";
-      btnKhoa.innerText = daKhoa ? "Mở khóa" : "Khóa";
-      btnKhoa.onclick = function() {
-        batTatKhoaTaiKhoanNguoiDung(tk);
-      };
+      btnKhoa.type = "button"; btnKhoa.className = "nut-chon-tk"; btnKhoa.innerText = daKhoa ? "Mở khóa" : "Khóa";
+      btnKhoa.onclick = function() { batTatKhoaTaiKhoanNguoiDung(tk); };
 
       const btnXoa = document.createElement("button");
-      btnXoa.type = "button";
-      btnXoa.className = "nut-xoa-tk";
-      btnXoa.innerText = "Xóa";
-      btnXoa.onclick = function() {
-        xoaTaiKhoanNguoiDung(tk);
-      };
+      btnXoa.type = "button"; btnXoa.className = "nut-xoa-tk"; btnXoa.innerText = "Xóa";
+      btnXoa.onclick = function() { xoaTaiKhoanNguoiDung(tk); };
 
-      tdThaoTac.appendChild(btnChon);
-      tdThaoTac.appendChild(btnKhoa);
-      tdThaoTac.appendChild(btnXoa);
-
-      tr.appendChild(tdTk);
-      tr.appendChild(tdMk);
-      tr.appendChild(tdBm);
-      tr.appendChild(tdSdt);
-      tr.appendChild(tdGmail);
-      tr.appendChild(tdTrangThai);
+      tdThaoTac.append(btnChon, btnKhoa, btnXoa);
       tr.appendChild(tdThaoTac);
       tbody.appendChild(tr);
     });
@@ -2844,52 +2616,21 @@
   function xuLyAdminCapNhatNguoiDung() {
     capNhatHoatDongPhien();
     const tbEl = document.getElementById("tb-giam-sat");
-    tbEl.className = "thong-bao";
-    tbEl.innerText = "";
-
-    if (state.currentUser !== CONFIG.adminUsername) {
-      tbEl.innerText = "Chỉ tài khoản ADMIN mới có quyền này!";
-      return false;
-    }
-
+    tbEl.className = "thong-bao"; tbEl.innerText = "";
+    if (state.currentUser !== CONFIG.adminUsername) { tbEl.innerText = "Chỉ tài khoản ADMIN mới có quyền này!"; return false; }
     const tk = document.getElementById("gs-taikhoan").value.trim();
     const mkMoi = document.getElementById("gs-matkhau-moi").value;
     const maBmMoi = document.getElementById("gs-mabm-moi").value.trim();
-
-    if (tk === "") {
-      tbEl.innerText = "Vui lòng nhập tên tài khoản người dùng!";
-      return false;
-    }
-
-    if (tk === CONFIG.adminUsername) {
-      tbEl.innerText = "Không thể sửa tài khoản admin tại đây!";
-      return false;
-    }
-
+    if (!tk || tk === CONFIG.adminUsername) { tbEl.innerText = "Vui lòng nhập tên tài khoản người dùng hợp lệ!"; return false; }
     const info = layThongTinTk(tk);
-    if (!info) {
-      tbEl.innerText = "Không tìm thấy tài khoản người dùng: " + tk;
-      return false;
-    }
-
-    if (mkMoi === "" && maBmMoi === "") {
-      tbEl.innerText = "Vui lòng nhập mật khẩu mới hoặc mã bảo mật mới để cập nhật!";
-      return false;
-    }
-
+    if (!info) { tbEl.innerText = "Không tìm thấy tài khoản người dùng: " + tk; return false; }
+    if (!mkMoi && !maBmMoi) { tbEl.innerText = "Vui lòng nhập mật khẩu mới hoặc mã bảo mật mới!"; return false; }
     luuThongTinTk(tk, {
-      matKhau: (mkMoi !== "") ? mkMoi : info.matKhau,
-      sdt: info.sdt,
-      gmail: info.gmail,
-      maBaoMat: (maBmMoi !== "") ? maBmMoi : info.maBaoMat,
-      biKhoa: info.biKhoa
+      ...info,
+      matKhau: mkMoi !== "" ? mkMoi : info.matKhau,
+      maBaoMat: maBmMoi !== "" ? maBmMoi : info.maBaoMat
     });
-
-    const moTa = [];
-    if (mkMoi !== "") moTa.push("MK mới");
-    if (maBmMoi !== "") moTa.push("mã BM mới");
-    themNhatKyAdmin("Cập nhật " + moTa.join(" & ") + " cho " + tk);
-
+    themNhatKyAdmin("Cập nhật thông tin cho " + tk);
     renderBangGiamSatTaiKhoan();
     document.getElementById("gs-matkhau-moi").value = "";
     document.getElementById("gs-mabm-moi").value = "";
@@ -2905,21 +2646,24 @@
     dongMenu3Gach();
     anCacHopChucNang();
     dongVideoNhac();
-
-    if (loai === "giam-sat-tai-khoan" && state.currentUser !== CONFIG.adminUsername) {
+    if ((loai === "giam-sat-tai-khoan" || loai === "hop-thu-admin") && state.currentUser !== CONFIG.adminUsername) {
       hienTrangChuChinh();
       return;
     }
+    document.getElementById("phan-trang-chu").style.display = "none";
+    document.getElementById("loi-chao-dang-nhap").style.display = "none";
 
-    const trangChu = document.getElementById("phan-trang-chu");
-    const chaoEl = document.getElementById("loi-chao-dang-nhap");
-    if (trangChu) trangChu.style.display = "none";
-    if (chaoEl) chaoEl.style.display = "none";
-
-    if (loai === "hoc-tap") {
-      capNhatDemNguocTotNghiep();
-      renderFlashcard();
-      renderGhiChuHocTap();
+    if (loai === "goi-vip-nap-the") {
+      capNhatHienThiVipVaSoDu();
+      document.getElementById("hop-goi-vip-nap-the").style.display = "block";
+    } else if (loai === "lich-su-xem") {
+      renderLichSuXem();
+      document.getElementById("hop-lich-su-xem").style.display = "block";
+    } else if (loai === "hop-thu-admin") {
+      renderHopThuAdmin();
+      document.getElementById("hop-thu-admin").style.display = "block";
+    } else if (loai === "hoc-tap") {
+      capNhatDemNguocTotNghiep(); renderFlashcard(); renderGhiChuHocTap();
       document.getElementById("hop-hoc-tap").style.display = "block";
     } else if (loai === "thong-tin") {
       capNhatGiaoDienThongTinTk();
@@ -2930,85 +2674,52 @@
     } else if (loai === "bao-mat") {
       const info = layThongTinTk(state.currentUser);
       document.getElementById("hop-bao-mat").style.display = "block";
-
       if (info && info.maBaoMat) {
         document.getElementById("noi-dung-bao-mat").style.display = "none";
         document.getElementById("cong-vao-bao-mat").style.display = "block";
         document.getElementById("input-ma-vao-bao-mat").value = "";
-        document.getElementById("tb-vao-bm").className = "thong-bao";
-        document.getElementById("tb-vao-bm").innerText = "";
         document.getElementById("input-ma-vao-bao-mat").focus();
-      } else {
-        hienNoiDungBaoMatDaMoKhoa();
-      }
+      } else hienNoiDungBaoMatDaMoKhoa();
     } else if (loai === "giam-sat-tai-khoan") {
       document.getElementById("gs-taikhoan").value = "";
       document.getElementById("gs-matkhau-moi").value = "";
       document.getElementById("gs-mabm-moi").value = "";
-      if (document.getElementById("gs-tim-kiem")) document.getElementById("gs-tim-kiem").value = "";
-      if (document.getElementById("gs-loc-bm")) document.getElementById("gs-loc-bm").value = "all";
       renderBangGiamSatTaiKhoan();
       renderNhatKyAdmin();
       document.getElementById("hop-giam-sat-tai-khoan").style.display = "block";
-    } else if (loai === "danh-sach-admin") {
-      document.getElementById("hop-danh-sach-admin").style.display = "block";
     }
-
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function guiMaSms() {
     capNhatHoatDongPhien();
-    const sdt = document.getElementById("input-sdt").value.trim();
+    const sdt = document.getElementById("input-sdt").value.trim().replace(/\s+/g, "");
     const tbEl = document.getElementById("tb-sdt");
-    tbEl.className = "thong-bao";
-    tbEl.innerText = "";
-
-    const sdtChuan = sdt.replace(/\s+/g, "");
-    if (!/^0\d{8,10}$/.test(sdtChuan)) {
-      tbEl.innerText = "Vui lòng nhập số điện thoại hợp lệ (bắt đầu bằng 0, 9-11 số)!";
-      return;
-    }
-
-    if (state.sms.timer) {
-      clearInterval(state.sms.timer);
-      state.sms.timer = null;
-    }
-
-    state.sms.phone = sdtChuan;
+    tbEl.className = "thong-bao"; tbEl.innerText = "";
+    if (!/^0\d{8,10}$/.test(sdt)) { tbEl.innerText = "Vui lòng nhập số điện thoại hợp lệ (bắt đầu bằng 0, 9-11 số)!"; return; }
+    if (state.sms.timer) clearInterval(state.sms.timer);
+    state.sms.phone = sdt;
     state.sms.code = String(Math.floor(100000 + Math.random() * 900000));
     state.sms.expiresAt = Date.now() + 60000;
-
     document.getElementById("dong-nhap-otp").style.display = "table-row";
     document.getElementById("dong-nut-xac-nhan-sdt").style.display = "table-row";
     document.getElementById("input-otp").value = "";
     document.getElementById("input-otp").focus();
-
     const btnGui = document.getElementById("btn-gui-sms");
     const hopSms = document.getElementById("hop-sms-mo-phong");
     hopSms.style.display = "block";
 
-    function capNhatDemNguocSms() {
+    function tickSms() {
       const conLai = Math.max(0, Math.ceil((state.sms.expiresAt - Date.now()) / 1000));
-      hopSms.innerHTML =
-        "📩 <b>SMS tới " + state.sms.phone + ":</b> Mã xác nhận của bạn là " +
-        "<span class='ma-otp-noi-bat'>" + state.sms.code + "</span> (còn " + conLai + "s).";
-
+      hopSms.innerHTML = "📩 <b>SMS tới " + state.sms.phone + ":</b> Mã xác nhận của bạn là <span class='ma-otp-noi-bat'>" + state.sms.code + "</span> (còn " + conLai + "s).";
       if (conLai <= 0) {
-        clearInterval(state.sms.timer);
-        state.sms.timer = null;
-        state.sms.code = "";
-        btnGui.disabled = false;
-        btnGui.innerText = "Gửi lại SMS";
-        hopSms.innerHTML = "⚠️ Mã SMS đã hết hạn. Vui lòng bấm <b>Gửi lại SMS</b>.";
-      } else {
-        btnGui.disabled = true;
-        btnGui.innerText = "Gửi lại (" + conLai + "s)";
-      }
+        clearInterval(state.sms.timer); state.sms.timer = null; state.sms.code = "";
+        btnGui.disabled = false; btnGui.innerText = "Gửi lại SMS";
+        hopSms.innerHTML = "⚠️ Mã SMS đã hết hạn.";
+      } else { btnGui.disabled = true; btnGui.innerText = "Gửi lại (" + conLai + "s)"; }
     }
-
-    capNhatDemNguocSms();
-    state.sms.timer = setInterval(capNhatDemNguocSms, 1000);
+    tickSms();
+    state.sms.timer = setInterval(tickSms, 1000);
   }
 
   function xuLyXacNhanSdt() {
@@ -3016,36 +2727,14 @@
     const sdtNhap = document.getElementById("input-sdt").value.trim().replace(/\s+/g, "");
     const otpNhap = document.getElementById("input-otp").value.trim();
     const tbEl = document.getElementById("tb-sdt");
-    tbEl.className = "thong-bao";
-    tbEl.innerText = "";
-
-    if (!state.sms.code || Date.now() > state.sms.expiresAt) {
-      tbEl.innerText = "Mã SMS chưa được gửi hoặc đã hết hạn!";
-      return false;
-    }
-
-    if (sdtNhap !== state.sms.phone) {
-      tbEl.innerText = "Số điện thoại đã bị thay đổi, hãy bấm Gửi mã SMS lại!";
-      return false;
-    }
-
-    if (otpNhap !== state.sms.code) {
-      tbEl.innerText = "Mã xác nhận SMS không đúng!";
-      return false;
-    }
-
+    tbEl.className = "thong-bao"; tbEl.innerText = "";
+    if (!state.sms.code || Date.now() > state.sms.expiresAt) { tbEl.innerText = "Mã SMS chưa được gửi hoặc đã hết hạn!"; return false; }
+    if (sdtNhap !== state.sms.phone) { tbEl.innerText = "Số điện thoại đã bị thay đổi!"; return false; }
+    if (otpNhap !== state.sms.code) { tbEl.innerText = "Mã xác nhận SMS không đúng!"; return false; }
     const info = layThongTinTk(state.currentUser);
     if (!info) return false;
-
-    luuThongTinTk(state.currentUser, {
-      matKhau: info.matKhau,
-      sdt: state.sms.phone,
-      gmail: info.gmail,
-      maBaoMat: info.maBaoMat,
-      biKhoa: info.biKhoa
-    });
+    luuThongTinTk(state.currentUser, { ...info, sdt: state.sms.phone });
     capNhatGiaoDienThongTinTk();
-
     const sdtDaLienKet = state.sms.phone;
     resetTrangThaiSms();
     tbEl.className = "thong-bao thong-bao-thanh-cong";
@@ -3056,27 +2745,16 @@
 
   async function guiMaGmailThatQuaEmailJs(gmail, maOtp) {
     const { publicKey, serviceId, templateId } = CONFIG.emailJs;
-    if (!publicKey || !serviceId || !templateId) {
-      return false;
-    }
+    if (!publicKey || !serviceId || !templateId) return false;
     const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        lib_version: "4.4.1",
-        user_id: publicKey,
-        service_id: serviceId,
-        template_id: templateId,
-        template_params: {
-          to_email: gmail,
-          otp_code: maOtp,
-          account_name: state.currentUser
-        }
+        lib_version: "4.4.1", user_id: publicKey, service_id: serviceId, template_id: templateId,
+        template_params: { to_email: gmail, otp_code: maOtp, account_name: state.currentUser }
       })
     });
-    if (!res.ok) {
-      throw new Error("Gửi email thất bại");
-    }
+    if (!res.ok) throw new Error("Gửi email thất bại");
     return true;
   }
 
@@ -3084,74 +2762,36 @@
     capNhatHoatDongPhien();
     const gmail = document.getElementById("input-gmail").value.trim().toLowerCase();
     const tbEl = document.getElementById("tb-gmail");
-    tbEl.className = "thong-bao";
-    tbEl.innerText = "";
-
-    if (!/^[a-z0-9._%+-]+@gmail\.com$/.test(gmail)) {
-      tbEl.innerText = "Vui lòng nhập địa chỉ Gmail hợp lệ (đuôi @gmail.com)!";
-      return;
-    }
-
+    tbEl.className = "thong-bao"; tbEl.innerText = "";
+    if (!/^[a-z0-9._%+-]+@gmail\.com$/.test(gmail)) { tbEl.innerText = "Vui lòng nhập địa chỉ Gmail hợp lệ (@gmail.com)!"; return; }
     const btnGui = document.getElementById("btn-gui-gmail");
-    btnGui.disabled = true;
-    btnGui.innerText = "Đang gửi...";
-
+    btnGui.disabled = true; btnGui.innerText = "Đang gửi...";
     const maMoi = String(Math.floor(100000 + Math.random() * 900000));
     let daGuiThat = false;
-
-    try {
-      daGuiThat = await guiMaGmailThatQuaEmailJs(gmail, maMoi);
-    } catch (err) {
-      btnGui.disabled = false;
-      btnGui.innerText = "Gửi mã Gmail";
-      tbEl.innerText = "Không gửi được mã tới Gmail. Vui lòng kiểm tra cấu hình EmailJS!";
-      return;
-    }
-
-    if (state.gmail.timer) {
-      clearInterval(state.gmail.timer);
-      state.gmail.timer = null;
-    }
-
-    state.gmail.email = gmail;
-    state.gmail.code = maMoi;
-    state.gmail.sentReal = daGuiThat;
-    state.gmail.expiresAt = Date.now() + 60000;
-
+    try { daGuiThat = await guiMaGmailThatQuaEmailJs(gmail, maMoi); }
+    catch (err) { btnGui.disabled = false; btnGui.innerText = "Gửi mã Gmail"; tbEl.innerText = "Không gửi được mã tới Gmail."; return; }
+    if (state.gmail.timer) clearInterval(state.gmail.timer);
+    state.gmail.email = gmail; state.gmail.code = maMoi; state.gmail.sentReal = daGuiThat; state.gmail.expiresAt = Date.now() + 60000;
     document.getElementById("dong-nhap-otp-gmail").style.display = "table-row";
     document.getElementById("dong-nut-xac-nhan-gmail").style.display = "table-row";
     document.getElementById("input-otp-gmail").value = "";
     document.getElementById("input-otp-gmail").focus();
-
     const hopGmail = document.getElementById("hop-gmail-mo-phong");
     hopGmail.style.display = "block";
 
-    function capNhatDemNguocGmail() {
+    function tickGmail() {
       const conLai = Math.max(0, Math.ceil((state.gmail.expiresAt - Date.now()) / 1000));
-      if (state.gmail.sentReal) {
-        hopGmail.innerHTML =
-          "✉️ <b>Đã gửi mã xác nhận tới Gmail " + state.gmail.email + "</b> (hiệu lực còn " + conLai + "s). Kiểm tra hộp thư hoặc Spam.";
-      } else {
-        hopGmail.innerHTML =
-          "✉️ <b>Gmail tới " + state.gmail.email + ":</b> Mã xác nhận của bạn là " +
-          "<span class='ma-otp-noi-bat'>" + state.gmail.code + "</span> (còn " + conLai + "s).";
-      }
-
+      hopGmail.innerHTML = state.gmail.sentReal
+        ? ("✉️ <b>Đã gửi mã tới " + state.gmail.email + "</b> (còn " + conLai + "s).")
+        : ("✉️ <b>Gmail tới " + state.gmail.email + ":</b> Mã xác nhận của bạn là <span class='ma-otp-noi-bat'>" + state.gmail.code + "</span> (còn " + conLai + "s).");
       if (conLai <= 0) {
-        clearInterval(state.gmail.timer);
-        state.gmail.timer = null;
-        state.gmail.code = "";
-        btnGui.disabled = false;
-        btnGui.innerText = "Gửi lại Gmail";
-        hopGmail.innerHTML = "⚠️ Mã xác nhận Gmail đã hết hạn. Vui lòng bấm <b>Gửi lại Gmail</b>.";
-      } else {
-        btnGui.disabled = true;
-        btnGui.innerText = "Gửi lại (" + conLai + "s)";
-      }
+        clearInterval(state.gmail.timer); state.gmail.timer = null; state.gmail.code = "";
+        btnGui.disabled = false; btnGui.innerText = "Gửi lại Gmail";
+        hopGmail.innerHTML = "⚠️ Mã Gmail đã hết hạn.";
+      } else { btnGui.disabled = true; btnGui.innerText = "Gửi lại (" + conLai + "s)"; }
     }
-
-    capNhatDemNguocGmail();
-    state.gmail.timer = setInterval(capNhatDemNguocGmail, 1000);
+    tickGmail();
+    state.gmail.timer = setInterval(tickGmail, 1000);
   }
 
   function xuLyXacNhanGmail() {
@@ -3159,36 +2799,14 @@
     const gmailNhap = document.getElementById("input-gmail").value.trim().toLowerCase();
     const otpNhap = document.getElementById("input-otp-gmail").value.trim();
     const tbEl = document.getElementById("tb-gmail");
-    tbEl.className = "thong-bao";
-    tbEl.innerText = "";
-
-    if (!state.gmail.code || Date.now() > state.gmail.expiresAt) {
-      tbEl.innerText = "Mã Gmail chưa được gửi hoặc đã hết hạn!";
-      return false;
-    }
-
-    if (gmailNhap !== state.gmail.email) {
-      tbEl.innerText = "Địa chỉ Gmail đã bị thay đổi, hãy bấm Gửi mã Gmail lại!";
-      return false;
-    }
-
-    if (otpNhap !== state.gmail.code) {
-      tbEl.innerText = "Mã xác nhận Gmail không đúng!";
-      return false;
-    }
-
+    tbEl.className = "thong-bao"; tbEl.innerText = "";
+    if (!state.gmail.code || Date.now() > state.gmail.expiresAt) { tbEl.innerText = "Mã Gmail chưa được gửi hoặc đã hết hạn!"; return false; }
+    if (gmailNhap !== state.gmail.email) { tbEl.innerText = "Địa chỉ Gmail đã bị thay đổi!"; return false; }
+    if (otpNhap !== state.gmail.code) { tbEl.innerText = "Mã xác nhận Gmail không đúng!"; return false; }
     const info = layThongTinTk(state.currentUser);
     if (!info) return false;
-
-    luuThongTinTk(state.currentUser, {
-      matKhau: info.matKhau,
-      sdt: info.sdt,
-      gmail: state.gmail.email,
-      maBaoMat: info.maBaoMat,
-      biKhoa: info.biKhoa
-    });
+    luuThongTinTk(state.currentUser, { ...info, gmail: state.gmail.email });
     capNhatGiaoDienThongTinTk();
-
     const gmailDaLienKet = state.gmail.email;
     resetTrangThaiGmail();
     tbEl.className = "thong-bao thong-bao-thanh-cong";
@@ -3203,38 +2821,13 @@
     const mkMoi = document.getElementById("mk-moi").value;
     const mkMoiLai = document.getElementById("mk-moi-lai").value;
     const tbEl = document.getElementById("tb-doi-mk");
-
-    tbEl.className = "thong-bao";
-    tbEl.innerText = "";
-
-    if (mkCu === "" || mkMoi === "" || mkMoiLai === "") {
-      tbEl.innerText = "Vui lòng nhập đầy đủ các ô mật khẩu!";
-      return false;
-    }
-
+    tbEl.className = "thong-bao"; tbEl.innerText = "";
+    if (!mkCu || !mkMoi || !mkMoiLai) { tbEl.innerText = "Vui lòng nhập đầy đủ các ô mật khẩu!"; return false; }
     const info = layThongTinTk(state.currentUser);
-    if (!info || info.matKhau !== mkCu) {
-      tbEl.innerText = "Mật khẩu cũ không đúng!";
-      return false;
-    }
-
-    if (mkMoi !== mkMoiLai) {
-      tbEl.innerText = "Mật khẩu mới nhập lại không khớp!";
-      return false;
-    }
-
-    luuThongTinTk(state.currentUser, {
-      matKhau: mkMoi,
-      sdt: info.sdt,
-      gmail: info.gmail,
-      maBaoMat: info.maBaoMat,
-      biKhoa: info.biKhoa
-    });
-
-    document.getElementById("mk-cu").value = "";
-    document.getElementById("mk-moi").value = "";
-    document.getElementById("mk-moi-lai").value = "";
-
+    if (!info || info.matKhau !== mkCu) { tbEl.innerText = "Mật khẩu cũ không đúng!"; return false; }
+    if (mkMoi !== mkMoiLai) { tbEl.innerText = "Mật khẩu mới nhập lại không khớp!"; return false; }
+    luuThongTinTk(state.currentUser, { ...info, matKhau: mkMoi });
+    document.getElementById("mk-cu").value = ""; document.getElementById("mk-moi").value = ""; document.getElementById("mk-moi-lai").value = "";
     tbEl.className = "thong-bao thong-bao-thanh-cong";
     tbEl.innerText = "Đổi mật khẩu thành công!";
     hienToast("Đổi mật khẩu thành công", "ok");
@@ -3245,45 +2838,19 @@
     capNhatHoatDongPhien();
     const info = layThongTinTk(state.currentUser);
     if (!info) return false;
-
     const coMa = !!info.maBaoMat;
     const maCu = document.getElementById("input-ma-bao-mat-cu").value.trim();
     const maMoi = document.getElementById("input-ma-bao-mat-moi").value.trim();
     const maLai = document.getElementById("input-ma-bao-mat-lai").value.trim();
     const tbEl = document.getElementById("tb-ma-bm");
-
-    tbEl.className = "thong-bao";
-    tbEl.innerText = "";
-
+    tbEl.className = "thong-bao"; tbEl.innerText = "";
     if (coMa) {
-      if (maCu === "") {
-        tbEl.innerText = "Vui lòng nhập mã bảo mật cũ!";
-        return false;
-      }
-      if (maCu !== info.maBaoMat) {
-        tbEl.innerText = "Mã bảo mật cũ không đúng!";
-        return false;
-      }
+      if (!maCu) { tbEl.innerText = "Vui lòng nhập mã bảo mật cũ!"; return false; }
+      if (maCu !== info.maBaoMat) { tbEl.innerText = "Mã bảo mật cũ không đúng!"; return false; }
     }
-
-    if (maMoi === "" || maLai === "") {
-      tbEl.innerText = "Vui lòng nhập đầy đủ mã bảo mật mới và xác nhận mã mới!";
-      return false;
-    }
-
-    if (maMoi !== maLai) {
-      tbEl.innerText = "Xác nhận mã bảo mật mới không khớp!";
-      return false;
-    }
-
-    luuThongTinTk(state.currentUser, {
-      matKhau: info.matKhau,
-      sdt: info.sdt,
-      gmail: info.gmail,
-      maBaoMat: maMoi,
-      biKhoa: info.biKhoa
-    });
-
+    if (!maMoi || !maLai) { tbEl.innerText = "Vui lòng nhập đầy đủ mã bảo mật mới và xác nhận!"; return false; }
+    if (maMoi !== maLai) { tbEl.innerText = "Xác nhận mã bảo mật mới không khớp!"; return false; }
+    luuThongTinTk(state.currentUser, { ...info, maBaoMat: maMoi });
     hienNoiDungBaoMatDaMoKhoa();
     tbEl.className = "thong-bao thong-bao-thanh-cong";
     tbEl.innerText = coMa ? "Đã đổi mã bảo mật thành công!" : "Đã thêm mã bảo mật thành công!";
@@ -3298,6 +2865,8 @@
     state.currentUser = "";
     resetKhungNhacTrangChu(false);
     document.getElementById("muc-giam-sat-tk").style.display = "none";
+    document.getElementById("muc-hop-thu-admin").style.display = "none";
+    document.getElementById("badge-vip-goc").style.display = "none";
     capNhatTieuDeTheoTaiKhoan("");
     anCacHopChucNang();
     hienTrangChuChinh();
@@ -3312,43 +2881,38 @@
 
     const loiEl = document.getElementById("loi-dang-nhap");
     const coThongBao = (typeof thongBaoTuDong === "string" && thongBaoTuDong);
-    if (loiEl) {
-      loiEl.className = "thong-bao";
-      loiEl.innerText = coThongBao ? thongBaoTuDong : "";
-    }
-    if (coThongBao) {
-      hienToast(thongBaoTuDong, "err");
-    }
+    if (loiEl) { loiEl.className = "thong-bao"; loiEl.innerText = coThongBao ? thongBaoTuDong : ""; }
+    if (coThongBao) hienToast(thongBaoTuDong, "err");
   }
 
   function hoanTatDangNhap(tk, laKhoiPhucPhien) {
     state.currentUser = tk;
     luuPhienDangNhap(tk, Date.now());
     batDauTheoDoiHetHan10Phut();
-
-    state.wrongAdminCodeCount = 0;
-    state.adminLockUntil = 0;
-    dungBoDemKhoaAdmin();
-    resetXacThucAdmin();
+    state.wrongAdminCodeCount = 0; state.adminLockUntil = 0;
+    dungBoDemKhoaAdmin(); resetXacThucAdmin();
     capNhatTieuDeTheoTaiKhoan(tk);
-    dongMenu3Gach();
-    anCacHopChucNang();
-    dongQuenMatKhau();
+    dongMenu3Gach(); anCacHopChucNang(); dongQuenMatKhau();
     resetKhungNhacTrangChu(true);
 
-    document.getElementById("muc-giam-sat-tk").style.display = (tk === CONFIG.adminUsername) ? "block" : "none";
+    const isAdmin = (tk === CONFIG.adminUsername);
+    document.getElementById("muc-giam-sat-tk").style.display = isAdmin ? "block" : "none";
+    document.getElementById("muc-hop-thu-admin").style.display = isAdmin ? "block" : "none";
     document.getElementById("khu-vuc-xac-thuc").style.display = "none";
     document.getElementById("thanh-tai-khoan").style.display = "flex";
-    document.getElementById("ten-tk-goc").innerText = (tk === CONFIG.adminUsername) ? "ADMIN: " + tk : "TK: " + tk;
+    document.getElementById("ten-tk-goc").innerText = isAdmin ? "ADMIN: " + tk : "TK: " + tk;
 
+    const info = layThongTinTk(tk);
+    const vip = isUserVip100(info);
+    capNhatHienThiVipVaSoDu();
     hienTrangChuChinh();
+
     const chaoEl = document.getElementById("loi-chao-dang-nhap");
     if (chaoEl) {
       chaoEl.style.display = "block";
       const prefix = laKhoiPhucPhien ? "Đã khôi phục phiên đăng nhập " : "Đã đăng nhập tài khoản ";
-      chaoEl.innerText = (tk === CONFIG.adminUsername)
-        ? prefix + "ADMIN: " + tk + " (tự đăng xuất sau 10 phút rời trang)"
-        : prefix + tk + " (tự đăng xuất sau 10 phút rời trang)";
+      const goiText = vip ? " (VIP100: không bị kick sau 10 phút)" : " (tự đăng xuất sau 10 phút rời trang)";
+      chaoEl.innerText = (isAdmin ? prefix + "ADMIN: " + tk : prefix + tk) + goiText;
     }
     hienToast(laKhoiPhucPhien ? ("Chào mừng trở lại, " + tk) : ("Đăng nhập thành công: " + tk), "ok");
   }
@@ -3357,56 +2921,31 @@
     const tk = document.getElementById("taikhoan").value.trim();
     const mk = document.getElementById("matkhau").value;
     const loiEl = document.getElementById("loi-dang-nhap");
+    loiEl.className = "thong-bao"; loiEl.innerText = "";
 
-    loiEl.className = "thong-bao";
-    loiEl.innerText = "";
-
-    if (tk === "" || mk === "") {
-      loiEl.innerText = "Vui lòng nhập đầy đủ Tài Khoản và Mật Khẩu!";
-      return false;
-    }
-
+    if (!tk || !mk) { loiEl.innerText = "Vui lòng nhập đầy đủ Tài Khoản và Mật Khẩu!"; return false; }
     const info = layThongTinTk(tk);
-
-    if (info && info.biKhoa && tk !== CONFIG.adminUsername) {
-      loiEl.innerText = "Tài khoản này đang bị khóa bởi Admin!";
-      return false;
-    }
-
-    if (!info || info.matKhau !== mk) {
-      resetXacThucAdmin();
-      loiEl.innerText = "Sai mật khẩu!";
-      return false;
-    }
+    if (info && info.biKhoa && tk !== CONFIG.adminUsername) { loiEl.innerText = "Tài khoản này đang bị khóa bởi Admin!"; return false; }
+    if (!info || info.matKhau !== mk) { resetXacThucAdmin(); loiEl.innerText = "Sai mật khẩu!"; return false; }
 
     if (tk === CONFIG.adminUsername) {
-      if (capNhatTrangThaiKhoaAdmin()) {
-        return false;
-      }
-
+      if (capNhatTrangThaiKhoaAdmin()) return false;
       if (!state.waitingAdminCode) {
         state.waitingAdminCode = true;
         document.getElementById("dong-ma-bao-mat-admin").style.display = "table-row";
         const inputMa = document.getElementById("ma-bao-mat-admin");
-        inputMa.value = "";
-        inputMa.focus();
+        inputMa.value = ""; inputMa.focus();
         loiEl.className = "thong-bao thong-bao-thanh-cong";
         loiEl.innerText = "Vui lòng nhập mã bảo mật để hoàn tất đăng nhập admin!";
         return false;
       }
-
       const maCanKiemTra = (info && info.maBaoMat) ? info.maBaoMat : CONFIG.adminSecurityCode;
       const maNhap = document.getElementById("ma-bao-mat-admin").value.trim();
       if (maNhap !== maCanKiemTra) {
         state.wrongAdminCodeCount += 1;
         document.getElementById("ma-bao-mat-admin").value = "";
-        if (state.wrongAdminCodeCount >= CONFIG.maxAdminWrongCode) {
-          batDauKhoaAdmin5Phut();
-        } else {
-          const conLaiLuot = CONFIG.maxAdminWrongCode - state.wrongAdminCodeCount;
-          loiEl.className = "thong-bao";
-          loiEl.innerText = "Mã bảo mật không đúng! Bạn đã sai " + state.wrongAdminCodeCount + "/" + CONFIG.maxAdminWrongCode + " lần (còn " + conLaiLuot + " lần trước khi khóa 5 phút).";
-        }
+        if (state.wrongAdminCodeCount >= CONFIG.maxAdminWrongCode) batDauKhoaAdmin5Phut();
+        else loiEl.innerText = "Mã bảo mật không đúng! Còn " + (CONFIG.maxAdminWrongCode - state.wrongAdminCodeCount) + " lần thử.";
         return false;
       }
     }
@@ -3420,23 +2959,11 @@
     const mk = document.getElementById("dk-matkhau").value;
     const nhapLaiMk = document.getElementById("dk-nhaplaimk").value;
     const loiEl = document.getElementById("loi-dang-ky");
-
     loiEl.innerText = "";
 
-    if (tk === CONFIG.adminUsername) {
-      loiEl.innerText = "Tài khoản admin duy nhất đã được cố định, không thể đăng ký thêm!";
-      return false;
-    }
-
-    if (tk === "" || mk === "") {
-      loiEl.innerText = "Vui lòng nhập đầy đủ Tài Khoản và Mật Khẩu!";
-      return false;
-    }
-
-    if (mk !== nhapLaiMk) {
-      loiEl.innerText = "Mật khẩu nhập lại không khớp!";
-      return false;
-    }
+    if (tk === CONFIG.adminUsername) { loiEl.innerText = "Tài khoản admin duy nhất đã được cố định!"; return false; }
+    if (!tk || !mk) { loiEl.innerText = "Vui lòng nhập đầy đủ Tài Khoản và Mật Khẩu!"; return false; }
+    if (mk !== nhapLaiMk) { loiEl.innerText = "Mật khẩu nhập lại không khớp!"; return false; }
 
     const infoCu = layThongTinTk(tk);
     luuThongTinTk(tk, {
@@ -3444,18 +2971,17 @@
       sdt: infoCu ? infoCu.sdt : "",
       gmail: infoCu ? infoCu.gmail : "",
       maBaoMat: infoCu ? infoCu.maBaoMat : "",
-      biKhoa: infoCu ? infoCu.biKhoa : false
+      biKhoa: infoCu ? infoCu.biKhoa : false,
+      isVip100: infoCu ? infoCu.isVip100 : false,
+      soDu: infoCu ? infoCu.soDu : 0
     });
 
     alert("Đăng ký thành công! Chuyển về trang đăng nhập.");
-
     document.getElementById("taikhoan").value = tk;
     document.getElementById("matkhau").value = "";
-
     document.getElementById("dk-taikhoan").value = "";
     document.getElementById("dk-matkhau").value = "";
     document.getElementById("dk-nhaplaimk").value = "";
-
     hienFormDangNhap();
     return false;
   }
