@@ -154,6 +154,9 @@
     left: 18px;
     bottom: 20px;
     z-index: 960;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 
   .bong-noi-ai-btn {
@@ -165,7 +168,7 @@
     color: #ffffff;
     font-family: inherit;
     font-weight: 900;
-    font-size: 12.5px;
+    font-size: 12px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -176,14 +179,35 @@
     transition: transform 0.18s ease;
   }
 
-  .bong-noi-ai-btn:hover { transform: scale(1.06); }
-  .bong-noi-ai-icon { font-size: 20px; line-height: 1; }
+  .bong-noi-tro-li-btn {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: 2px solid rgba(253, 224, 71, 0.95);
+    background: linear-gradient(145deg, #eab308 0%, #d97706 100%);
+    color: #111827;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    box-shadow: 0 10px 26px rgba(234, 179, 8, 0.52);
+    cursor: pointer;
+    transition: transform 0.18s ease;
+  }
+
+  .bong-noi-ai-btn:hover,
+  .bong-noi-tro-li-btn:hover { transform: scale(1.06); }
+  .bong-noi-ai-icon { font-size: 19px; line-height: 1; }
 
   .menu-chat-ai-noi {
     position: fixed;
     left: 18px;
-    bottom: 90px;
-    width: min(365px, calc(100vw - 36px));
+    bottom: 92px;
+    width: min(380px, calc(100vw - 36px));
     background: var(--bg-card);
     border: 1.5px solid var(--border-accent);
     border-radius: 16px;
@@ -191,6 +215,11 @@
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
     z-index: 975;
     backdrop-filter: blur(12px);
+  }
+
+  .menu-tro-li-admin {
+    border-color: rgba(250, 204, 21, 0.8);
+    bottom: 162px;
   }
 
   .dau-menu-chat-ai {
@@ -210,6 +239,10 @@
     font-size: 16px;
     font-weight: 900;
     color: var(--accent-cyan);
+  }
+
+  .ten-tro-li-badge {
+    color: var(--accent-gold);
   }
 
   .nut-dong-menu-ai {
@@ -234,7 +267,7 @@
   }
 
   .khung-tin-nhan-ai {
-    max-height: 220px;
+    max-height: 245px;
     overflow-y: auto;
     padding: 10px;
     border-radius: 12px;
@@ -248,11 +281,22 @@
 
   .tin-ai {
     align-self: flex-start;
-    max-width: 88%;
+    max-width: 92%;
     padding: 8px 12px;
     border-radius: 12px 12px 12px 4px;
     background: rgba(56, 189, 248, 0.15);
     border: 1px solid rgba(56, 189, 248, 0.32);
+    font-size: 13px;
+    color: var(--text-main);
+  }
+
+  .tin-tro-li {
+    align-self: flex-start;
+    max-width: 94%;
+    padding: 9px 12px;
+    border-radius: 12px 12px 12px 4px;
+    background: rgba(250, 204, 21, 0.14);
+    border: 1px solid rgba(250, 204, 21, 0.45);
     font-size: 13px;
     color: var(--text-main);
   }
@@ -285,6 +329,11 @@
     font-weight: 600;
     font-family: inherit;
     cursor: pointer;
+  }
+
+  .chip-goi-y-tro-li {
+    color: var(--accent-gold);
+    border-color: rgba(250, 204, 21, 0.55);
   }
 
   .chip-goi-y-ai:hover { background: rgba(56, 189, 248, 0.16); }
@@ -478,6 +527,70 @@
   }
 
   .nut-menu:hover { border-color: var(--accent-sky); color: var(--accent-sky); }
+
+  .nut-reaction {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background-color: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--border-accent);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .nut-reaction.active-like {
+    background-color: rgba(74, 222, 128, 0.18);
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+  }
+
+  .nut-reaction.active-dislike {
+    background-color: rgba(248, 113, 113, 0.18);
+    border-color: #f87171;
+    color: #fca5a5;
+  }
+
+  .thanh-thong-ke-video {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-soft);
+    font-size: 13.5px;
+  }
+
+  .tong-luot-xem-badge {
+    font-weight: 700;
+    color: var(--accent-cyan);
+  }
+
+  .the-thong-ke-hoat-dong {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0 12px 0;
+  }
+
+  .chip-thong-ke-tk {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-accent);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--accent-green);
+  }
 
   .khung-noi-dung-chinh { max-width: 720px; margin: 0 auto; }
 
@@ -727,6 +840,7 @@
   input[type="tel"],
   input[type="email"],
   input[type="url"],
+  input[type="number"],
   select {
     font-size: clamp(14px, 3.8vw, 15.5px);
     padding: 8px 12px;
@@ -992,11 +1106,42 @@
   </button>
 </header>
 
-<div id="bong-noi-ai" class="bong-noi-ai-wrap" aria-label="Bóng nổi Bar Where AI">
+<div id="bong-noi-ai" class="bong-noi-ai-wrap" aria-label="Bóng nổi trợ lý">
+  <button type="button" id="btn-bong-tro-li-admin" class="bong-noi-tro-li-btn" aria-label="Mở Trợ Lí Admin" style="display: none;" onclick="batTatMenuTroLiAdmin()">
+    <span class="bong-noi-ai-icon">⚡</span>
+    <span>Trợ Lí</span>
+  </button>
   <button type="button" class="bong-noi-ai-btn" aria-label="Mở menu chat Bar Where AI" onclick="batTatMenuChatAi()">
     <span class="bong-noi-ai-icon">🤖</span>
     <span>AI</span>
   </button>
+</div>
+
+<div id="menu-tro-li-admin" class="menu-chat-ai-noi menu-tro-li-admin" role="dialog" aria-label="Trợ Lí đắc lực của Admin" style="display: none;">
+  <div class="dau-menu-chat-ai">
+    <div>
+      <div class="ten-ai-badge ten-tro-li-badge">⚡ Trợ Lí</div>
+      <div style="font-size: 11px; color: var(--text-muted);">Trợ lí đặc quyền Admin chính — không giới hạn nội dung</div>
+    </div>
+    <button type="button" class="nut-dong-menu-ai" aria-label="Đóng Trợ Lí" onclick="dongMenuTroLiAdmin()">&times;</button>
+  </div>
+
+  <div id="khung-tin-nhan-tro-li" class="khung-tin-nhan-ai">
+    <div class="tin-tro-li">
+      Chào Admin! Tôi là <b>Trợ Lí</b> riêng của bạn. Tôi hỗ trợ phân tích hệ thống, tài khoản, số dư, dữ liệu, cấu hình, code, phim ảnh và mọi câu hỏi không bị giới hạn quyền.
+    </div>
+  </div>
+
+  <div class="goi-y-cau-hoi-ai">
+    <button type="button" class="chip-goi-y-ai chip-goi-y-tro-li" onclick="hoiNhanhTroLi('Tổng quan tài khoản & hoạt động')">Tổng quan TK</button>
+    <button type="button" class="chip-goi-y-ai chip-goi-y-tro-li" onclick="hoiNhanhTroLi('Thống kê lượt xem và like video')">Stats video</button>
+    <button type="button" class="chip-goi-y-ai chip-goi-y-tro-li" onclick="hoiNhanhTroLi('Kiểm tra cấu hình hệ thống & admin')">Hệ thống</button>
+  </div>
+
+  <form class="hang-nhap-chat-ai" onsubmit="return guiTinNhanChoTroLiAdmin()">
+    <input type="text" id="input-chat-tro-li" placeholder="Ra lệnh hoặc hỏi Trợ Lí...">
+    <button type="submit" class="nut-menu">Gửi</button>
+  </form>
 </div>
 
 <div id="menu-chat-ai" class="menu-chat-ai-noi" role="dialog" aria-label="Menu chat Bar Where AI" style="display: none;">
@@ -1150,6 +1295,13 @@
           <iframe id="iframe-video-nhac" src="" allow="autoplay; encrypted-media" allowfullscreen title="Video phát"></iframe>
           <video id="video-truc-tiep-player" controls playsinline style="display: none;"></video>
         </div>
+        <div class="thanh-thong-ke-video">
+          <span id="tong-luot-xem-hien-tai" class="tong-luot-xem-badge">👁️ Tổng lượt xem: 0</span>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" id="btn-like-video" class="nut-reaction" onclick="xuLyReactionVideo('like')">👍 Like <span id="so-like-video">0</span></button>
+            <button type="button" id="btn-dislike-video" class="nut-reaction" onclick="xuLyReactionVideo('dislike')">👎 Dislike <span id="so-dislike-video">0</span></button>
+          </div>
+        </div>
         <div id="ghi-chu-bai-hat" class="ghi-chu-bai-hat" style="display: none;"></div>
       </div>
     </div>
@@ -1157,15 +1309,15 @@
     <section id="phan-de-xuat-video" class="hop-de-xuat-video" aria-label="Đề xuất video" style="display: none;">
       <h3>🎬 Đề Xuất Video</h3>
       <div id="luoi-de-xuat-video" class="luoi-de-xuat-video">
-        <button type="button" class="the-de-xuat-video" onclick="phatVideoDeXuat('hoat-hinh', 2)">
+        <button type="button" class="the-de-xuat-video" data-track-key="hoat-hinh-2" onclick="phatVideoDeXuat('hoat-hinh', 2)">
           <div class="the-de-xuat-ten">Doreamon Chú Mèo Béo</div>
           <div class="the-de-xuat-mo-ta">Bấm để phát video ngay</div>
         </button>
-        <button type="button" class="the-de-xuat-video" onclick="phatVideoDeXuat('tau-khua', 1)">
+        <button type="button" class="the-de-xuat-video" data-track-key="tau-khua-1" onclick="phatVideoDeXuat('tau-khua', 1)">
           <div class="the-de-xuat-ten">Tây Du Kí - Tập 1</div>
           <div class="the-de-xuat-mo-ta">Bấm để phát video ngay</div>
         </button>
-        <button type="button" class="the-de-xuat-video" onclick="phatVideoDeXuat('truyen-ma', 1)">
+        <button type="button" class="the-de-xuat-video" data-track-key="truyen-ma-1" onclick="phatVideoDeXuat('truyen-ma', 1)">
           <div class="the-de-xuat-ten">Chú Ba Duy - Truyện Ma</div>
           <div class="the-de-xuat-mo-ta">Bấm để phát video ngay</div>
         </button>
@@ -1210,7 +1362,7 @@
       <div id="hop-quen-mat-khau" class="hop-chuc-nang" style="display: none;">
         <h3>Khôi phục / Đặt lại mật khẩu (OTP)</h3>
         <div class="goi-y-quy-tac">
-          Nhập <b>Số điện thoại</b> hoặc <b>Gmail</b> đã liên kết để tìm tài khoản, bấm <b>Nhận mã OTP</b> rồi nhập mã 6 số để đặt lại mật khẩu. Nếu tài khoản có <b>Mã bảo mật</b>, cần nhập đúng mã bảo mật.
+          Nhập <b>Số điện thoại</b> hoặc <b>Gmail</b> đã liên kết để tìm tài khoản, bấm <b>Nhận mã OTP</b> rồi nhập mã 6 số và mật khẩu mới (không bắt buộc mã bảo mật).
         </div>
         <form onsubmit="return xuLyDatLaiMatKhau()">
           <table>
@@ -1223,7 +1375,7 @@
             </tr>
             <tr>
               <td><label for="qmk-taikhoan">Tài Khoản:</label></td>
-              <td><input type="text" id="qmk-taikhoan" placeholder="Tự hiện khi tìm đúng SĐT/Gmail" oninput="capNhatTrangThaiMaBaoMatQuenMk()"></td>
+              <td><input type="text" id="qmk-taikhoan" placeholder="Tự hiện khi tìm đúng SĐT/Gmail"></td>
             </tr>
             <tr>
               <td><label>Nhận mã OTP:</label></td>
@@ -1235,10 +1387,6 @@
             <tr id="dong-qmk-otp" style="display: none;">
               <td><label for="qmk-nhap-otp">Mã OTP (6 số):</label></td>
               <td><input type="text" id="qmk-nhap-otp" maxlength="6" placeholder="Nhập mã OTP 6 số"></td>
-            </tr>
-            <tr id="dong-qmk-ma-bao-mat" style="display: none;">
-              <td><label for="qmk-ma-bao-mat">Mã bảo mật:</label></td>
-              <td><input type="password" id="qmk-ma-bao-mat" placeholder="Bắt buộc nhập mã bảo mật của TK"></td>
             </tr>
             <tr>
               <td><label for="qmk-matkhau-moi">Mật khẩu mới:</label></td>
@@ -1385,13 +1533,36 @@
 
     <div id="hop-up-video-admin" class="hop-chuc-nang" style="display: none;">
       <h3>🎬 Đăng Video Mới Lên KHOFILM (Admin)</h3>
-      <p>Video đăng tại đây sẽ đồng bộ lên Firebase để tất cả người dùng xem được ngay trên Trang Chủ:</p>
+      <p>Hỗ trợ đăng video lẻ hoặc chia theo bộ phim &amp; tập phim để người dùng chọn tập ngay trên Trang Chủ:</p>
 
       <form onsubmit="return xuLyAdminUpVideo()">
         <table>
           <tr>
-            <td><label for="up-video-ten">Tên phim / nhạc:</label></td>
-            <td><input type="text" id="up-video-ten" placeholder="VD: Doreamon Tập Mới Nhất" style="width: 100%;"></td>
+            <td><label for="up-video-ten">Tên phim / bài nhạc:</label></td>
+            <td><input type="text" id="up-video-ten" placeholder="VD: Doreamon hoặc Tây Du Kí" style="width: 100%;"></td>
+          </tr>
+          <tr>
+            <td><label for="up-video-bo-phim">Thuộc bộ phim (tùy chọn):</label></td>
+            <td><input type="text" id="up-video-bo-phim" placeholder="VD: Tây Du Kí (để trống nếu là video lẻ)" style="width: 100%;"></td>
+          </tr>
+          <tr>
+            <td><label for="up-video-tap">Chọn tập / nhãn tập:</label></td>
+            <td>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+                <select id="up-video-tap-preset" onchange="apDungChonTapPreset()">
+                  <option value="">-- Video lẻ / Không chia tập --</option>
+                  <option value="Tập 1">Tập 1</option>
+                  <option value="Tập 2">Tập 2</option>
+                  <option value="Tập 3">Tập 3</option>
+                  <option value="Tập 4">Tập 4</option>
+                  <option value="Tập 5">Tập 5</option>
+                  <option value="Tập 10">Tập 10</option>
+                  <option value="Tập Cuối">Tập Cuối</option>
+                  <option value="custom">Tùy chỉnh tập...</option>
+                </select>
+                <input type="text" id="up-video-tap" placeholder="VD: Tập 1 hoặc Tập 12" style="flex: 1; min-width: 140px;">
+              </div>
+            </td>
           </tr>
           <tr>
             <td><label for="up-video-danh-muc">Danh mục:</label></td>
@@ -1631,6 +1802,11 @@
       <h3>🛡️ Giám Sát Tài Khoản</h3>
       <p id="mo-ta-giam-sat-tk">Quản lý tài khoản người dùng (Tài Khoản, Mật Khẩu, Vai Trò, Gói VIP, Số Dư, SĐT, Gmail, Trạng Thái):</p>
 
+      <div class="the-thong-ke-hoat-dong">
+        <span id="tk-dang-hoat-dong-count" class="chip-thong-ke-tk">🟢 Đang hoạt động: 0 tài khoản</span>
+        <span id="tk-bi-khoa-count" class="chip-thong-ke-tk" style="color: #fca5a5;">🔒 Bị khóa: 0 tài khoản</span>
+      </div>
+
       <div class="thanh-bo-loc-gs">
         <input type="text" id="gs-tim-kiem" placeholder="Tìm theo TK, SĐT, Gmail..." oninput="renderBangGiamSatTaiKhoan()">
         <select id="gs-loc-bm" onchange="renderBangGiamSatTaiKhoan()">
@@ -1661,6 +1837,30 @@
 
       <div id="khu-vuc-chi-admin-giam-sat">
         <div class="khoi-lien-ket-trong">
+          <h4>💰 Quản lý số dư (Thêm / Bớt VNĐ cho người dùng)</h4>
+          <form onsubmit="return xuLyAdminDieuChinhSoDu('add')">
+            <table>
+              <tr>
+                <td><label for="sodu-taikhoan">Tài Khoản:</label></td>
+                <td><input type="text" id="sodu-taikhoan" placeholder="Nhập tài khoản người dùng"></td>
+              </tr>
+              <tr>
+                <td><label for="sodu-so-tien">Số tiền (VNĐ):</label></td>
+                <td><input type="number" id="sodu-so-tien" min="1" step="1000" placeholder="VD: 50000"></td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>
+                  <input type="submit" value="➕ Thêm số dư">
+                  <button type="button" class="nut-xoa-tk" onclick="xuLyAdminDieuChinhSoDu('sub')">➖ Bớt số dư</button>
+                </td>
+              </tr>
+            </table>
+            <div id="tb-quan-ly-so-du" class="thong-bao"></div>
+          </form>
+        </div>
+
+        <div class="khoi-lien-ket-trong">
           <h4>🔰 Cấp / Gỡ quyền Phó Admin</h4>
           <form onsubmit="return xuLyAdminCapPhoAdmin()">
             <table>
@@ -1681,20 +1881,23 @@
         </div>
 
         <div class="khoi-lien-ket-trong">
-          <h4>👑 Cấp quyền VIP cho tài khoản (Tài khoản + Mật khẩu)</h4>
+          <h4>👑 Cấp / Gỡ quyền VIP cho tài khoản</h4>
           <form onsubmit="return xuLyAdminCapVipBangTaiKhoanMatKhau()">
             <table>
               <tr>
                 <td><label for="vip-cap-tk">Tài Khoản:</label></td>
-                <td><input type="text" id="vip-cap-tk" placeholder="Nhập tài khoản cần cấp VIP"></td>
+                <td><input type="text" id="vip-cap-tk" placeholder="Nhập tài khoản cần cấp / gỡ VIP"></td>
               </tr>
               <tr>
                 <td><label for="vip-cap-mk">Mật Khẩu:</label></td>
-                <td><input type="password" id="vip-cap-mk" placeholder="Nhập mật khẩu tài khoản"></td>
+                <td><input type="password" id="vip-cap-mk" placeholder="Nhập mật khẩu (bắt buộc khi cấp VIP)"></td>
               </tr>
               <tr>
                 <td></td>
-                <td><input type="submit" value="Cấp quyền VIP"></td>
+                <td>
+                  <input type="submit" value="Cấp quyền VIP">
+                  <button type="button" class="nut-xoa-tk" onclick="xuLyAdminGoVip()">Gỡ VIP</button>
+                </td>
               </tr>
             </table>
             <div id="tb-cap-vip-admin" class="thong-bao"></div>
@@ -1769,6 +1972,8 @@
     inboxKey: "hop_thu_nap_the_admin_kc",
     customVideosKey: "video_admin_dang_kc",
     avatarKey: "anh_dai_dien_tai_khoan_kc",
+    videoStatsKey: "thong_ke_video_khofilm_kc",
+    userReactionsKey: "reaction_video_user_khofilm_kc",
     zaloBubbleHiddenKey: "an_bong_bong_zalo_kc",
     zaloUrl: "https://zaloapp.com/qr/p/oz4qxnue3gb9?src=qr",
     supportUrl: "https://zaloapp.com/qr/p/oz4qxnue3gb9?src=qr",
@@ -1878,6 +2083,131 @@
     return !!(info && info.isPhoAdmin);
   }
 
+  function capNhatQuyenTroLiAdmin() {
+    const laAdminChinh = isMainAdmin(state.currentUser);
+    const btnTroLi = document.getElementById("btn-bong-tro-li-admin");
+    const menuTroLi = document.getElementById("menu-tro-li-admin");
+    if (btnTroLi) {
+      btnTroLi.style.display = laAdminChinh ? "flex" : "none";
+    }
+    if (!laAdminChinh && menuTroLi) {
+      menuTroLi.style.display = "none";
+    }
+  }
+
+  function batTatMenuTroLiAdmin() {
+    if (!isMainAdmin(state.currentUser)) {
+      dongMenuTroLiAdmin();
+      return;
+    }
+    dongMenuChatAi();
+    const menu = document.getElementById("menu-tro-li-admin");
+    if (!menu) return;
+    const dangMo = menu.style.display === "block";
+    menu.style.display = dangMo ? "none" : "block";
+    if (!dangMo) {
+      const inp = document.getElementById("input-chat-tro-li");
+      if (inp) inp.focus();
+    }
+  }
+
+  function dongMenuTroLiAdmin() {
+    const menu = document.getElementById("menu-tro-li-admin");
+    if (menu) menu.style.display = "none";
+  }
+
+  function themTinNhanTroLi(noiDungHtml, laUser) {
+    const khung = document.getElementById("khung-tin-nhan-tro-li");
+    if (!khung) return;
+    const div = document.createElement("div");
+    div.className = laUser ? "tin-user" : "tin-tro-li";
+    if (laUser) div.textContent = noiDungHtml;
+    else div.innerHTML = noiDungHtml;
+    khung.appendChild(div);
+    khung.scrollTop = khung.scrollHeight;
+  }
+
+  function traLoiTroLiAdmin(cauHoiRaw) {
+    if (!isMainAdmin(state.currentUser)) {
+      return "Quyền truy cập bị từ chối: Trợ Lí chỉ dành riêng cho tài khoản Admin chính.";
+    }
+    const q = (cauHoiRaw || "").trim();
+    const qLower = q.toLowerCase();
+
+    const ds = layDanhSachTaiKhoan();
+    const userKeys = Object.keys(ds).filter(function(tk) { return !isMainAdmin(tk); });
+    const hoatDongCount = userKeys.filter(function(tk) {
+      const info = layThongTinTk(tk);
+      return !(info && info.biKhoa);
+    }).length;
+    const biKhoaCount = userKeys.length - hoatDongCount;
+
+    const statsVideo = layToanBoThongKeVideo();
+    let tongView = 0;
+    let tongLike = 0;
+    let tongDislike = 0;
+    Object.keys(statsVideo).forEach(function(k) {
+      tongView += Number(statsVideo[k].views) || 0;
+      tongLike += Number(statsVideo[k].likes) || 0;
+      tongDislike += Number(statsVideo[k].dislikes) || 0;
+    });
+
+    if (qLower.indexOf("tài khoản") !== -1 || qLower.indexOf("hoạt động") !== -1 || qLower.indexOf("user") !== -1 || qLower.indexOf("tổng quan") !== -1) {
+      const danhSachTen = userKeys.length ? userKeys.join(", ") : "Chưa có user đăng ký";
+      return (
+        "<b>Báo cáo tài khoản (Trợ Lí Admin):</b><br>" +
+        "• Tổng tài khoản user: <b>" + userKeys.length + "</b><br>" +
+        "• Đang hoạt động: <b>" + hoatDongCount + "</b> | Bị khóa: <b>" + biKhoaCount + "</b><br>" +
+        "• Danh sách user: <code>" + danhSachTen + "</code>"
+      );
+    }
+
+    if (qLower.indexOf("lượt xem") !== -1 || qLower.indexOf("like") !== -1 || qLower.indexOf("video") !== -1 || qLower.indexOf("stats") !== -1) {
+      return (
+        "<b>Thống kê video toàn hệ thống:</b><br>" +
+        "• Tổng lượt xem: <b>" + tongView.toLocaleString("vi-VN") + "</b><br>" +
+        "• Tổng Like: <b>" + tongLike.toLocaleString("vi-VN") + "</b> | Dislike: <b>" + tongDislike.toLocaleString("vi-VN") + "</b><br>" +
+        "• Video Admin đã đăng thêm: <b>" + layVideoAdminDaDang().length + "</b>"
+      );
+    }
+
+    if (qLower.indexOf("hệ thống") !== -1 || qLower.indexOf("cấu hình") !== -1 || qLower.indexOf("admin") !== -1 || qLower.indexOf("firebase") !== -1) {
+      return (
+        "<b>Trạng thái cấu hình hệ thống:</b><br>" +
+        "• Admin chính: <b>" + CONFIG.adminUsername + "</b> (Mã bảo mật: <code>" + (layThongTinTk(CONFIG.adminUsername).maBaoMat || CONFIG.adminSecurityCode) + "</code>)<br>" +
+        "• Firebase Realtime DB: <b>" + (fbDb ? "Đã kết nối" : "Offline / LocalStorage") + "</b><br>" +
+        "• EmailJS OTP: <b>" + ((CONFIG.emailJs.templateId && CONFIG.emailJs.templateId.indexOf("DÁN_") === -1) ? "Đã cấu hình" : "Chưa cấu hình") + "</b>"
+      );
+    }
+
+    return (
+      "<b>Trợ Lí</b> đã tiếp nhận yêu cầu: <i>\"" + q.replace(/</g, "&lt;") + "\"</i>.<br>" +
+      "Hiện có <b>" + hoatDongCount + "</b> tài khoản đang hoạt động và <b>" + tongView.toLocaleString("vi-VN") + "</b> lượt xem video. Bạn cần mình kiểm tra mục tài khoản, thêm/bớt số dư, cấp/gỡ VIP, quản lý tập phim hay phân tích code nào tiếp theo?"
+    );
+  }
+
+  function guiTinNhanChoTroLiAdmin() {
+    if (!isMainAdmin(state.currentUser)) return false;
+    const inp = document.getElementById("input-chat-tro-li");
+    if (!inp) return false;
+    const text = inp.value.trim();
+    if (!text) return false;
+    themTinNhanTroLi(text, true);
+    inp.value = "";
+    const rep = traLoiTroLiAdmin(text);
+    setTimeout(function() {
+      themTinNhanTroLi(rep, false);
+    }, 160);
+    return false;
+  }
+
+  function hoiNhanhTroLi(cauHoi) {
+    if (!isMainAdmin(state.currentUser)) return;
+    const inp = document.getElementById("input-chat-tro-li");
+    if (inp) inp.value = cauHoi;
+    guiTinNhanChoTroLiAdmin();
+  }
+
   function kiemTraTenTaiKhoanHopLe(tk) {
     return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z0-9]{6,15}$/.test(tk);
   }
@@ -1908,6 +2238,110 @@
 
   function writeJsonStorage(key, value) {
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  function layToanBoThongKeVideo() {
+    const obj = readJsonStorage(CONFIG.videoStatsKey, {});
+    return (obj && typeof obj === "object" && !Array.isArray(obj)) ? obj : {};
+  }
+
+  function luuToanBoThongKeVideo(obj) {
+    writeJsonStorage(CONFIG.videoStatsKey, obj);
+    if (fbDb) {
+      try { fbDb.ref("thong_ke_video_khofilm_kc").set(obj); } catch (e) {}
+    }
+  }
+
+  function layThongKeCuaVideo(trackKey) {
+    const all = layToanBoThongKeVideo();
+    const item = all[trackKey] || {};
+    return {
+      views: Number(item.views) || 0,
+      likes: Number(item.likes) || 0,
+      dislikes: Number(item.dislikes) || 0
+    };
+  }
+
+  function layReactionCuaUser(trackKey) {
+    const all = readJsonStorage(CONFIG.userReactionsKey, {});
+    const userMap = (all && all[state.currentUser]) || {};
+    return userMap[trackKey] || "";
+  }
+
+  function luuReactionCuaUser(trackKey, val) {
+    if (!state.currentUser || !trackKey) return;
+    const all = readJsonStorage(CONFIG.userReactionsKey, {});
+    if (!all[state.currentUser]) all[state.currentUser] = {};
+    if (val) all[state.currentUser][trackKey] = val;
+    else delete all[state.currentUser][trackKey];
+    writeJsonStorage(CONFIG.userReactionsKey, all);
+  }
+
+  function capNhatGiaoDienThongKeVideo(trackKey) {
+    const viewEl = document.getElementById("tong-luot-xem-hien-tai");
+    const likeCountEl = document.getElementById("so-like-video");
+    const dislikeCountEl = document.getElementById("so-dislike-video");
+    const btnLike = document.getElementById("btn-like-video");
+    const btnDislike = document.getElementById("btn-dislike-video");
+    if (!trackKey) return;
+
+    const stat = layThongKeCuaVideo(trackKey);
+    const myReaction = layReactionCuaUser(trackKey);
+
+    if (viewEl) viewEl.innerText = "👁️ Tổng lượt xem: " + stat.views.toLocaleString("vi-VN");
+    if (likeCountEl) likeCountEl.innerText = String(stat.likes);
+    if (dislikeCountEl) dislikeCountEl.innerText = String(stat.dislikes);
+
+    if (btnLike) btnLike.classList.toggle("active-like", myReaction === "like");
+    if (btnDislike) btnDislike.classList.toggle("active-dislike", myReaction === "dislike");
+  }
+
+  function tangLuotXemVideo(trackKey) {
+    if (!trackKey) return;
+    const all = layToanBoThongKeVideo();
+    const cur = all[trackKey] || { views: 0, likes: 0, dislikes: 0 };
+    all[trackKey] = {
+      views: (Number(cur.views) || 0) + 1,
+      likes: Number(cur.likes) || 0,
+      dislikes: Number(cur.dislikes) || 0
+    };
+    luuToanBoThongKeVideo(all);
+    capNhatGiaoDienThongKeVideo(trackKey);
+  }
+
+  function xuLyReactionVideo(loai) {
+    capNhatHoatDongPhien();
+    if (!state.activeTrackKey) return;
+    const key = state.activeTrackKey;
+    const all = layToanBoThongKeVideo();
+    const cur = all[key] || { views: 0, likes: 0, dislikes: 0 };
+    let likes = Number(cur.likes) || 0;
+    let dislikes = Number(cur.dislikes) || 0;
+    const prev = layReactionCuaUser(key);
+
+    if (loai === "like") {
+      if (prev === "like") {
+        likes = Math.max(0, likes - 1);
+        luuReactionCuaUser(key, "");
+      } else {
+        if (prev === "dislike") dislikes = Math.max(0, dislikes - 1);
+        likes += 1;
+        luuReactionCuaUser(key, "like");
+      }
+    } else if (loai === "dislike") {
+      if (prev === "dislike") {
+        dislikes = Math.max(0, dislikes - 1);
+        luuReactionCuaUser(key, "");
+      } else {
+        if (prev === "like") likes = Math.max(0, likes - 1);
+        dislikes += 1;
+        luuReactionCuaUser(key, "dislike");
+      }
+    }
+
+    all[key] = { views: Number(cur.views) || 0, likes: likes, dislikes: dislikes };
+    luuToanBoThongKeVideo(all);
+    capNhatGiaoDienThongKeVideo(key);
   }
 
   function dongBoTaiKhoanLenFirebase() {
@@ -1958,6 +2392,22 @@
     return null;
   }
 
+  function apDungChonTapPreset() {
+    const sel = document.getElementById("up-video-tap-preset");
+    const inpTap = document.getElementById("up-video-tap");
+    const inpBoPhim = document.getElementById("up-video-bo-phim");
+    const inpTen = document.getElementById("up-video-ten");
+    if (!sel || !inpTap) return;
+    if (sel.value === "custom") {
+      inpTap.focus();
+    } else {
+      inpTap.value = sel.value;
+      if (sel.value && inpBoPhim && !inpBoPhim.value.trim() && inpTen && inpTen.value.trim()) {
+        inpBoPhim.value = inpTen.value.trim();
+      }
+    }
+  }
+
   function xuLyAdminUpVideo() {
     capNhatHoatDongPhien();
     const tbEl = document.getElementById("tb-up-video-admin");
@@ -1969,13 +2419,15 @@
       return false;
     }
 
-    const ten = document.getElementById("up-video-ten").value.trim();
+    const tenGoc = document.getElementById("up-video-ten").value.trim();
+    const boPhimNhap = document.getElementById("up-video-bo-phim").value.trim();
+    const tapNhap = document.getElementById("up-video-tap").value.trim();
     const danhMuc = document.getElementById("up-video-danh-muc").value;
     const linkRaw = document.getElementById("up-video-link").value.trim();
     const ghiChu = document.getElementById("up-video-ghi-chu").value.trim();
 
-    if (!ten || !linkRaw) {
-      tbEl.innerText = "Vui lòng nhập đầy đủ Tên phim/nhạc và Link video!";
+    if (!tenGoc || !linkRaw) {
+      tbEl.innerText = "Vui lòng nhập đầy đủ Tên phim/bài nhạc và Link video!";
       return false;
     }
 
@@ -1985,29 +2437,39 @@
       return false;
     }
 
+    const boPhim = boPhimNhap || (tapNhap ? tenGoc : "");
+    const tenHienThi = (boPhim && tapNhap)
+      ? (boPhim + " - " + tapNhap)
+      : (tapNhap ? (tenGoc + " - " + tapNhap) : tenGoc);
+
     const dsHienTai = layVideoAdminDaDang();
     const itemMoi = {
       id: Date.now(),
-      ten: ten,
+      ten: tenHienThi,
+      boPhim: boPhim,
+      tap: tapNhap,
       theLoai: danhMuc,
       loaiNguon: parsed.loaiNguon,
       videoId: parsed.videoId,
       directUrl: parsed.directUrl,
-      ghiChu: ghiChu || ("Video mới từ Admin • " + (TEN_DANH_MUC_MAP[danhMuc] || danhMuc)),
+      ghiChu: ghiChu || ((boPhim ? (boPhim + " • ") : "") + (tapNhap ? (tapNhap + " • ") : "") + (TEN_DANH_MUC_MAP[danhMuc] || danhMuc)),
       thoiGian: new Date().toLocaleString("vi-VN")
     };
 
     dsHienTai.unshift(itemMoi);
     luuVideoAdminDaDang(dsHienTai);
-    themNhatKyAdmin("Đăng video '" + ten + "' vào " + (TEN_DANH_MUC_MAP[danhMuc] || danhMuc));
+    themNhatKyAdmin("Đăng video '" + tenHienThi + "' vào " + (TEN_DANH_MUC_MAP[danhMuc] || danhMuc));
 
     document.getElementById("up-video-ten").value = "";
+    document.getElementById("up-video-bo-phim").value = "";
+    document.getElementById("up-video-tap").value = "";
+    document.getElementById("up-video-tap-preset").value = "";
     document.getElementById("up-video-link").value = "";
     document.getElementById("up-video-ghi-chu").value = "";
 
     tbEl.className = "thong-bao thong-bao-thanh-cong";
-    tbEl.innerText = "Đã đăng video '" + ten + "' thành công! Người dùng có thể xem ngay ở Trang Chủ.";
-    hienToast("Đã đăng video: " + ten, "ok");
+    tbEl.innerText = "Đã đăng video '" + tenHienThi + "' thành công! Người dùng có thể chọn tập ngay ở Trang Chủ.";
+    hienToast("Đã đăng video: " + tenHienThi, "ok");
     return false;
   }
 
@@ -2020,6 +2482,15 @@
     hienToast("Đã xóa video khỏi danh sách", "ok");
   }
 
+  function batTatNhomBoPhimCustom(groupId) {
+    const dsTap = document.getElementById("ds-tap-custom-" + groupId);
+    const btn = document.getElementById("btn-nhom-custom-" + groupId);
+    if (!dsTap) return;
+    const dangMo = dsTap.style.display === "flex";
+    dsTap.style.display = dangMo ? "none" : "flex";
+    if (btn) btn.classList.toggle("dang-mo", !dangMo);
+  }
+
   function renderVideoAdminRaGiaoDien() {
     const dsAdmin = layVideoAdminDaDang();
 
@@ -2029,11 +2500,15 @@
       if (slot) slot.innerHTML = "";
     });
 
+    const nhomTheoTheLoai = {};
+
     dsAdmin.forEach(function(v) {
       const tl = CAC_THE_LOAI.indexOf(v.theLoai) !== -1 ? v.theLoai : "hoat-hinh";
       const objBai = {
         id: Number(v.id),
         ten: v.ten,
+        boPhim: v.boPhim || "",
+        tap: v.tap || "",
         loaiNguon: v.loaiNguon || "youtube",
         videoId: v.videoId || "",
         directUrl: v.directUrl || "",
@@ -2042,16 +2517,61 @@
       };
       DANH_SACH_NHAC[tl].push(objBai);
 
-      const slot = document.getElementById("ds-them-" + tl);
-      if (slot) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.id = "btn-bai-" + tl + "-" + objBai.id;
-        btn.className = "nut-bai-nhac" + (state.activeTrackKey === (tl + "-" + objBai.id) ? " dang-phat" : "");
-        btn.innerText = objBai.ten;
-        btn.onclick = function() { chonBaiNhac(tl, objBai.id); };
-        slot.appendChild(btn);
+      const tenBoPhim = (v.boPhim || "").trim();
+      if (tenBoPhim) {
+        if (!nhomTheoTheLoai[tl]) nhomTheoTheLoai[tl] = {};
+        if (!nhomTheoTheLoai[tl][tenBoPhim]) nhomTheoTheLoai[tl][tenBoPhim] = [];
+        nhomTheoTheLoai[tl][tenBoPhim].push(objBai);
+      } else {
+        const slot = document.getElementById("ds-them-" + tl);
+        if (slot) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.id = "btn-bai-" + tl + "-" + objBai.id;
+          btn.className = "nut-bai-nhac" + (state.activeTrackKey === (tl + "-" + objBai.id) ? " dang-phat" : "");
+          btn.innerText = objBai.ten;
+          btn.onclick = function() { chonBaiNhac(tl, objBai.id); };
+          slot.appendChild(btn);
+        }
       }
+    });
+
+    Object.keys(nhomTheoTheLoai).forEach(function(tl) {
+      const slot = document.getElementById("ds-them-" + tl);
+      if (!slot) return;
+      const cacBo = nhomTheoTheLoai[tl];
+      Object.keys(cacBo).forEach(function(tenBo) {
+        const listTap = cacBo[tenBo].slice().reverse();
+        const groupId = tl + "-" + tenBo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        const wrap = document.createElement("div");
+        wrap.className = "khoi-phim-tau";
+
+        const btnBo = document.createElement("button");
+        btnBo.type = "button";
+        btnBo.id = "btn-nhom-custom-" + groupId;
+        btnBo.className = "nut-bai-nhac";
+        btnBo.innerText = "🎞️ " + tenBo + " (" + listTap.length + " tập)";
+        btnBo.onclick = function() { batTatNhomBoPhimCustom(groupId); };
+
+        const boxTap = document.createElement("div");
+        boxTap.id = "ds-tap-custom-" + groupId;
+        boxTap.className = "danh-sach-tap-con";
+        boxTap.style.display = "none";
+
+        listTap.forEach(function(tapItem, idxTap) {
+          const btnTap = document.createElement("button");
+          btnTap.type = "button";
+          btnTap.id = "btn-bai-" + tl + "-" + tapItem.id;
+          btnTap.className = "nut-bai-nhac" + (state.activeTrackKey === (tl + "-" + tapItem.id) ? " dang-phat" : "");
+          btnTap.innerText = tapItem.tap || ("Tập " + (idxTap + 1));
+          btnTap.onclick = function() { chonBaiNhac(tl, tapItem.id); };
+          boxTap.appendChild(btnTap);
+        });
+
+        wrap.appendChild(btnBo);
+        wrap.appendChild(boxTap);
+        slot.appendChild(wrap);
+      });
     });
 
     const luoiDeXuat = document.getElementById("luoi-de-xuat-video");
@@ -2062,6 +2582,7 @@
         const card = document.createElement("button");
         card.type = "button";
         card.className = "the-de-xuat-video the-de-xuat-custom";
+        card.setAttribute("data-track-key", tl + "-" + Number(v.id));
         card.onclick = function() { phatVideoDeXuat(tl, Number(v.id)); };
         card.innerHTML =
           '<div class="the-de-xuat-ten">🆕 ' + v.ten + '</div>' +
@@ -2083,10 +2604,11 @@
           const row = document.createElement("div");
           row.className = "danh-sach-ghi-chu-item";
 
+          const boTapLabel = (v.boPhim ? (" • Bộ: " + v.boPhim) : "") + (v.tap ? (" • " + v.tap) : "");
           const info = document.createElement("div");
           info.innerHTML =
             '<b>' + v.ten + '</b> <span style="color:var(--accent-cyan);">[' + (TEN_DANH_MUC_MAP[v.theLoai] || v.theLoai) + ']</span>' +
-            '<div style="font-size:12px; color:#94a3b8;">Đăng lúc: ' + (v.thoiGian || "") + '</div>';
+            '<div style="font-size:12px; color:#94a3b8;">Đăng lúc: ' + (v.thoiGian || "") + boTapLabel + '</div>';
 
           const act = document.createElement("div");
           const btnXem = document.createElement("button");
@@ -2123,6 +2645,9 @@
       if (isMainAdmin(state.currentUser) || isPhoAdmin(state.currentUser)) {
         renderBangGiamSatTaiKhoan();
       }
+      if (state.currentUser) {
+        capNhatHienThiVipVaSoDu();
+      }
     });
 
     fbDb.ref("video_admin_dang_kc").on("value", function(snap) {
@@ -2130,6 +2655,12 @@
       const arr = Array.isArray(val) ? val : (val && typeof val === "object" ? Object.values(val) : []);
       writeJsonStorage(CONFIG.customVideosKey, arr);
       renderVideoAdminRaGiaoDien();
+    });
+
+    fbDb.ref("thong_ke_video_khofilm_kc").on("value", function(snap) {
+      if (!snap.exists() || !snap.val() || typeof snap.val() !== "object") return;
+      writeJsonStorage(CONFIG.videoStatsKey, snap.val());
+      if (state.activeTrackKey) capNhatGiaoDienThongKeVideo(state.activeTrackKey);
     });
   }
 
@@ -2144,6 +2675,7 @@
   }
 
   function batTatMenuChatAi() {
+    dongMenuTroLiAdmin();
     const menu = document.getElementById("menu-chat-ai");
     if (!menu) return;
     const dangMo = menu.style.display === "block";
@@ -2160,7 +2692,10 @@
   }
 
   document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") dongMenuChatAi();
+    if (e.key === "Escape") {
+      dongMenuChatAi();
+      dongMenuTroLiAdmin();
+    }
   });
 
   function themTinNhanAi(noiDungHtml, laUser) {
@@ -2316,6 +2851,52 @@
     hienToast("Đã xóa ảnh đại diện", "ok");
   }
 
+  function xuLyAdminDieuChinhSoDu(loai) {
+    capNhatHoatDongPhien();
+    const tbEl = document.getElementById("tb-quan-ly-so-du");
+    tbEl.className = "thong-bao";
+    tbEl.innerText = "";
+
+    if (!isMainAdmin(state.currentUser)) {
+      tbEl.innerText = "Chỉ tài khoản ADMIN chính mới có quyền quản lý số dư!";
+      return false;
+    }
+
+    const tk = document.getElementById("sodu-taikhoan").value.trim();
+    const soTien = Number(document.getElementById("sodu-so-tien").value);
+
+    if (!tk || isMainAdmin(tk)) {
+      tbEl.innerText = "Vui lòng nhập tài khoản người dùng hợp lệ!";
+      return false;
+    }
+    if (!soTien || isNaN(soTien) || soTien <= 0) {
+      tbEl.innerText = "Vui lòng nhập số tiền lớn hơn 0 VNĐ!";
+      return false;
+    }
+
+    const info = layThongTinTk(tk);
+    if (!info) {
+      tbEl.innerText = "Không tìm thấy tài khoản '" + tk + "'!";
+      return false;
+    }
+
+    const soDuCu = Number(info.soDu) || 0;
+    const soDuMoi = (loai === "add") ? (soDuCu + soTien) : Math.max(0, soDuCu - soTien);
+
+    luuThongTinTk(tk, { ...info, soDu: soDuMoi });
+    const hanhDongText = (loai === "add")
+      ? ("Thêm +" + formatVnd(soTien, false) + " cho " + tk + " (Mới: " + formatVnd(soDuMoi, false) + ")")
+      : ("Bớt -" + formatVnd(soTien, false) + " của " + tk + " (Mới: " + formatVnd(soDuMoi, false) + ")");
+    themNhatKyAdmin(hanhDongText);
+    renderBangGiamSatTaiKhoan();
+
+    document.getElementById("sodu-so-tien").value = "";
+    tbEl.className = "thong-bao thong-bao-thanh-cong";
+    tbEl.innerText = "Đã cập nhật số dư cho '" + tk + "': " + formatVnd(soDuMoi, false);
+    hienToast(hanhDongText, "ok");
+    return false;
+  }
+
   function xuLyAdminCapPhoAdmin() {
     capNhatHoatDongPhien();
     const tbEl = document.getElementById("tb-cap-pho-admin");
@@ -2344,7 +2925,7 @@
     renderBangGiamSatTaiKhoan();
     document.getElementById("pho-admin-tk").value = "";
     tbEl.className = "thong-bao thong-bao-thanh-cong";
-    tbEl.innerText = "Đã cấp quyền Phó Admin cho '" + tk + "' (chỉ xem user, ẩn mật khẩu).";
+    tbEl.innerText = "Đã cấp quyền Phó Admin cho '" + tk + "' (chỉ xem user, ẩn mật khẩu, không có quyền Trợ Lí).";
     hienToast("Đã cấp Phó Admin cho " + tk, "ok");
     return false;
   }
@@ -2416,6 +2997,41 @@
     tbEl.className = "thong-bao thong-bao-thanh-cong";
     tbEl.innerText = "Đã cấp thành công gói VIP cho tài khoản '" + tk + "'!";
     hienToast("Đã cấp VIP cho " + tk, "ok");
+    return false;
+  }
+
+  function xuLyAdminGoVip() {
+    capNhatHoatDongPhien();
+    const tbEl = document.getElementById("tb-cap-vip-admin");
+    tbEl.className = "thong-bao";
+    tbEl.innerText = "";
+
+    if (!isMainAdmin(state.currentUser)) {
+      tbEl.innerText = "Chỉ tài khoản ADMIN chính mới có quyền gỡ VIP!";
+      return false;
+    }
+
+    const tk = document.getElementById("vip-cap-tk").value.trim();
+    if (!tk || isMainAdmin(tk)) {
+      tbEl.innerText = "Vui lòng nhập tài khoản người dùng cần gỡ VIP!";
+      return false;
+    }
+
+    const info = layThongTinTk(tk);
+    if (!info) {
+      tbEl.innerText = "Không tìm thấy tài khoản '" + tk + "'!";
+      return false;
+    }
+
+    luuThongTinTk(tk, { ...info, isVip: false });
+    themNhatKyAdmin("Gỡ quyền VIP của tài khoản " + tk);
+    renderBangGiamSatTaiKhoan();
+    document.getElementById("vip-cap-tk").value = "";
+    document.getElementById("vip-cap-mk").value = "";
+
+    tbEl.className = "thong-bao thong-bao-thanh-cong";
+    tbEl.innerText = "Đã gỡ quyền VIP của tài khoản '" + tk + "' (về gói Thường).";
+    hienToast("Đã gỡ VIP của " + tk, "ok");
     return false;
   }
 
@@ -3074,6 +3690,7 @@
 
     state.activeTrackKey = keyMoi;
     ghiNhanLichSuXem(state.currentUser, theLoai, bai);
+    tangLuotXemVideo(keyMoi);
     xoaTrangThaiNutBai();
 
     const btnChon = document.getElementById("btn-bai-" + theLoai + "-" + soThuTu);
@@ -3280,7 +3897,7 @@
     ["hop-goi-vip-nap-the", "hop-lich-su-xem", "hop-up-video-admin", "hop-thu-admin", "hop-thong-tin", "hop-bao-mat", "hop-giam-sat-tai-khoan"].forEach(function(id) {
       document.getElementById(id).style.display = "none";
     });
-    ["tb-vao-bm", "tb-doi-mk", "tb-ma-bm", "tb-giam-sat", "tb-goi-vip", "tb-nap-the", "tb-avatar", "tb-cap-vip-admin", "tb-cap-pho-admin", "tb-up-video-admin"].forEach(function(id) {
+    ["tb-vao-bm", "tb-doi-mk", "tb-ma-bm", "tb-giam-sat", "tb-goi-vip", "tb-nap-the", "tb-avatar", "tb-cap-vip-admin", "tb-cap-pho-admin", "tb-up-video-admin", "tb-quan-ly-so-du"].forEach(function(id) {
       document.getElementById(id).innerText = "";
     });
   }
@@ -3621,11 +4238,10 @@
     const qLower = q.toLowerCase();
     const qPhone = q.replace(/\s+/g, "");
     const ds = layDanhSachTaiKhoan();
-    const tatCaTk = Object.keys(ds);
+    const tatCaTk = Array.from(new Set([CONFIG.adminUsername, ...Object.keys(ds)]));
 
     for (let i = 0; i < tatCaTk.length; i++) {
       const tk = tatCaTk[i];
-      if (isMainAdmin(tk)) continue;
       const info = layThongTinTk(tk);
       if (!info) continue;
       const sdtTk = (info.sdt || "").trim().replace(/\s+/g, "");
@@ -3637,28 +4253,12 @@
     return "";
   }
 
-  function capNhatTrangThaiMaBaoMatQuenMk() {
-    const tk = document.getElementById("qmk-taikhoan").value.trim();
-    const dongMbm = document.getElementById("dong-qmk-ma-bao-mat");
-    const inpMbm = document.getElementById("qmk-ma-bao-mat");
-    if (!dongMbm || !inpMbm) return;
-
-    const info = tk ? layThongTinTk(tk) : null;
-    if (info && !isMainAdmin(tk) && info.maBaoMat) {
-      dongMbm.style.display = "table-row";
-    } else {
-      dongMbm.style.display = "none";
-      inpMbm.value = "";
-    }
-  }
-
   function tuDongTimTaiKhoanKhiNhapLienKet() {
     const giaTri = document.getElementById("qmk-tim-lien-ket").value.trim();
     if (!giaTri) return;
     const tkTimThay = timTenTaiKhoanTheoSdtHoacGmail(giaTri);
     if (tkTimThay) {
       document.getElementById("qmk-taikhoan").value = tkTimThay;
-      capNhatTrangThaiMaBaoMatQuenMk();
       const tbEl = document.getElementById("tb-quen-mk");
       tbEl.className = "thong-bao thong-bao-thanh-cong";
       tbEl.innerText = "Đã tìm thấy tài khoản: " + tkTimThay;
@@ -3684,7 +4284,6 @@
         return;
       }
       document.getElementById("qmk-taikhoan").value = tkTimThay;
-      capNhatTrangThaiMaBaoMatQuenMk();
       tbEl.className = "thong-bao thong-bao-thanh-cong";
       tbEl.innerText = "Đã tìm thấy tên tài khoản: " + tkTimThay;
       hienToast("Tìm thấy tài khoản: " + tkTimThay, "ok");
@@ -3703,8 +4302,8 @@
     tbEl.className = "thong-bao";
     tbEl.innerText = "";
 
-    if (!tk || isMainAdmin(tk)) {
-      tbEl.innerText = "Hãy tìm hoặc nhập tên tài khoản người dùng trước khi nhận mã OTP!";
+    if (!tk) {
+      tbEl.innerText = "Hãy tìm hoặc nhập tên tài khoản trước khi nhận mã OTP!";
       return;
     }
 
@@ -3804,8 +4403,6 @@
     resetTrangThaiQmkOtp();
     document.getElementById("hop-quen-mat-khau").style.display = "none";
     document.getElementById("tb-quen-mk").innerText = "";
-    const dongMbm = document.getElementById("dong-qmk-ma-bao-mat");
-    if (dongMbm) dongMbm.style.display = "none";
   }
 
   function batTatQuenMatKhau() {
@@ -3816,10 +4413,8 @@
       taiTaiKhoanTuFirebase();
       document.getElementById("qmk-tim-lien-ket").value = "";
       document.getElementById("qmk-taikhoan").value = document.getElementById("taikhoan").value.trim();
-      document.getElementById("qmk-ma-bao-mat").value = "";
       document.getElementById("qmk-matkhau-moi").value = "";
       document.getElementById("qmk-nhap-lai").value = "";
-      capNhatTrangThaiMaBaoMatQuenMk();
       hop.style.display = "block";
     }
   }
@@ -3828,7 +4423,6 @@
     const timLienKet = document.getElementById("qmk-tim-lien-ket").value.trim();
     let tk = document.getElementById("qmk-taikhoan").value.trim();
     const otpNhap = document.getElementById("qmk-nhap-otp").value.trim();
-    const maBmNhap = document.getElementById("qmk-ma-bao-mat").value.trim();
     const mkMoi = document.getElementById("qmk-matkhau-moi").value;
     const nhapLai = document.getElementById("qmk-nhap-lai").value;
     const tbEl = document.getElementById("tb-quen-mk");
@@ -3839,7 +4433,6 @@
       if (tk) document.getElementById("qmk-taikhoan").value = tk;
     }
 
-    if (isMainAdmin(tk)) { tbEl.innerText = "Tài khoản admin duy nhất không thể đặt lại mật khẩu tại đây!"; return false; }
     if (!tk) { tbEl.innerText = "Vui lòng nhập SĐT/Gmail để tìm tài khoản hoặc nhập tên Tài Khoản!"; return false; }
 
     const info = layThongTinTk(tk);
@@ -3852,18 +4445,6 @@
     if (otpNhap !== state.qmkOtp.code) {
       tbEl.innerText = "Mã OTP 6 số không chính xác!";
       return false;
-    }
-
-    if (info.maBaoMat) {
-      capNhatTrangThaiMaBaoMatQuenMk();
-      if (!maBmNhap) {
-        tbEl.innerText = "Tài khoản này có mã bảo mật — vui lòng nhập đúng mã bảo mật để đổi mật khẩu!";
-        return false;
-      }
-      if (maBmNhap !== info.maBaoMat) {
-        tbEl.innerText = "Mã bảo mật không chính xác!";
-        return false;
-      }
     }
 
     if (!mkMoi || !nhapLai) { tbEl.innerText = "Vui lòng nhập đầy đủ mật khẩu mới!"; return false; }
@@ -3941,6 +4522,8 @@
     document.getElementById("gs-taikhoan").value = tk;
     document.getElementById("gs-matkhau-moi").value = "";
     document.getElementById("gs-mabm-moi").value = "";
+    document.getElementById("sodu-taikhoan").value = tk;
+    document.getElementById("vip-cap-tk").value = tk;
     document.getElementById("tb-giam-sat").className = "thong-bao";
     document.getElementById("tb-giam-sat").innerText = "";
     document.getElementById("gs-matkhau-moi").focus();
@@ -3969,7 +4552,23 @@
     hienToast("Đã xóa tài khoản " + tk, "ok");
   }
 
+  function capNhatThongKeTaiKhoanHoatDong() {
+    const ds = layDanhSachTaiKhoan();
+    const userKeys = Object.keys(ds).filter(function(tk) { return !isMainAdmin(tk); });
+    const hoatDong = userKeys.filter(function(tk) {
+      const info = layThongTinTk(tk);
+      return !(info && info.biKhoa);
+    }).length;
+    const biKhoa = userKeys.length - hoatDong;
+
+    const elActive = document.getElementById("tk-dang-hoat-dong-count");
+    const elLocked = document.getElementById("tk-bi-khoa-count");
+    if (elActive) elActive.innerText = "🟢 Đang hoạt động: " + hoatDong + " tài khoản";
+    if (elLocked) elLocked.innerText = "🔒 Bị khóa: " + biKhoa + " tài khoản";
+  }
+
   function renderBangGiamSatTaiKhoan() {
+    capNhatThongKeTaiKhoanHoatDong();
     const tbody = document.getElementById("tbody-giam-sat-tk");
     if (!tbody) return;
     tbody.innerHTML = "";
@@ -4124,6 +4723,8 @@
       document.getElementById("gs-taikhoan").value = "";
       document.getElementById("gs-matkhau-moi").value = "";
       document.getElementById("gs-mabm-moi").value = "";
+      document.getElementById("sodu-taikhoan").value = "";
+      document.getElementById("sodu-so-tien").value = "";
       document.getElementById("vip-cap-tk").value = "";
       document.getElementById("vip-cap-mk").value = "";
       document.getElementById("pho-admin-tk").value = "";
@@ -4132,7 +4733,7 @@
       document.getElementById("nut-quay-lai-pho-admin").style.display = laAdminChinh ? "none" : "block";
       document.getElementById("mo-ta-giam-sat-tk").innerText = laAdminChinh
         ? "Quản lý tài khoản người dùng (Tài Khoản, Mật Khẩu, Vai Trò, Gói VIP, Số Dư, SĐT, Gmail, Trạng Thái):"
-        : "Chế độ Phó Admin: Chỉ xem danh sách tài khoản người dùng (mật khẩu đã được ẩn).";
+        : "Chế độ Phó Admin: Chỉ xem danh sách tài khoản người dùng (mật khẩu đã được ẩn, không có quyền Trợ Lí).";
 
       taiTaiKhoanTuFirebase().then(function() {
         renderBangGiamSatTaiKhoan();
@@ -4157,8 +4758,7 @@
     if (mkMoi !== mkMoiLai) { tbEl.innerText = "Mật khẩu mới nhập lại không khớp!"; return false; }
     luuThongTinTk(state.currentUser, { ...info, matKhau: mkMoi });
     document.getElementById("mk-cu").value = ""; document.getElementById("mk-moi").value = ""; document.getElementById("mk-moi-lai").value = "";
-    tbEl.className = "thong-bao thong-bao-thanh-cong";
-    tbEl.innerText = "Đổi mật khẩu thành công!";
+    tbEl.className = "thong-bao thong-bao-thanh-cong"; tbEl.innerText = "Đổi mật khẩu thành công!";
     hienToast("Đổi mật khẩu thành công", "ok");
     return false;
   }
@@ -4166,99 +4766,50 @@
   function xuLyThemMaBaoMat() {
     capNhatHoatDongPhien();
     const info = layThongTinTk(state.currentUser);
-    if (!info) return false;
-    const coMa = !!info.maBaoMat;
+    const coMa = !!(info && info.maBaoMat);
     const maCu = document.getElementById("input-ma-bao-mat-cu").value.trim();
     const maMoi = document.getElementById("input-ma-bao-mat-moi").value.trim();
     const maLai = document.getElementById("input-ma-bao-mat-lai").value.trim();
     const tbEl = document.getElementById("tb-ma-bm");
     tbEl.className = "thong-bao"; tbEl.innerText = "";
-    if (coMa) {
-      if (!maCu) { tbEl.innerText = "Vui lòng nhập mã bảo mật cũ!"; return false; }
-      if (maCu !== info.maBaoMat) { tbEl.innerText = "Mã bảo mật cũ không đúng!"; return false; }
-    }
-    if (!maMoi || !maLai) { tbEl.innerText = "Vui lòng nhập đầy đủ mã bảo mật mới và xác nhận!"; return false; }
+    if (!info) return false;
+    if (coMa && !maCu) { tbEl.innerText = "Vui lòng nhập mã bảo mật cũ!"; return false; }
+    if (coMa && maCu !== info.maBaoMat) { tbEl.innerText = "Mã bảo mật cũ không đúng!"; return false; }
+    if (!maMoi || !maLai) { tbEl.innerText = "Vui lòng nhập mã bảo mật mới và xác nhận!"; return false; }
     if (maMoi !== maLai) { tbEl.innerText = "Xác nhận mã bảo mật mới không khớp!"; return false; }
     luuThongTinTk(state.currentUser, { ...info, maBaoMat: maMoi });
     hienNoiDungBaoMatDaMoKhoa();
-    tbEl.className = "thong-bao thong-bao-thanh-cong";
-    tbEl.innerText = coMa ? "Đã đổi mã bảo mật thành công!" : "Đã thêm mã bảo mật thành công!";
-    hienToast(coMa ? "Đã đổi mã bảo mật" : "Đã thêm mã bảo mật", "ok");
+    tbEl.className = "thong-bao thong-bao-thanh-cong"; tbEl.innerText = coMa ? "Cập nhật mã bảo mật thành công!" : "Thêm mã bảo mật thành công!";
+    hienToast("Đã lưu mã bảo mật", "ok");
     return false;
   }
 
-  function dangXuat(thongBaoTuDong) {
-    dungBoDemHetHanPhien();
-    xoaPhienDangNhap();
-    dongMenu3Gach();
-    state.currentUser = "";
-    resetKhungNhacTrangChu(false);
-    document.getElementById("muc-giam-sat-tk").style.display = "none";
-    document.getElementById("muc-hop-thu-admin").style.display = "none";
-    document.getElementById("muc-up-video-admin").style.display = "none";
-    document.getElementById("badge-vip-goc").style.display = "none";
-    const avGoc = document.getElementById("avatar-tk-goc");
-    if (avGoc) { avGoc.classList.remove("avatar-admin-sac-so"); avGoc.textContent = "👤"; }
-    capNhatTieuDeTheoTaiKhoan("");
-    anCacHopChucNang();
-    hienTrangChuChinh();
-    dongQuenMatKhau();
-    resetXacThucAdmin();
-    document.getElementById("thanh-tai-khoan").style.display = "none";
-    document.getElementById("loi-chao-dang-nhap").style.display = "none";
-    document.getElementById("loi-chao-dang-nhap").innerText = "";
-    document.getElementById("matkhau").value = "";
-    document.getElementById("khu-vuc-xac-thuc").style.display = "block";
-    veHaiDongLuaChon();
-
-    const loiEl = document.getElementById("loi-dang-nhap");
-    const coThongBao = (typeof thongBaoTuDong === "string" && thongBaoTuDong);
-    if (loiEl) { loiEl.className = "thong-bao"; loiEl.innerText = coThongBao ? thongBaoTuDong : ""; }
-    if (coThongBao) hienToast(thongBaoTuDong, "err");
-  }
-
-  function hoanTatDangNhap(tk, laKhoiPhucPhien) {
+  function hoanTatDangNhap(tk, khoiPhucTuPhien) {
     state.currentUser = tk;
     luuPhienDangNhap(tk, Date.now());
     batDauTheoDoiHetHan10Phut();
-    state.wrongAdminCodeCount = 0; state.adminLockUntil = 0;
-    dungBoDemKhoaAdmin(); resetXacThucAdmin();
-    capNhatTieuDeTheoTaiKhoan(tk);
-    dongMenu3Gach(); anCacHopChucNang(); dongQuenMatKhau();
-    resetKhungNhacTrangChu(true);
-
     const laAdminChinh = isMainAdmin(tk);
     const laPhoAdmin = isPhoAdmin(tk);
 
-    document.getElementById("muc-giam-sat-tk").style.display = (laAdminChinh || laPhoAdmin) ? "block" : "none";
-    document.getElementById("muc-hop-thu-admin").style.display = laAdminChinh ? "block" : "none";
-    document.getElementById("muc-up-video-admin").style.display = laAdminChinh ? "block" : "none";
     document.getElementById("khu-vuc-xac-thuc").style.display = "none";
+    document.getElementById("phan-trang-chu").style.display = "block";
     document.getElementById("thanh-tai-khoan").style.display = "flex";
-
-    if (laAdminChinh) {
-      document.getElementById("ten-tk-goc").innerText = "ADMIN: " + tk;
-    } else if (laPhoAdmin) {
-      document.getElementById("ten-tk-goc").innerText = "PHÓ ADMIN: " + tk;
-    } else {
-      document.getElementById("ten-tk-goc").innerText = "TK: " + tk;
-    }
-
-    const info = layThongTinTk(tk);
-    const vip = isUserVip(info, tk);
+    document.getElementById("ten-tk-goc").innerText = tk;
     capNhatHienThiAvatar();
     capNhatHienThiVipVaSoDu();
-    hienTrangChuChinh();
+    capNhatQuyenTroLiAdmin();
 
-    const chaoEl = document.getElementById("loi-chao-dang-nhap");
-    if (chaoEl) {
-      chaoEl.style.display = "block";
-      const prefix = laKhoiPhucPhien ? "Đã khôi phục phiên đăng nhập " : "Đã đăng nhập tài khoản ";
-      const goiText = vip ? " (VIP: không bị kick sau 10 phút)" : " (tự đăng xuất sau 10 phút rời trang)";
-      const danhXung = laAdminChinh ? ("ADMIN: " + tk) : (laPhoAdmin ? ("PHÓ ADMIN: " + tk) : tk);
-      chaoEl.innerText = prefix + danhXung + goiText;
-    }
-    hienToast(laKhoiPhucPhien ? ("Chào mừng trở lại, " + tk) : ("Đăng nhập thành công: " + tk), "ok");
+    document.getElementById("muc-up-video-admin").style.display = laAdminChinh ? "block" : "none";
+    document.getElementById("muc-hop-thu-admin").style.display = laAdminChinh ? "block" : "none";
+    document.getElementById("muc-giam-sat-tk").style.display = (laAdminChinh || laPhoAdmin) ? "block" : "none";
+
+    const loiChao = document.getElementById("loi-chao-dang-nhap");
+    loiChao.innerText = "Chào " + tk + (laAdminChinh ? " (ADMIN)" : (laPhoAdmin ? " (Phó Admin)" : "")) + ", đăng nhập thành công!";
+    loiChao.style.display = "block";
+    anCacHopChucNang();
+    capNhatTieuDeTheoTaiKhoan(tk);
+    resetKhungNhacTrangChu(true);
+    if (!khoiPhucTuPhien) hienToast("Đăng nhập thành công: " + tk, "ok");
   }
 
   function xuLyDangNhap() {
@@ -4268,32 +4819,37 @@
     loiEl.className = "thong-bao"; loiEl.innerText = "";
 
     if (!tk || !mk) { loiEl.innerText = "Vui lòng nhập đầy đủ Tài Khoản và Mật Khẩu!"; return false; }
-    const info = layThongTinTk(tk);
-    if (info && info.biKhoa && !isMainAdmin(tk)) { loiEl.innerText = "Tài khoản này đang bị khóa bởi Admin!"; return false; }
-    if (!info || info.matKhau !== mk) { resetXacThucAdmin(); loiEl.innerText = "Sai mật khẩu!"; return false; }
 
-    if (isMainAdmin(tk)) {
+    if (tk === CONFIG.adminUsername) {
       if (capNhatTrangThaiKhoaAdmin()) return false;
+      const infoAdmin = layThongTinTk(CONFIG.adminUsername);
+      const mkChuan = (infoAdmin && infoAdmin.matKhau) ? infoAdmin.matKhau : CONFIG.adminPassword;
+      const maChuan = (infoAdmin && infoAdmin.maBaoMat) ? infoAdmin.maBaoMat : CONFIG.adminSecurityCode;
+      if (mk !== mkChuan) { loiEl.innerText = "Tài khoản hoặc mật khẩu không đúng!"; return false; }
       if (!state.waitingAdminCode) {
         state.waitingAdminCode = true;
         document.getElementById("dong-ma-bao-mat-admin").style.display = "table-row";
-        const inputMa = document.getElementById("ma-bao-mat-admin");
-        inputMa.value = ""; inputMa.focus();
-        loiEl.className = "thong-bao thong-bao-thanh-cong";
-        loiEl.innerText = "Vui lòng nhập mã bảo mật để hoàn tất đăng nhập admin!";
+        document.getElementById("ma-bao-mat-admin").focus();
+        loiEl.innerText = "Vui lòng nhập mã bảo mật để hoàn tất đăng nhập!";
         return false;
       }
-      const maCanKiemTra = (info && info.maBaoMat) ? info.maBaoMat : CONFIG.adminSecurityCode;
       const maNhap = document.getElementById("ma-bao-mat-admin").value.trim();
-      if (maNhap !== maCanKiemTra) {
+      if (!maNhap) { loiEl.innerText = "Vui lòng nhập mã bảo mật!"; return false; }
+      if (maNhap !== maChuan) {
         state.wrongAdminCodeCount += 1;
-        document.getElementById("ma-bao-mat-admin").value = "";
         if (state.wrongAdminCodeCount >= CONFIG.maxAdminWrongCode) batDauKhoaAdmin5Phut();
-        else loiEl.innerText = "Mã bảo mật không đúng! Còn " + (CONFIG.maxAdminWrongCode - state.wrongAdminCodeCount) + " lần thử.";
+        else loiEl.innerText = "Mã bảo mật không đúng! (Còn " + (CONFIG.maxAdminWrongCode - state.wrongAdminCodeCount) + " lần thử trước khi bị khóa 5 phút)";
         return false;
       }
+      state.wrongAdminCodeCount = 0; state.adminLockUntil = 0; dungBoDemKhoaAdmin(); resetXacThucAdmin();
+      hoanTatDangNhap(tk, false);
+      return false;
     }
 
+    resetXacThucAdmin();
+    const info = layThongTinTk(tk);
+    if (!info || info.matKhau !== mk) { loiEl.innerText = "Tài khoản hoặc mật khẩu không đúng!"; return false; }
+    if (info.biKhoa) { loiEl.innerText = "Tài khoản này đã bị khóa!"; return false; }
     hoanTatDangNhap(tk, false);
     return false;
   }
@@ -4301,24 +4857,15 @@
   function xuLyDangKy() {
     const tk = document.getElementById("dk-taikhoan").value.trim();
     const mk = document.getElementById("dk-matkhau").value;
-    const nhapLaiMk = document.getElementById("dk-nhaplaimk").value;
+    const nhapLai = document.getElementById("dk-nhaplaimk").value;
     const loiEl = document.getElementById("loi-dang-ky");
-    loiEl.innerText = "";
+    loiEl.className = "thong-bao"; loiEl.innerText = "";
 
-    if (!tk || !mk) { loiEl.innerText = "Vui lòng nhập đầy đủ Tài Khoản và Mật Khẩu!"; return false; }
-    if (!kiemTraTenTaiKhoanHopLe(tk)) {
-      loiEl.innerText = "Tên tài khoản phải từ 6–15 ký tự, bao gồm đủ chữ IN HOA, chữ thường và chữ số (không khoảng trắng/ký tự đặc biệt)!";
-      return false;
-    }
-    if (kiemTraTaiKhoanDaTonTai(tk)) {
-      loiEl.innerText = "Tên tài khoản '" + tk + "' đã tồn tại (không được trùng tên user khác)! Vui lòng chọn tên khác.";
-      return false;
-    }
-    if (!kiemTraMatKhauHopLe(mk)) {
-      loiEl.innerText = "Mật khẩu phải có ít nhất 1 ký tự đặc biệt (VD: @ # $ ! . ?)!";
-      return false;
-    }
-    if (mk !== nhapLaiMk) { loiEl.innerText = "Mật khẩu nhập lại không khớp!"; return false; }
+    if (!tk || !mk || !nhapLai) { loiEl.innerText = "Vui lòng nhập đầy đủ thông tin đăng ký!"; return false; }
+    if (!kiemTraTenTaiKhoanHopLe(tk)) { loiEl.innerText = "Tài khoản 6-15 ký tự, gồm chữ in hoa, chữ thường và số!"; return false; }
+    if (kiemTraTaiKhoanDaTonTai(tk)) { loiEl.innerText = "Tài khoản này đã tồn tại hoặc trùng tên, vui lòng chọn tên khác!"; return false; }
+    if (!kiemTraMatKhauHopLe(mk)) { loiEl.innerText = "Mật khẩu phải có ít nhất 1 ký tự đặc biệt (VD: @ # $ ! . ?)!"; return false; }
+    if (mk !== nhapLai) { loiEl.innerText = "Mật khẩu nhập lại không khớp!"; return false; }
 
     luuThongTinTk(tk, {
       matKhau: mk,
@@ -4330,34 +4877,55 @@
       isPhoAdmin: false,
       soDu: 0
     });
-
-    alert("Đăng ký thành công! Chuyển về trang đăng nhập.");
     document.getElementById("taikhoan").value = tk;
     document.getElementById("matkhau").value = "";
-    document.getElementById("dk-taikhoan").value = "";
-    document.getElementById("dk-matkhau").value = "";
-    document.getElementById("dk-nhaplaimk").value = "";
     hienFormDangNhap();
+    document.getElementById("loi-dang-nhap").className = "thong-bao thong-bao-thanh-cong";
+    document.getElementById("loi-dang-nhap").innerText = "Đăng ký thành công! Vui lòng đăng nhập tài khoản " + tk + ".";
+    hienToast("Đăng ký thành công: " + tk, "ok");
     return false;
   }
 
+  function dangXuat(lyDoTuDong) {
+    dungBoDemHetHanPhien(); xoaPhienDangNhap(); state.currentUser = "";
+    resetXacThucAdmin(); dongQuenMatKhau(); dongMenu3Gach(); anCacHopChucNang();
+    resetKhungNhacTrangChu(false); capNhatTieuDeTheoTaiKhoan(""); capNhatQuyenTroLiAdmin();
+    document.getElementById("badge-vip-goc").style.display = "none";
+    document.getElementById("loi-chao-dang-nhap").style.display = "none";
+    document.getElementById("loi-chao-dang-nhap").innerText = "";
+    document.getElementById("thanh-tai-khoan").style.display = "none";
+    document.getElementById("ten-tk-goc").innerText = "";
+    document.getElementById("taikhoan").value = ""; document.getElementById("matkhau").value = "";
+    document.getElementById("khu-vuc-xac-thuc").style.display = "block";
+    veHaiDongLuaChon();
+    if (typeof lyDoTuDong === "string" && lyDoTuDong) {
+      const loiEl = document.getElementById("loi-dang-nhap");
+      loiEl.className = "thong-bao"; loiEl.innerText = lyDoTuDong;
+      hienToast(lyDoTuDong, "err");
+    } else hienToast("Đã đăng xuất", "ok");
+  }
+
+  function taoHieuUngTuyetRoi() {
+    for (let i = 0; i < CONFIG.snowCount; i++) {
+      const snow = document.createElement("div");
+      snow.className = "snow"; snow.innerText = "❄";
+      snow.style.left = (Math.random() * 100) + "vw";
+      snow.style.fontSize = (12 + Math.random() * 14) + "px";
+      snow.style.opacity = (0.45 + Math.random() * 0.5).toFixed(2);
+      const thoiGian = 6 + Math.random() * 8;
+      snow.style.animationDuration = thoiGian + "s";
+      snow.style.animationDelay = (-Math.random() * thoiGian) + "s";
+      document.body.appendChild(snow);
+    }
+  }
+
+  apDungTuyChonGiaoDien();
+  taoHieuUngTuyetRoi();
+  khoiPhucTrangThaiBongBongZalo();
   renderVideoAdminRaGiaoDien();
   batDauLangNgheFirebase();
-  khoiPhucTrangThaiBongBongZalo();
-  apDungTuyChonGiaoDien();
-  khoiPhucPhienNeuConHan();
-
-  for (let i = 0; i < CONFIG.snowCount; i++) {
-    const hat = document.createElement("div");
-    hat.className = "snow";
-    hat.innerHTML = "❄️";
-    hat.style.left = Math.random() * 100 + "vw";
-    hat.style.fontSize = (Math.random() * 14 + 12) + "px";
-    hat.style.animationDuration = (Math.random() * 3 + 2.5) + "s";
-    hat.style.animationDelay = (Math.random() * 4) + "s";
-    document.body.appendChild(hat);
-  }
+  taiTaiKhoanTuFirebase();
+  if (!khoiPhucPhienNeuConHan()) resetKhungNhacTrangChu(false);
 </script>
-
 </body>
 </html>
