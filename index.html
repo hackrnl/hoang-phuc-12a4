@@ -188,6 +188,77 @@
     position: relative;
   }
 
+  /* ẢNH ĐẠI DIỆN THƯỜNG */
+  .avatar-goc {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-sky);
+    background: var(--bg-panel);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .avatar-lon {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 2.5px solid var(--accent-sky);
+    background: var(--bg-panel);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    overflow: hidden;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+
+  .avatar-goc img,
+  .avatar-lon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* HIỆU ỨNG SẶC SỠ CHO ẢNH ĐẠI DIỆN ADMIN */
+  .avatar-admin-sac-so {
+    position: relative;
+    border: 3px solid transparent;
+    background:
+      linear-gradient(var(--bg-panel), var(--bg-panel)) padding-box,
+      linear-gradient(120deg, #ff004c, #ff8a00, #ffe600, #00e676, #00b0ff, #d500f9, #ff004c) border-box;
+    background-size: 100% 100%, 300% 300%;
+    animation: xoayViSacSo 2.4s linear infinite, nhayHaoQuangAdmin 1.8s ease-in-out infinite alternate;
+    box-shadow: 0 0 14px rgba(255, 0, 128, 0.55), 0 0 24px rgba(0, 212, 255, 0.45);
+  }
+
+  .avatar-lon.avatar-admin-sac-so {
+    border-width: 3.5px;
+    box-shadow: 0 0 18px rgba(255, 0, 128, 0.65), 0 0 32px rgba(0, 229, 255, 0.55), 0 0 42px rgba(255, 230, 0, 0.35);
+  }
+
+  @keyframes xoayViSacSo {
+    0% { background-position: 0 0, 0% 50%; }
+    100% { background-position: 0 0, 300% 50%; }
+  }
+
+  @keyframes nhayHaoQuangAdmin {
+    0% {
+      filter: hue-rotate(0deg) saturate(1.25);
+      transform: scale(1);
+    }
+    100% {
+      filter: hue-rotate(65deg) saturate(1.55);
+      transform: scale(1.04);
+    }
+  }
+
   .ten-hien-thi {
     font-size: clamp(13.5px, 3.6vw, 15px);
     color: var(--accent-green);
@@ -530,6 +601,13 @@
     font-family: inherit;
   }
 
+  input[type="file"] {
+    font-size: 13.5px;
+    font-family: inherit;
+    color: var(--text-main);
+    max-width: 100%;
+  }
+
   input[type="submit"],
   .khung-xac-thuc-bo-tron button,
   .hop-chuc-nang button {
@@ -798,6 +876,7 @@
 </div>
 
 <div id="thanh-tai-khoan" class="khu-vuc-menu-goc" style="display: none;">
+  <span id="avatar-tk-goc" class="avatar-goc" aria-label="Ảnh đại diện">👤</span>
   <span id="ten-tk-goc" class="ten-hien-thi"></span>
   <span id="badge-vip-goc" class="the-vip-badge" style="display: none;">👑 VIP100</span>
   <div class="hop-menu-3-gach">
@@ -1173,11 +1252,24 @@
 
     <div id="hop-thong-tin" class="hop-chuc-nang" style="display: none;">
       <h3>Thông tin tài khoản</h3>
-      <p><b>Tài khoản:</b> <span id="tt-taikhoan"></span></p>
-      <p><b>Gói dịch vụ:</b> <span id="tt-goi-vip">Thường</span></p>
-      <p><b>Số dư:</b> <span id="tt-so-du">0 VNĐ</span></p>
-      <p><b>Số điện thoại liên kết:</b> <span id="tt-sdt">Chưa liên kết</span></p>
-      <p><b>Gmail liên kết:</b> <span id="tt-gmail">Chưa liên kết</span></p>
+
+      <div class="khoi-lien-ket-trong" style="margin-top: 6px; padding-top: 6px; border-top: none;">
+        <h4>Ảnh đại diện</h4>
+        <div id="avatar-tk-lon" class="avatar-lon">👤</div>
+        <div>
+          <input type="file" id="input-file-avatar" accept="image/*" onchange="doiAnhDaiDienTuFile(this)">
+          <button type="button" class="nut-phu" onclick="xoaAnhDaiDien()">Xóa ảnh</button>
+        </div>
+        <div id="tb-avatar" class="thong-bao"></div>
+      </div>
+
+      <div class="khoi-lien-ket-trong">
+        <p><b>Tài khoản:</b> <span id="tt-taikhoan"></span></p>
+        <p><b>Gói dịch vụ:</b> <span id="tt-goi-vip">Thường</span></p>
+        <p><b>Số dư:</b> <span id="tt-so-du">0 VNĐ</span></p>
+        <p><b>Số điện thoại liên kết:</b> <span id="tt-sdt">Chưa liên kết</span></p>
+        <p><b>Gmail liên kết:</b> <span id="tt-gmail">Chưa liên kết</span></p>
+      </div>
 
       <div class="khoi-lien-ket-trong">
         <h4>Liên kết số điện thoại</h4>
@@ -1346,6 +1438,28 @@
         </table>
       </div>
 
+      <!-- ADMIN CẤP QUYỀN VIP CHO TÀI KHOẢN CHỈ CẦN NHẬP TÀI KHOẢN & MẬT KHẨU -->
+      <div class="khoi-lien-ket-trong">
+        <h4>👑 Cấp quyền VIP100 cho tài khoản (Tài khoản + Mật khẩu)</h4>
+        <form onsubmit="return xuLyAdminCapVipBangTaiKhoanMatKhau()">
+          <table>
+            <tr>
+              <td><label for="vip-cap-tk">Tài Khoản:</label></td>
+              <td><input type="text" id="vip-cap-tk" placeholder="Nhập tài khoản cần cấp VIP"></td>
+            </tr>
+            <tr>
+              <td><label for="vip-cap-mk">Mật Khẩu:</label></td>
+              <td><input type="password" id="vip-cap-mk" placeholder="Nhập mật khẩu tài khoản"></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td><input type="submit" value="Cấp quyền VIP100"></td>
+            </tr>
+          </table>
+          <div id="tb-cap-vip-admin" class="thong-bao"></div>
+        </form>
+      </div>
+
       <div class="khoi-lien-ket-trong">
         <h4>Đổi mật khẩu &amp; mã bảo mật cho người dùng</h4>
         <form onsubmit="return xuLyAdminCapNhatNguoiDung()">
@@ -1406,6 +1520,7 @@
     logsKey: "nhat_ky_admin_kc",
     historyKey: "lich_su_xem_tai_khoan_kc",
     inboxKey: "hop_thu_nap_the_admin_kc",
+    avatarKey: "anh_dai_dien_tai_khoan_kc",
     zaloBubbleHiddenKey: "an_bong_bong_zalo_kc",
     zaloUrl: "https://zaloapp.com/qr/p/oz4qxnue3gb9?src=qr",
     supportUrl: "https://zaloapp.com/qr/p/oz4qxnue3gb9?src=qr",
@@ -1497,6 +1612,123 @@
 
   function isUserVip100(info) {
     return !!(info && info.isVip100);
+  }
+
+  /* ẢNH ĐẠI DIỆN & HIỆU ỨNG SẶC SỠ CHO ADMIN */
+  function layTatCaAvatar() {
+    const obj = readJsonStorage(CONFIG.avatarKey, {});
+    return (obj && typeof obj === "object" && !Array.isArray(obj)) ? obj : {};
+  }
+
+  function capNhatHienThiAvatar() {
+    const tk = state.currentUser;
+    const isAdmin = tk === CONFIG.adminUsername;
+    const ds = layTatCaAvatar();
+    const dataUrl = tk ? ds[tk] : "";
+    const macDinh = isAdmin ? "⚡" : "👤";
+
+    ["avatar-tk-goc", "avatar-tk-lon"].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle("avatar-admin-sac-so", isAdmin);
+      if (dataUrl) {
+        el.innerHTML = '<img src="' + dataUrl + '" alt="Ảnh đại diện">';
+      } else {
+        el.textContent = macDinh;
+      }
+    });
+  }
+
+  function doiAnhDaiDienTuFile(input) {
+    capNhatHoatDongPhien();
+    if (!state.currentUser || !input || !input.files || !input.files[0]) return;
+    const file = input.files[0];
+    const tb = document.getElementById("tb-avatar");
+    if (tb) { tb.className = "thong-bao"; tb.innerText = ""; }
+
+    if (!file.type.startsWith("image/")) {
+      if (tb) tb.innerText = "Vui lòng chọn file ảnh hợp lệ!";
+      return;
+    }
+    if (file.size > 1.5 * 1024 * 1024) {
+      if (tb) tb.innerText = "Ảnh đại diện nên nhỏ hơn 1.5MB!";
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const ds = layTatCaAvatar();
+      ds[state.currentUser] = e.target.result;
+      writeJsonStorage(CONFIG.avatarKey, ds);
+      capNhatHienThiAvatar();
+      if (tb) {
+        tb.className = "thong-bao thong-bao-thanh-cong";
+        tb.innerText = "Đã cập nhật ảnh đại diện thành công!";
+      }
+      hienToast("Đã cập nhật ảnh đại diện", "ok");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function xoaAnhDaiDien() {
+    capNhatHoatDongPhien();
+    if (!state.currentUser) return;
+    const ds = layTatCaAvatar();
+    delete ds[state.currentUser];
+    writeJsonStorage(CONFIG.avatarKey, ds);
+    const inp = document.getElementById("input-file-avatar");
+    if (inp) inp.value = "";
+    const tb = document.getElementById("tb-avatar");
+    if (tb) { tb.className = "thong-bao"; tb.innerText = ""; }
+    capNhatHienThiAvatar();
+    hienToast("Đã xóa ảnh đại diện", "ok");
+  }
+
+  /* ADMIN CẤP QUYỀN VIP100 BẰNG TÀI KHOẢN & MẬT KHẨU */
+  function xuLyAdminCapVipBangTaiKhoanMatKhau() {
+    capNhatHoatDongPhien();
+    const tbEl = document.getElementById("tb-cap-vip-admin");
+    tbEl.className = "thong-bao";
+    tbEl.innerText = "";
+
+    if (state.currentUser !== CONFIG.adminUsername) {
+      tbEl.innerText = "Chỉ tài khoản ADMIN mới có quyền cấp VIP!";
+      return false;
+    }
+
+    const tk = document.getElementById("vip-cap-tk").value.trim();
+    const mk = document.getElementById("vip-cap-mk").value;
+
+    if (!tk || !mk) {
+      tbEl.innerText = "Vui lòng nhập đầy đủ Tài Khoản và Mật Khẩu!";
+      return false;
+    }
+
+    const info = layThongTinTk(tk);
+    if (!info) {
+      tbEl.innerText = "Không tìm thấy tài khoản '" + tk + "'!";
+      return false;
+    }
+
+    if (info.matKhau !== mk) {
+      tbEl.innerText = "Mật khẩu của tài khoản '" + tk + "' không chính xác!";
+      return false;
+    }
+
+    luuThongTinTk(tk, {
+      ...info,
+      isVip100: true
+    });
+
+    themNhatKyAdmin("Cấp quyền VIP100 cho tài khoản " + tk);
+    renderBangGiamSatTaiKhoan();
+    document.getElementById("vip-cap-tk").value = "";
+    document.getElementById("vip-cap-mk").value = "";
+
+    tbEl.className = "thong-bao thong-bao-thanh-cong";
+    tbEl.innerText = "Đã cấp thành công gói VIP100 cho tài khoản '" + tk + "'!";
+    hienToast("Đã cấp VIP100 cho " + tk, "ok");
+    return false;
   }
 
   function capNhatHienThiVipVaSoDu() {
@@ -2378,7 +2610,7 @@
     ["hop-goi-vip-nap-the", "hop-lich-su-xem", "hop-thu-admin", "hop-hoc-tap", "hop-thong-tin", "hop-bao-mat", "hop-giam-sat-tai-khoan"].forEach(function(id) {
       document.getElementById(id).style.display = "none";
     });
-    ["tb-vao-bm", "tb-doi-mk", "tb-ma-bm", "tb-giam-sat", "tb-goi-vip", "tb-nap-the"].forEach(function(id) {
+    ["tb-vao-bm", "tb-doi-mk", "tb-ma-bm", "tb-giam-sat", "tb-goi-vip", "tb-nap-the", "tb-avatar", "tb-cap-vip-admin"].forEach(function(id) {
       document.getElementById(id).innerText = "";
     });
   }
@@ -2492,6 +2724,9 @@
     document.getElementById("tt-taikhoan").innerText = state.currentUser;
     document.getElementById("tt-sdt").innerText = (info && info.sdt) ? info.sdt : "Chưa liên kết";
     document.getElementById("tt-gmail").innerText = (info && info.gmail) ? info.gmail : "Chưa liên kết";
+    const inpFile = document.getElementById("input-file-avatar");
+    if (inpFile) inpFile.value = "";
+    capNhatHienThiAvatar();
     capNhatHienThiVipVaSoDu();
   }
 
@@ -2684,6 +2919,8 @@
       document.getElementById("gs-taikhoan").value = "";
       document.getElementById("gs-matkhau-moi").value = "";
       document.getElementById("gs-mabm-moi").value = "";
+      document.getElementById("vip-cap-tk").value = "";
+      document.getElementById("vip-cap-mk").value = "";
       renderBangGiamSatTaiKhoan();
       renderNhatKyAdmin();
       document.getElementById("hop-giam-sat-tai-khoan").style.display = "block";
@@ -2867,6 +3104,8 @@
     document.getElementById("muc-giam-sat-tk").style.display = "none";
     document.getElementById("muc-hop-thu-admin").style.display = "none";
     document.getElementById("badge-vip-goc").style.display = "none";
+    const avGoc = document.getElementById("avatar-tk-goc");
+    if (avGoc) { avGoc.classList.remove("avatar-admin-sac-so"); avGoc.textContent = "👤"; }
     capNhatTieuDeTheoTaiKhoan("");
     anCacHopChucNang();
     hienTrangChuChinh();
@@ -2904,6 +3143,7 @@
 
     const info = layThongTinTk(tk);
     const vip = isUserVip100(info);
+    capNhatHienThiAvatar();
     capNhatHienThiVipVaSoDu();
     hienTrangChuChinh();
 
