@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Live Photo Camera</title>
+  <title>Live Photo Camera Pro</title>
   <style>
     :root {
       --yellow: #ffd60a;
+      --green: #30d158;
+      --red: #ff453a;
       --bg: #000000;
-      --panel: #141414;
+      --card: #161618;
+      --border: rgba(255, 255, 255, 0.14);
       --text: #ffffff;
-      --muted: #a1a1aa;
-      --danger: #ff6b6b;
+      --muted: #98989f;
     }
 
     * {
@@ -23,7 +25,7 @@
     }
 
     body {
-      background: var(--bg);
+      background: #09090b;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       height: 100dvh;
@@ -37,46 +39,48 @@
       width: 100%;
       max-width: 460px;
       height: 100dvh;
-      background: #000;
+      background: var(--bg);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
+      overflow: hidden;
     }
 
-    /* Thanh công cụ trên cùng */
+    /* Thanh trạng thái trên cùng */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 20px;
+      padding: 14px 16px;
       z-index: 10;
+      gap: 8px;
     }
 
-    .live-toggle {
-      display: flex;
+    .pill-btn {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #aaa;
+      border: 1px solid var(--border);
+      color: #d1d1d6;
       padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
-    .live-toggle.active {
+    .pill-btn.live-active {
       color: var(--yellow);
       border-color: rgba(255, 214, 10, 0.5);
-      background: rgba(255, 214, 10, 0.12);
+      background: rgba(255, 214, 10, 0.14);
     }
 
-    .live-icon {
-      width: 16px;
-      height: 16px;
+    .live-dot {
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       border: 1.5px dashed currentColor;
       display: inline-flex;
@@ -84,18 +88,18 @@
       justify-content: center;
     }
 
-    .live-icon::after {
+    .live-dot::after {
       content: "";
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: currentColor;
     }
 
-    .status-pill {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+    .live-banner {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
       padding: 4px 10px;
       border-radius: 6px;
       background: var(--yellow);
@@ -105,12 +109,12 @@
       transition: all 0.2s ease;
     }
 
-    .status-pill.show {
+    .live-banner.show {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Khung ngắm camera */
+    /* Khung ngắm Camera */
     .viewfinder {
       position: relative;
       flex: 1;
@@ -123,7 +127,7 @@
       justify-content: center;
     }
 
-    video {
+    video#previewVideo {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -139,109 +143,210 @@
       background: #fff;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.15s ease-out;
+      transition: opacity 0.16s ease-out;
     }
 
     .flash-overlay.flash {
-      opacity: 0.9;
+      opacity: 0.92;
       transition: none;
     }
 
-    /* Màn hình cấp quyền camera */
-    .permission-overlay {
+    .save-toast {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: rgba(22, 22, 24, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+      z-index: 12;
+    }
+
+    .save-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Màn hình cấp quyền đầy đủ */
+    .perm-screen {
       position: absolute;
       inset: 0;
-      background: rgba(17, 17, 17, 0.96);
-      z-index: 15;
+      background: #0c0c0e;
+      z-index: 25;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 28px 24px;
-      gap: 14px;
+      justify-content: space-between;
+      padding: 24px 20px;
+      overflow-y: auto;
     }
 
-    .permission-overlay.hidden {
+    .perm-screen.hidden {
       display: none;
     }
 
-    .permission-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 20px;
-      background: rgba(255, 214, 10, 0.14);
-      border: 1px solid rgba(255, 214, 10, 0.4);
+    .perm-header {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .perm-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .perm-header p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .perm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .perm-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .perm-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .perm-emoji {
+      font-size: 22px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      flex-shrink: 0;
     }
 
-    .permission-title {
-      font-size: 18px;
-      font-weight: 700;
+    .perm-text h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 3px;
     }
 
-    .permission-desc {
-      font-size: 13.5px;
-      line-height: 1.55;
+    .perm-text p {
+      font-size: 12px;
       color: var(--muted);
-      max-width: 320px;
+      line-height: 1.4;
     }
 
-    .permission-error {
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--danger);
-      background: rgba(255, 107, 107, 0.1);
-      border: 1px solid rgba(255, 107, 107, 0.3);
-      padding: 10px 14px;
-      border-radius: 12px;
-      max-width: 330px;
-      display: none;
+    .perm-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--muted);
     }
 
-    .permission-error.show {
-      display: block;
+    .perm-badge.granted {
+      background: rgba(48, 209, 88, 0.16);
+      color: var(--green);
     }
 
-    .btn-primary {
-      margin-top: 4px;
+    .perm-badge.denied {
+      background: rgba(255, 69, 58, 0.16);
+      color: var(--red);
+    }
+
+    .perm-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      border: none;
       background: var(--yellow);
       color: #000;
-      border: none;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.2s ease;
     }
 
-    .btn-primary:active {
-      transform: scale(0.96);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.6;
+    .btn-main:disabled {
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.12);
+    .btn-sub {
+      width: 100%;
+      padding: 11px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 500;
+      font-size: 13.5px;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    /* Thanh điều khiển dưới cùng */
+    .btn-enter {
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      border: none;
+      background: var(--green);
+      color: #000;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-enter.ready {
+      display: block;
+    }
+
+    .error-box {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--red);
+      background: rgba(255, 69, 58, 0.1);
+      border: 1px solid rgba(255, 69, 58, 0.3);
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .error-box.show {
+      display: block;
+    }
+
+    /* Thanh điều khiển chụp ảnh */
     .controls {
-      padding: 24px 32px 36px;
+      padding: 20px 30px 32px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -251,17 +356,35 @@
       width: 52px;
       height: 52px;
       border-radius: 14px;
-      background: #222;
+      background: #1c1c1e;
       border: 2px solid rgba(255, 255, 255, 0.25);
       overflow: hidden;
       cursor: pointer;
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 18px;
     }
 
     .thumb-btn img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: none;
+    }
+
+    .photo-count {
+      position: absolute;
+      bottom: 2px;
+      right: 4px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 6px;
       display: none;
     }
 
@@ -290,7 +413,7 @@
 
     .shutter-btn.capturing .shutter-inner {
       background: var(--yellow);
-      transform: scale(0.85);
+      transform: scale(0.84);
     }
 
     .switch-btn {
@@ -307,42 +430,27 @@
       justify-content: center;
     }
 
-    .controls.disabled {
-      opacity: 0.45;
-      pointer-events: none;
-    }
-
-    /* Modal xem lại ảnh & Live Photo */
-    .viewer-modal {
+    /* Thư viện & Trình xem Live Photo */
+    .gallery-modal {
       position: absolute;
       inset: 0;
       background: #000;
-      z-index: 30;
+      z-index: 35;
       display: none;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .viewer-modal.open {
+    .gallery-modal.open {
       display: flex;
     }
 
-    .viewer-top {
+    .gallery-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 20px;
-    }
-
-    .viewer-btn {
-      background: rgba(255, 255, 255, 0.15);
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 18px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
+      padding: 14px 16px;
+      gap: 8px;
     }
 
     .viewer-stage {
@@ -358,32 +466,41 @@
       touch-action: none;
     }
 
-    .viewer-stage img {
+    .viewer-stage img,
+    .viewer-stage video {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.35s ease;
     }
 
-    .viewer-stage.playing img {
-      transform: scale(1.04);
+    .viewer-stage video {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.35s ease;
+    }
+
+    .viewer-stage.playing video {
+      opacity: 1;
+      transform: scale(1.03);
     }
 
     .live-badge {
       position: absolute;
       top: 14px;
       left: 14px;
-      background: rgba(0, 0, 0, 0.55);
+      z-index: 5;
+      background: rgba(0, 0, 0, 0.6);
       backdrop-filter: blur(8px);
       color: #fff;
       padding: 5px 10px;
       border-radius: 14px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       display: flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s;
     }
 
     .viewer-stage.playing .live-badge {
@@ -391,406 +508,678 @@
       color: #000;
     }
 
-    .viewer-hint {
+    .gallery-footer {
+      padding: 12px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hint-text {
       text-align: center;
-      padding: 18px;
-      font-size: 13px;
-      color: #aaa;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .strip-item {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .strip-item.active {
+      border-color: var(--yellow);
+    }
+
+    .strip-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .download-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .download-row button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- Thanh trên -->
+    <!-- Màn hình cấp quyền (Camera, Micro, Thư mục lưu tệp) -->
+    <div id="permScreen" class="perm-screen">
+      <div class="perm-header">
+        <h2>Cấp quyền ứng dụng</h2>
+        <p>Để chụp và lưu hoàn chỉnh Live Photo (ảnh sắc nét + 3 giây chuyển động kèm âm thanh), hãy cấp các quyền dưới đây.</p>
+      </div>
+
+      <div class="perm-list">
+        <div class="perm-card">
+          <div class="perm-info">
+            <div class="perm-emoji">📷</div>
+            <div class="perm-text">
+              <h4>Máy ảnh (Camera)</h4>
+              <p>Bắt buộc để ngắm chụp và ghi hình chuyển động.</p>
+            </div>
+          </div>
+          <span id="camBadge" class="perm-badge">Chưa cấp</span>
+        </div>
+
+        <div class="perm-card">
+          <div class="perm-info">
+            <div class="perm-emoji">🎙️</div>
+            <div class="perm-text">
+              <h4>Micro (Âm thanh)</h4>
+              <p>Thu tiếng thật đi kèm khoảnh khắc Live Photo.</p>
+            </div>
+          </div>
+          <span id="micBadge" class="perm-badge">Chưa cấp</span>
+        </div>
+
+        <div class="perm-card">
+          <div class="perm-info">
+            <div class="perm-emoji">📁</div>
+            <div class="perm-text">
+              <h4>Truy cập tệp / Thư mục</h4>
+              <p id="folderDesc">Lưu trực tiếp file ảnh (.jpg) & clip Live (.webm) vào máy.</p>
+            </div>
+          </div>
+          <span id="fileBadge" class="perm-badge">Tự động tải</span>
+        </div>
+      </div>
+
+      <div id="permError" class="error-box"></div>
+
+      <div class="perm-actions">
+        <button id="grantMediaBtn" class="btn-main">1. Cấp quyền Camera & Micro</button>
+        <button id="grantFolderBtn" class="btn-sub">2. Chọn thư mục lưu ảnh trên máy</button>
+        <button id="enterAppBtn" class="btn-enter">Mở máy ảnh ngay →</button>
+      </div>
+    </div>
+
+    <!-- Thanh trên màn hình chụp -->
     <div class="top-bar">
-      <button id="liveToggle" class="live-toggle active" title="Bật/Tắt Live Photo">
-        <span class="live-icon"></span>
+      <button id="liveToggle" class="pill-btn live-active" title="Bật/Tắt Live Photo">
+        <span class="live-dot"></span>
         <span>LIVE</span>
       </button>
-      <div id="statusPill" class="status-pill">LIVE</div>
-      <button id="recheckPermBtn" class="btn-secondary" title="Kiểm tra lại quyền camera">Quyền</button>
+
+      <div id="liveBanner" class="live-banner">ĐANG GHI LIVE</div>
+
+      <button id="openPermBtn" class="pill-btn" title="Quản lý quyền">⚙️ Quyền</button>
     </div>
 
     <!-- Khung ngắm -->
     <div class="viewfinder">
-      <video id="video" autoplay playsinline muted></video>
+      <video id="previewVideo" autoplay playsinline muted></video>
       <div id="flashOverlay" class="flash-overlay"></div>
-
-      <!-- Màn hình xin cấp quyền -->
-      <div id="permissionOverlay" class="permission-overlay">
-        <div class="permission-icon">📷</div>
-        <div id="permissionTitle" class="permission-title">Cần quyền truy cập Camera</div>
-        <p id="permissionDesc" class="permission-desc">
-          Bấm nút bên dưới để trình duyệt hiển thị hộp thoại xin quyền Camera cho tính năng chụp ảnh và Live Photo.
-        </p>
-        <div id="permissionError" class="permission-error"></div>
-        <button id="requestPermBtn" class="btn-primary">Cấp quyền Camera</button>
-      </div>
+      <div id="saveToast" class="save-toast">Đã lưu Live Photo</div>
     </div>
 
-    <!-- Điều khiển -->
-    <div id="controls" class="controls disabled">
-      <div id="thumbBtn" class="thumb-btn" title="Xem ảnh vừa chụp">
-        <img id="thumbImg" alt="Thumbnail" />
+    <!-- Thanh nút chụp -->
+    <div class="controls">
+      <div id="thumbBtn" class="thumb-btn" title="Mở thư viện ảnh">
+        <span id="thumbPlaceholder">🖼️</span>
+        <img id="thumbImg" alt="Ảnh mới nhất" />
+        <span id="photoCount" class="photo-count">0</span>
       </div>
 
-      <button id="shutterBtn" class="shutter-btn" title="Chụp ảnh">
+      <button id="shutterBtn" class="shutter-btn" title="Chụp Live Photo">
         <div class="shutter-inner"></div>
       </button>
 
-      <button id="switchBtn" class="switch-btn" title="Đổi camera">🔄</button>
+      <button id="switchBtn" class="switch-btn" title="Đổi camera trước/sau">🔄</button>
     </div>
 
-    <!-- Trình xem Live Photo -->
-    <div id="viewerModal" class="viewer-modal">
-      <div class="viewer-top">
-        <button id="closeViewer" class="viewer-btn">← Quay lại</button>
-        <button id="downloadBtn" class="viewer-btn">Tải ảnh (.jpg)</button>
+    <!-- Thư viện & Trình xem Live Photo -->
+    <div id="galleryModal" class="gallery-modal">
+      <div class="gallery-top">
+        <button id="closeGalleryBtn" class="pill-btn">← Máy ảnh</button>
+        <span id="galleryIndexLabel" style="font-size: 13px; color: var(--muted);">1 / 1</span>
+        <div style="width: 72px;"></div>
       </div>
 
       <div id="viewerStage" class="viewer-stage">
-        <img id="viewerImg" alt="Captured Photo" />
+        <img id="viewerImg" alt="Ảnh tĩnh" />
+        <video id="viewerVideo" playsinline></video>
         <div id="liveBadge" class="live-badge">
-          <span class="live-icon"></span>
+          <span class="live-dot"></span>
           <span>LIVE</span>
         </div>
       </div>
 
-      <div id="viewerHint" class="viewer-hint">
-        Nhấn và giữ vào ảnh để phát chuyển động Live Photo
+      <div class="gallery-footer">
+        <div id="viewerHint" class="hint-text">Nhấn và giữ vào ảnh để phát Live Photo (kèm âm thanh)</div>
+        <div id="photoStrip" class="strip"></div>
+        <div class="download-row">
+          <button id="dlPhotoBtn">⬇️ Tải ảnh tĩnh (.jpg)</button>
+          <button id="dlLiveBtn">⬇️ Tải clip Live (.webm)</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Canvas ẩn để xử lý khung hình -->
-  <canvas id="captureCanvas" style="display: none;"></canvas>
+  <!-- Canvas ẩn để xuất ảnh tĩnh & ghép khung hình -->
+  <canvas id="stillCanvas" style="display: none;"></canvas>
 
   <script>
-    const video = document.getElementById("video");
-    const canvas = document.getElementById("captureCanvas");
-    const ctx = canvas.getContext("2d");
+    // DOM Elements
+    const permScreen = document.getElementById("permScreen");
+    const camBadge = document.getElementById("camBadge");
+    const micBadge = document.getElementById("micBadge");
+    const fileBadge = document.getElementById("fileBadge");
+    const folderDesc = document.getElementById("folderDesc");
+    const permError = document.getElementById("permError");
+    const grantMediaBtn = document.getElementById("grantMediaBtn");
+    const grantFolderBtn = document.getElementById("grantFolderBtn");
+    const enterAppBtn = document.getElementById("enterAppBtn");
+    const openPermBtn = document.getElementById("openPermBtn");
 
     const liveToggle = document.getElementById("liveToggle");
-    const statusPill = document.getElementById("statusPill");
-    const recheckPermBtn = document.getElementById("recheckPermBtn");
-
-    const permissionOverlay = document.getElementById("permissionOverlay");
-    const permissionTitle = document.getElementById("permissionTitle");
-    const permissionDesc = document.getElementById("permissionDesc");
-    const permissionError = document.getElementById("permissionError");
-    const requestPermBtn = document.getElementById("requestPermBtn");
-
-    const controls = document.getElementById("controls");
-    const shutterBtn = document.getElementById("shutterBtn");
-    const switchBtn = document.getElementById("switchBtn");
+    const liveBanner = document.getElementById("liveBanner");
+    const previewVideo = document.getElementById("previewVideo");
     const flashOverlay = document.getElementById("flashOverlay");
+    const saveToast = document.getElementById("saveToast");
 
     const thumbBtn = document.getElementById("thumbBtn");
+    const thumbPlaceholder = document.getElementById("thumbPlaceholder");
     const thumbImg = document.getElementById("thumbImg");
+    const photoCount = document.getElementById("photoCount");
+    const shutterBtn = document.getElementById("shutterBtn");
+    const switchBtn = document.getElementById("switchBtn");
 
-    const viewerModal = document.getElementById("viewerModal");
-    const closeViewer = document.getElementById("closeViewer");
-    const downloadBtn = document.getElementById("downloadBtn");
+    const galleryModal = document.getElementById("galleryModal");
+    const closeGalleryBtn = document.getElementById("closeGalleryBtn");
+    const galleryIndexLabel = document.getElementById("galleryIndexLabel");
     const viewerStage = document.getElementById("viewerStage");
     const viewerImg = document.getElementById("viewerImg");
+    const viewerVideo = document.getElementById("viewerVideo");
     const liveBadge = document.getElementById("liveBadge");
     const viewerHint = document.getElementById("viewerHint");
+    const photoStrip = document.getElementById("photoStrip");
+    const dlPhotoBtn = document.getElementById("dlPhotoBtn");
+    const dlLiveBtn = document.getElementById("dlLiveBtn");
 
-    let isLiveEnabled = true;
+    const stillCanvas = document.getElementById("stillCanvas");
+    const stillCtx = stillCanvas.getContext("2d");
+
+    // State
+    let mediaStream = null;
+    let hasCamera = false;
+    let hasMic = false;
+    let directoryHandle = null;
+
     let facingMode = "environment";
-    let currentStream = null;
-    let isCameraReady = false;
+    let isLiveEnabled = true;
     let isCapturing = false;
 
-    const FPS = 15;
-    const HALF_WINDOW_FRAMES = 22;
-    let ringBuffer = [];
-    let bufferInterval = null;
+    // Bộ đệm vòng Live Photo (lưu các đoạn chunk 250ms liên tục để ghép 1.5s trước + 1.5s sau)
+    let rollingRecorder = null;
+    let chunkRing = []; // Lưu tối đa 6 chunk gần nhất (~1.5 giây trước khi bấm nút)
+    let recordedMimeType = "video/webm";
 
-    let latestPhoto = {
-      stillDataUrl: null,
-      frames: [],
-      isLive: false
-    };
+    // Danh sách ảnh đã chụp trong phiên
+    const photos = [];
+    let selectedIndex = 0;
 
-    function setCameraReadyState(ready) {
-      isCameraReady = ready;
-      controls.classList.toggle("disabled", !ready);
-      permissionOverlay.classList.toggle("hidden", ready);
+    function showToast(msg) {
+      saveToast.textContent = msg;
+      saveToast.classList.add("show");
+      setTimeout(() => saveToast.classList.remove("show"), 2600);
     }
 
-    function showPermissionError(message) {
-      permissionError.innerHTML = message;
-      permissionError.classList.add("show");
+    function showError(msg) {
+      permError.innerHTML = msg;
+      permError.classList.add("show");
     }
 
-    function clearPermissionError() {
-      permissionError.textContent = "";
-      permissionError.classList.remove("show");
+    function clearError() {
+      permError.textContent = "";
+      permError.classList.remove("show");
     }
 
-    function formatCameraError(err) {
-      if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-        return "Trang đang mở qua kết nối không an toàn (HTTP hoặc file://). Hãy chạy qua <b>HTTPS</b> hoặc <b>localhost</b>.";
+    function updateBadges() {
+      camBadge.textContent = hasCamera ? "Đã cấp" : "Chưa cấp";
+      camBadge.className = "perm-badge " + (hasCamera ? "granted" : "");
+
+      micBadge.textContent = hasMic ? "Đã cấp" : "Tắt tiếng";
+      micBadge.className = "perm-badge " + (hasMic ? "granted" : "");
+
+      if (directoryHandle) {
+        fileBadge.textContent = "Đã chọn thư mục";
+        fileBadge.className = "perm-badge granted";
+        folderDesc.textContent = `Đang lưu trực tiếp vào thư mục: "${directoryHandle.name}"`;
+      } else {
+        fileBadge.textContent = "Tải về Downloads";
+        fileBadge.className = "perm-badge";
       }
 
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        return "Trình duyệt này không hỗ trợ API Camera (<code>getUserMedia</code>).";
-      }
-
-      switch (err?.name) {
-        case "NotAllowedError":
-        case "PermissionDeniedError":
-          return "Quyền Camera đang bị từ chối. Hãy bấm biểu tượng ổ khóa / cài đặt trang trên thanh địa chỉ trình duyệt để bật lại <b>Camera</b> rồi bấm thử lại.";
-        case "NotFoundError":
-        case "DevicesNotFoundError":
-          return "Không tìm thấy thiết bị Camera nào trên máy.";
-        case "NotReadableError":
-        case "TrackStartError":
-          return "Camera đang được ứng dụng khác sử dụng hoặc gặp lỗi phần cứng. Hãy đóng app khác rồi thử lại.";
-        case "OverconstrainedError":
-          return "Camera không hỗ trợ cấu hình độ phân giải hiện tại.";
-        default:
-          return "Không thể mở Camera (" + (err?.name || "Lỗi không xác định") + ").";
-      }
+      enterAppBtn.classList.toggle("ready", hasCamera);
     }
 
-    // Xin quyền & khởi động Camera
-    async function requestAndStartCamera() {
-      clearPermissionError();
-      requestPermBtn.disabled = true;
-      requestPermBtn.textContent = "Đang xin quyền...";
+    // 1. Xin quyền Camera & Micro
+    async function requestCameraAndMic() {
+      clearError();
+      grantMediaBtn.disabled = true;
+      grantMediaBtn.textContent = "Đang xin quyền Camera & Micro...";
 
-      if (currentStream) {
-        currentStream.getTracks().forEach(track => track.stop());
-        currentStream = null;
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(t => t.stop());
+        mediaStream = null;
+      }
+
+      if (!navigator.mediaDevices?.getUserMedia) {
+        showError("Trình duyệt không hỗ trợ Camera/Micro hoặc trang chưa chạy qua <b>HTTPS / localhost</b>.");
+        grantMediaBtn.disabled = false;
+        grantMediaBtn.textContent = "1. Cấp quyền Camera & Micro";
+        return;
       }
 
       try {
-        if (!navigator.mediaDevices?.getUserMedia) {
-          throw new Error("Unsupported");
-        }
-
-        const stream = await navigator.mediaDevices.getUserMedia({
+        // Xin đồng thời cả Camera + Micro
+        mediaStream = await navigator.mediaDevices.getUserMedia({
           video: {
             facingMode: { ideal: facingMode },
             width: { ideal: 1280 },
             height: { ideal: 720 }
           },
-          audio: false
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true
+          }
         });
-
-        currentStream = stream;
-        video.srcObject = stream;
-        video.classList.toggle("mirror", facingMode === "user");
-
-        await video.play().catch(() => {});
-        setCameraReadyState(true);
-        startRollingBuffer();
+        hasCamera = true;
+        hasMic = mediaStream.getAudioTracks().length > 0;
       } catch (err) {
-        setCameraReadyState(false);
-        permissionTitle.textContent = "Chưa thể mở Camera";
-        showPermissionError(formatCameraError(err));
-      } finally {
-        requestPermBtn.disabled = false;
-        requestPermBtn.textContent = "Cấp quyền Camera";
-      }
-    }
-
-    // Kiểm tra trạng thái quyền hiện tại nếu trình duyệt hỗ trợ
-    async function checkPermissionStatus() {
-      if (!navigator.permissions?.query) return;
-      try {
-        const status = await navigator.permissions.query({ name: "camera" });
-        if (status.state === "granted") {
-          await requestAndStartCamera();
-        } else if (status.state === "denied") {
-          setCameraReadyState(false);
-          permissionTitle.textContent = "Camera đã bị chặn quyền";
-          showPermissionError(
-            "Trình duyệt đang chặn Camera cho trang này. Hãy mở cài đặt quyền của trang web trên thanh địa chỉ, chọn <b>Cho phép</b> Camera rồi bấm <b>Cấp quyền Camera</b>."
+        // Nếu người dùng từ chối Micro nhưng vẫn cho phép Camera, thử xin riêng Camera
+        try {
+          mediaStream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { ideal: facingMode },
+              width: { ideal: 1280 },
+              height: { ideal: 720 }
+            },
+            audio: false
+          });
+          hasCamera = true;
+          hasMic = false;
+          showError("Đã cấp quyền <b>Camera</b>, nhưng <b>Micro</b> bị từ chối nên Live Photo sẽ không có tiếng.");
+        } catch (camErr) {
+          hasCamera = false;
+          hasMic = false;
+          camBadge.textContent = "Bị từ chối";
+          camBadge.className = "perm-badge denied";
+          showError(
+            "Không thể truy cập Camera (" + (camErr.name || "Lỗi") + "). Hãy bật lại quyền Camera trên thanh địa chỉ trình duyệt rồi thử lại."
           );
         }
+      }
 
-        status.onchange = () => {
-          if (status.state === "granted" && !isCameraReady) {
-            requestAndStartCamera();
+      if (hasCamera && mediaStream) {
+        previewVideo.srcObject = mediaStream;
+        previewVideo.classList.toggle("mirror", facingMode === "user");
+        await previewVideo.play().catch(() => {});
+        startRollingBufferRecorder();
+      }
+
+      updateBadges();
+      grantMediaBtn.disabled = false;
+      grantMediaBtn.textContent = hasCamera ? "Đã cấp quyền Camera & Micro ✓" : "1. Cấp quyền Camera & Micro";
+    }
+
+    // 2. Xin quyền truy cập thư mục trên máy (File System Access API)
+    async function requestFolderAccess() {
+      clearError();
+      if (!window.showDirectoryPicker) {
+        showError(
+          "Trình duyệt này (ví dụ Safari / trình duyệt di động) không hỗ trợ chọn thư mục trực tiếp. Ứng dụng sẽ tự động lưu file vào thư mục <b>Tải xuống (Downloads)</b> của bạn."
+        );
+        return;
+      }
+
+      try {
+        directoryHandle = await window.showDirectoryPicker({
+          mode: "readwrite",
+          startIn: "pictures"
+        });
+        updateBadges();
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          showError("Không thể mở thư mục lưu trữ: " + err.message);
+        }
+      }
+    }
+
+    // Lưu file vào thư mục đã chọn hoặc tự động tải xuống
+    async function saveBlobToDevice(blob, filename) {
+      if (directoryHandle) {
+        try {
+          const fileHandle = await directoryHandle.getFileHandle(filename, { create: true });
+          const writable = await fileHandle.createWritable();
+          await writable.write(blob);
+          await writable.close();
+          return `Đã lưu vào thư mục "${directoryHandle.name}"`;
+        } catch {
+          // Nếu mất quyền ghi thư mục, chuyển sang tải xuống thông thường
+        }
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      return "Đã tải về thư mục Downloads";
+    }
+
+    // Bộ ghi đệm vòng (lưu liên tục các lát cắt 250ms để lấy 1.5s trước khi bấm chụp)
+    function startRollingBufferRecorder() {
+      stopRollingBufferRecorder();
+      if (!mediaStream || !window.MediaRecorder) return;
+
+      const candidates = [
+        "video/webm;codecs=vp9,opus",
+        "video/webm;codecs=vp8,opus",
+        "video/webm",
+        "video/mp4"
+      ];
+      recordedMimeType = candidates.find(type => MediaRecorder.isTypeSupported(type)) || "";
+
+      try {
+        rollingRecorder = recordedMimeType
+          ? new MediaRecorder(mediaStream, { mimeType: recordedMimeType })
+          : new MediaRecorder(mediaStream);
+
+        chunkRing = [];
+        rollingRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) {
+            chunkRing.push(e.data);
+            // Giữ header chunk đầu tiên + 6 chunk gần nhất (~1.5 giây)
+            if (chunkRing.length > 7) {
+              chunkRing.splice(1, 1);
+            }
           }
         };
-      } catch {
-        // Một số trình duyệt không hỗ trợ query 'camera', giữ màn hình bấm cấp quyền thủ công
+
+        rollingRecorder.start(250);
+      } catch (e) {
+        console.warn("MediaRecorder init error:", e);
       }
     }
 
-    function grabFrame(quality = 0.72, scale = 0.6) {
-      if (!video.videoWidth) return null;
-      canvas.width = Math.round(video.videoWidth * scale);
-      canvas.height = Math.round(video.videoHeight * scale);
-
-      ctx.save();
-      if (facingMode === "user") {
-        ctx.translate(canvas.width, 0);
-        ctx.scale(-1, 1);
+    function stopRollingBufferRecorder() {
+      if (rollingRecorder && rollingRecorder.state !== "inactive") {
+        try {
+          rollingRecorder.stop();
+        } catch {}
       }
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-      ctx.restore();
-
-      return canvas.toDataURL("image/jpeg", quality);
+      rollingRecorder = null;
+      chunkRing = [];
     }
 
-    function startRollingBuffer() {
-      if (bufferInterval) clearInterval(bufferInterval);
-      ringBuffer = [];
+    // Chụp ảnh tĩnh JPG chất lượng cao từ luồng video
+    function captureStillBlob() {
+      return new Promise((resolve) => {
+        const w = previewVideo.videoWidth || 1280;
+        const h = previewVideo.videoHeight || 720;
+        stillCanvas.width = w;
+        stillCanvas.height = h;
 
-      bufferInterval = setInterval(() => {
-        if (!isCameraReady || !isLiveEnabled || isCapturing || video.readyState < 2) return;
-        const frame = grabFrame(0.65, 0.55);
-        if (frame) {
-          ringBuffer.push(frame);
-          if (ringBuffer.length > HALF_WINDOW_FRAMES) {
-            ringBuffer.shift();
-          }
+        stillCtx.save();
+        if (facingMode === "user") {
+          stillCtx.translate(w, 0);
+          stillCtx.scale(-1, 1);
         }
-      }, 1000 / FPS);
+        stillCtx.drawImage(previewVideo, 0, 0, w, h);
+        stillCtx.restore();
+
+        stillCanvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.95);
+      });
     }
 
-    requestPermBtn.addEventListener("click", requestAndStartCamera);
+    // Ghi 1.5s trước + 1.5s sau thành clip Live Photo hoàn chỉnh có âm thanh
+    async function captureLiveClipBlob() {
+      if (!mediaStream || !window.MediaRecorder) return null;
 
-    recheckPermBtn.addEventListener("click", () => {
-      setCameraReadyState(false);
-      permissionTitle.textContent = "Quản lý quyền Camera";
-      permissionDesc.textContent =
-        "Bấm nút bên dưới để yêu cầu hoặc kiểm tra lại quyền truy cập Camera.";
-      clearPermissionError();
-    });
+      // Lấy phần đệm trước (~1.5s) và tiếp tục thu thêm 1.5s sau khi bấm chụp
+      const preChunks = [...chunkRing];
+      const postChunks = [];
 
-    liveToggle.addEventListener("click", () => {
-      isLiveEnabled = !isLiveEnabled;
-      liveToggle.classList.toggle("active", isLiveEnabled);
-      if (!isLiveEnabled) {
-        ringBuffer = [];
-      }
-    });
+      return new Promise((resolve) => {
+        let extraRecorder;
+        try {
+          extraRecorder = recordedMimeType
+            ? new MediaRecorder(mediaStream, { mimeType: recordedMimeType })
+            : new MediaRecorder(mediaStream);
+        } catch {
+          resolve(null);
+          return;
+        }
 
-    switchBtn.addEventListener("click", async () => {
-      if (!isCameraReady) return;
-      facingMode = facingMode === "environment" ? "user" : "environment";
-      await requestAndStartCamera();
-    });
+        extraRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) postChunks.push(e.data);
+        };
 
+        extraRecorder.onstop = () => {
+          const allChunks = preChunks.length > 0 ? [...preChunks, ...postChunks.slice(1)] : postChunks;
+          const finalBlob = new Blob(allChunks, { type: recordedMimeType || "video/webm" });
+          resolve(finalBlob);
+        };
+
+        extraRecorder.start(250);
+        setTimeout(() => {
+          if (extraRecorder.state !== "inactive") {
+            extraRecorder.stop();
+          }
+        }, 1500);
+      });
+    }
+
+    // Sự kiện bấm nút Chụp
     shutterBtn.addEventListener("click", async () => {
-      if (!isCameraReady || isCapturing || !currentStream) return;
+      if (!hasCamera || isCapturing) return;
       isCapturing = true;
       shutterBtn.classList.add("capturing");
 
+      // Hiệu ứng đèn flash
       flashOverlay.classList.add("flash");
-      setTimeout(() => flashOverlay.classList.remove("flash"), 120);
+      setTimeout(() => flashOverlay.classList.remove("flash"), 140);
 
-      const highResStill = grabFrame(0.95, 1.0);
+      const timestamp = Date.now();
+      const stillBlob = await captureStillBlob();
+      const stillUrl = URL.createObjectURL(stillBlob);
+
+      let liveBlob = null;
+      let liveUrl = null;
 
       if (isLiveEnabled) {
-        statusPill.classList.add("show");
-        const preFrames = [...ringBuffer];
-        const postFrames = [];
-
-        await new Promise(resolve => {
-          let count = 0;
-          const postTimer = setInterval(() => {
-            const f = grabFrame(0.65, 0.55);
-            if (f) postFrames.push(f);
-            count++;
-            if (count >= HALF_WINDOW_FRAMES) {
-              clearInterval(postTimer);
-              resolve();
-            }
-          }, 1000 / FPS);
-        });
-
-        latestPhoto = {
-          stillDataUrl: highResStill,
-          frames: [...preFrames, highResStill, ...postFrames],
-          isLive: true
-        };
-        statusPill.classList.remove("show");
-      } else {
-        latestPhoto = {
-          stillDataUrl: highResStill,
-          frames: [],
-          isLive: false
-        };
+        liveBanner.classList.add("show");
+        liveBlob = await captureLiveClipBlob();
+        if (liveBlob && liveBlob.size > 0) {
+          liveUrl = URL.createObjectURL(liveBlob);
+        }
+        liveBanner.classList.remove("show");
       }
 
-      if (highResStill) {
-        thumbImg.src = highResStill;
-        thumbImg.style.display = "block";
+      // Lưu vào thư viện phiên
+      const item = {
+        id: timestamp,
+        stillBlob,
+        stillUrl,
+        liveBlob,
+        liveUrl,
+        isLive: Boolean(liveUrl),
+        mirrored: facingMode === "user"
+      };
+      photos.unshift(item);
+
+      // Cập nhật ảnh thu nhỏ góc dưới trái
+      thumbPlaceholder.style.display = "none";
+      thumbImg.src = stillUrl;
+      thumbImg.style.display = "block";
+      photoCount.textContent = photos.length;
+      photoCount.style.display = "block";
+
+      // Tự động lưu file vào thư mục hoặc tải xuống
+      const saveMsg = await saveBlobToDevice(stillBlob, `IMG_${timestamp}.jpg`);
+      if (liveBlob) {
+        const ext = (recordedMimeType || "").includes("mp4") ? "mp4" : "webm";
+        await saveBlobToDevice(liveBlob, `LIVE_${timestamp}.${ext}`);
       }
+      showToast(`${item.isLive ? "Live Photo" : "Ảnh tĩnh"}: ${saveMsg}`);
+
+      // Khởi động lại bộ đệm vòng cho lần chụp kế tiếp
+      startRollingBufferRecorder();
 
       shutterBtn.classList.remove("capturing");
       isCapturing = false;
     });
 
+    // Đổi Camera trước / sau
+    switchBtn.addEventListener("click", async () => {
+      if (!hasCamera) return;
+      facingMode = facingMode === "environment" ? "user" : "environment";
+      await requestCameraAndMic();
+    });
+
+    // Bật / Tắt chế độ Live
+    liveToggle.addEventListener("click", () => {
+      isLiveEnabled = !isLiveEnabled;
+      liveToggle.classList.toggle("live-active", isLiveEnabled);
+    });
+
+    // Mở thư viện ảnh
     thumbBtn.addEventListener("click", () => {
-      if (!latestPhoto.stillDataUrl) return;
-      viewerImg.src = latestPhoto.stillDataUrl;
-      liveBadge.style.display = latestPhoto.isLive ? "flex" : "none";
-      viewerHint.textContent = latestPhoto.isLive
-        ? "Nhấn và giữ vào ảnh để phát chuyển động Live Photo"
-        : "Ảnh tĩnh (Chế độ Live đang tắt)";
-      viewerModal.classList.add("open");
+      if (photos.length === 0) return;
+      selectedIndex = 0;
+      renderGallery();
+      galleryModal.classList.add("open");
     });
 
-    closeViewer.addEventListener("click", () => {
-      stopLivePlayback();
-      viewerModal.classList.remove("open");
+    closeGalleryBtn.addEventListener("click", () => {
+      stopLivePreview();
+      galleryModal.classList.remove("open");
     });
 
-    downloadBtn.addEventListener("click", () => {
-      if (!latestPhoto.stillDataUrl) return;
-      const a = document.createElement("a");
-      a.href = latestPhoto.stillDataUrl;
-      a.download = `LIVE_PHOTO_${Date.now()}.jpg`;
-      a.click();
-    });
+    function renderGallery() {
+      const current = photos[selectedIndex];
+      if (!current) return;
 
-    let playTimer = null;
+      stopLivePreview();
+      galleryIndexLabel.textContent = `${selectedIndex + 1} / ${photos.length}`;
+      viewerImg.src = current.stillUrl;
+      viewerVideo.src = current.liveUrl || "";
+      viewerVideo.classList.toggle("mirror", current.mirrored);
 
-    function startLivePlayback(e) {
+      liveBadge.style.display = current.isLive ? "flex" : "none";
+      dlLiveBtn.style.display = current.isLive ? "block" : "none";
+      viewerHint.textContent = current.isLive
+        ? "Nhấn và giữ vào ảnh để phát Live Photo (kèm âm thanh)"
+        : "Ảnh tĩnh (Chế độ Live đang tắt khi chụp)";
+
+      // Dải ảnh thu nhỏ
+      photoStrip.innerHTML = "";
+      photos.forEach((p, idx) => {
+        const div = document.createElement("div");
+        div.className = "strip-item" + (idx === selectedIndex ? " active" : "");
+        div.innerHTML = `<img src="${p.stillUrl}" alt="thumb" />`;
+        div.onclick = () => {
+          selectedIndex = idx;
+          renderGallery();
+        };
+        photoStrip.appendChild(div);
+      });
+    }
+
+    // Nhấn giữ để phát Live Photo (Video + Âm thanh thật)
+    function playLivePreview(e) {
       if (e) e.preventDefault();
-      if (!latestPhoto.isLive || latestPhoto.frames.length === 0) return;
+      const current = photos[selectedIndex];
+      if (!current || !current.isLive || !current.liveUrl) return;
 
-      stopLivePlayback();
       viewerStage.classList.add("playing");
-      let idx = 0;
-
-      playTimer = setInterval(() => {
-        viewerImg.src = latestPhoto.frames[idx];
-        idx++;
-        if (idx >= latestPhoto.frames.length) {
-          stopLivePlayback();
-        }
-      }, 1000 / FPS);
+      viewerVideo.currentTime = 0;
+      viewerVideo.muted = false;
+      viewerVideo.play().catch(() => {});
     }
 
-    function stopLivePlayback() {
-      if (playTimer) {
-        clearInterval(playTimer);
-        playTimer = null;
-      }
+    function stopLivePreview() {
       viewerStage.classList.remove("playing");
-      if (latestPhoto.stillDataUrl) {
-        viewerImg.src = latestPhoto.stillDataUrl;
-      }
+      viewerVideo.pause();
+      viewerVideo.currentTime = 0;
     }
 
-    viewerStage.addEventListener("mousedown", startLivePlayback);
-    viewerStage.addEventListener("mouseup", stopLivePlayback);
-    viewerStage.addEventListener("mouseleave", stopLivePlayback);
+    viewerVideo.onended = () => stopLivePreview();
 
-    viewerStage.addEventListener("touchstart", startLivePlayback, { passive: false });
-    viewerStage.addEventListener("touchend", stopLivePlayback);
-    viewerStage.addEventListener("touchcancel", stopLivePlayback);
+    viewerStage.addEventListener("mousedown", playLivePreview);
+    viewerStage.addEventListener("mouseup", stopLivePreview);
+    viewerStage.addEventListener("mouseleave", stopLivePreview);
 
-    checkPermissionStatus();
+    viewerStage.addEventListener("touchstart", playLivePreview, { passive: false });
+    viewerStage.addEventListener("touchend", stopLivePreview);
+    viewerStage.addEventListener("touchcancel", stopLivePreview);
+
+    // Nút tải lại thủ công trong thư viện
+    dlPhotoBtn.addEventListener("click", () => {
+      const current = photos[selectedIndex];
+      if (current) saveBlobToDevice(current.stillBlob, `IMG_${current.id}.jpg`);
+    });
+
+    dlLiveBtn.addEventListener("click", () => {
+      const current = photos[selectedIndex];
+      if (current?.liveBlob) {
+        const ext = (recordedMimeType || "").includes("mp4") ? "mp4" : "webm";
+        saveBlobToDevice(current.liveBlob, `LIVE_${current.id}.${ext}`);
+      }
+    });
+
+    // Điều hướng màn hình quyền
+    grantMediaBtn.addEventListener("click", requestCameraAndMic);
+    grantFolderBtn.addEventListener("click", requestFolderAccess);
+    enterAppBtn.addEventListener("click", () => {
+      if (hasCamera) permScreen.classList.add("hidden");
+    });
+    openPermBtn.addEventListener("click", () => {
+      permScreen.classList.remove("hidden");
+    });
+
+    // Tự động kiểm tra nếu đã cấp quyền sẵn từ trước
+    (async function initPermissions() {
+      if (navigator.permissions?.query) {
+        try {
+          const camPerm = await navigator.permissions.query({ name: "camera" });
+          if (camPerm.state === "granted") {
+            await requestCameraAndMic();
+            permScreen.classList.add("hidden");
+          }
+        } catch {}
+      }
+    })();
   </script>
 </body>
 </html>
