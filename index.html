@@ -10,6 +10,8 @@
       --bg: #000000;
       --panel: #141414;
       --text: #ffffff;
+      --muted: #a1a1aa;
+      --danger: #ff6b6b;
     }
 
     * {
@@ -145,6 +147,98 @@
       transition: none;
     }
 
+    /* Màn hình cấp quyền camera */
+    .permission-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.96);
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 24px;
+      gap: 14px;
+    }
+
+    .permission-overlay.hidden {
+      display: none;
+    }
+
+    .permission-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: rgba(255, 214, 10, 0.14);
+      border: 1px solid rgba(255, 214, 10, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .permission-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .permission-desc {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 320px;
+    }
+
+    .permission-error {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--danger);
+      background: rgba(255, 107, 107, 0.1);
+      border: 1px solid rgba(255, 107, 107, 0.3);
+      padding: 10px 14px;
+      border-radius: 12px;
+      max-width: 330px;
+      display: none;
+    }
+
+    .permission-error.show {
+      display: block;
+    }
+
+    .btn-primary {
+      margin-top: 4px;
+      background: var(--yellow);
+      color: #000;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
     /* Thanh điều khiển dưới cùng */
     .controls {
       padding: 24px 32px 36px;
@@ -211,6 +305,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .controls.disabled {
+      opacity: 0.45;
+      pointer-events: none;
     }
 
     /* Modal xem lại ảnh & Live Photo */
@@ -298,15 +397,6 @@
       font-size: 13px;
       color: #aaa;
     }
-
-    .error-msg {
-      position: absolute;
-      padding: 20px;
-      text-align: center;
-      color: #ff6b6b;
-      font-size: 14px;
-      line-height: 1.5;
-    }
   </style>
 </head>
 <body>
@@ -318,18 +408,28 @@
         <span>LIVE</span>
       </button>
       <div id="statusPill" class="status-pill">LIVE</div>
-      <div style="width: 64px;"></div>
+      <button id="recheckPermBtn" class="btn-secondary" title="Kiểm tra lại quyền camera">Quyền</button>
     </div>
 
     <!-- Khung ngắm -->
     <div class="viewfinder">
       <video id="video" autoplay playsinline muted></video>
       <div id="flashOverlay" class="flash-overlay"></div>
-      <div id="errorMsg" class="error-msg" style="display: none;"></div>
+
+      <!-- Màn hình xin cấp quyền -->
+      <div id="permissionOverlay" class="permission-overlay">
+        <div class="permission-icon">📷</div>
+        <div id="permissionTitle" class="permission-title">Cần quyền truy cập Camera</div>
+        <p id="permissionDesc" class="permission-desc">
+          Bấm nút bên dưới để trình duyệt hiển thị hộp thoại xin quyền Camera cho tính năng chụp ảnh và Live Photo.
+        </p>
+        <div id="permissionError" class="permission-error"></div>
+        <button id="requestPermBtn" class="btn-primary">Cấp quyền Camera</button>
+      </div>
     </div>
 
     <!-- Điều khiển -->
-    <div class="controls">
+    <div id="controls" class="controls disabled">
       <div id="thumbBtn" class="thumb-btn" title="Xem ảnh vừa chụp">
         <img id="thumbImg" alt="Thumbnail" />
       </div>
@@ -372,10 +472,18 @@
 
     const liveToggle = document.getElementById("liveToggle");
     const statusPill = document.getElementById("statusPill");
+    const recheckPermBtn = document.getElementById("recheckPermBtn");
+
+    const permissionOverlay = document.getElementById("permissionOverlay");
+    const permissionTitle = document.getElementById("permissionTitle");
+    const permissionDesc = document.getElementById("permissionDesc");
+    const permissionError = document.getElementById("permissionError");
+    const requestPermBtn = document.getElementById("requestPermBtn");
+
+    const controls = document.getElementById("controls");
     const shutterBtn = document.getElementById("shutterBtn");
     const switchBtn = document.getElementById("switchBtn");
     const flashOverlay = document.getElementById("flashOverlay");
-    const errorMsg = document.getElementById("errorMsg");
 
     const thumbBtn = document.getElementById("thumbBtn");
     const thumbImg = document.getElementById("thumbImg");
@@ -389,54 +497,131 @@
     const viewerHint = document.getElementById("viewerHint");
 
     let isLiveEnabled = true;
-    let facingMode = "environment"; // 'user' hoặc 'environment'
+    let facingMode = "environment";
     let currentStream = null;
+    let isCameraReady = false;
     let isCapturing = false;
 
-    // Cấu hình bộ đệm Live Photo (15 FPS x 1.5 giây = 22 khung hình trước & sau)
     const FPS = 15;
     const HALF_WINDOW_FRAMES = 22;
     let ringBuffer = [];
     let bufferInterval = null;
 
-    // Dữ liệu ảnh vừa chụp
     let latestPhoto = {
       stillDataUrl: null,
       frames: [],
       isLive: false
     };
 
-    // Khởi động Camera
-    async function startCamera() {
+    function setCameraReadyState(ready) {
+      isCameraReady = ready;
+      controls.classList.toggle("disabled", !ready);
+      permissionOverlay.classList.toggle("hidden", ready);
+    }
+
+    function showPermissionError(message) {
+      permissionError.innerHTML = message;
+      permissionError.classList.add("show");
+    }
+
+    function clearPermissionError() {
+      permissionError.textContent = "";
+      permissionError.classList.remove("show");
+    }
+
+    function formatCameraError(err) {
+      if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+        return "Trang đang mở qua kết nối không an toàn (HTTP hoặc file://). Hãy chạy qua <b>HTTPS</b> hoặc <b>localhost</b>.";
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return "Trình duyệt này không hỗ trợ API Camera (<code>getUserMedia</code>).";
+      }
+
+      switch (err?.name) {
+        case "NotAllowedError":
+        case "PermissionDeniedError":
+          return "Quyền Camera đang bị từ chối. Hãy bấm biểu tượng ổ khóa / cài đặt trang trên thanh địa chỉ trình duyệt để bật lại <b>Camera</b> rồi bấm thử lại.";
+        case "NotFoundError":
+        case "DevicesNotFoundError":
+          return "Không tìm thấy thiết bị Camera nào trên máy.";
+        case "NotReadableError":
+        case "TrackStartError":
+          return "Camera đang được ứng dụng khác sử dụng hoặc gặp lỗi phần cứng. Hãy đóng app khác rồi thử lại.";
+        case "OverconstrainedError":
+          return "Camera không hỗ trợ cấu hình độ phân giải hiện tại.";
+        default:
+          return "Không thể mở Camera (" + (err?.name || "Lỗi không xác định") + ").";
+      }
+    }
+
+    // Xin quyền & khởi động Camera
+    async function requestAndStartCamera() {
+      clearPermissionError();
+      requestPermBtn.disabled = true;
+      requestPermBtn.textContent = "Đang xin quyền...";
+
       if (currentStream) {
         currentStream.getTracks().forEach(track => track.stop());
+        currentStream = null;
       }
 
       try {
-        currentStream = await navigator.mediaDevices.getUserMedia({
+        if (!navigator.mediaDevices?.getUserMedia) {
+          throw new Error("Unsupported");
+        }
+
+        const stream = await navigator.mediaDevices.getUserMedia({
           video: {
-            facingMode: facingMode,
+            facingMode: { ideal: facingMode },
             width: { ideal: 1280 },
             height: { ideal: 720 }
           },
           audio: false
         });
 
-        video.srcObject = currentStream;
+        currentStream = stream;
+        video.srcObject = stream;
         video.classList.toggle("mirror", facingMode === "user");
-        errorMsg.style.display = "none";
 
-        video.onloadedmetadata = () => {
-          startRollingBuffer();
-        };
+        await video.play().catch(() => {});
+        setCameraReadyState(true);
+        startRollingBuffer();
       } catch (err) {
-        errorMsg.style.display = "block";
-        errorMsg.innerHTML =
-          "Không thể truy cập camera.<br>Vui lòng cấp quyền Camera hoặc chạy trang web qua <b>HTTPS / localhost</b>.";
+        setCameraReadyState(false);
+        permissionTitle.textContent = "Chưa thể mở Camera";
+        showPermissionError(formatCameraError(err));
+      } finally {
+        requestPermBtn.disabled = false;
+        requestPermBtn.textContent = "Cấp quyền Camera";
       }
     }
 
-    // Chụp 1 khung hình hiện tại từ video sang DataURL
+    // Kiểm tra trạng thái quyền hiện tại nếu trình duyệt hỗ trợ
+    async function checkPermissionStatus() {
+      if (!navigator.permissions?.query) return;
+      try {
+        const status = await navigator.permissions.query({ name: "camera" });
+        if (status.state === "granted") {
+          await requestAndStartCamera();
+        } else if (status.state === "denied") {
+          setCameraReadyState(false);
+          permissionTitle.textContent = "Camera đã bị chặn quyền";
+          showPermissionError(
+            "Trình duyệt đang chặn Camera cho trang này. Hãy mở cài đặt quyền của trang web trên thanh địa chỉ, chọn <b>Cho phép</b> Camera rồi bấm <b>Cấp quyền Camera</b>."
+          );
+        }
+
+        status.onchange = () => {
+          if (status.state === "granted" && !isCameraReady) {
+            requestAndStartCamera();
+          }
+        };
+      } catch {
+        // Một số trình duyệt không hỗ trợ query 'camera', giữ màn hình bấm cấp quyền thủ công
+      }
+    }
+
     function grabFrame(quality = 0.72, scale = 0.6) {
       if (!video.videoWidth) return null;
       canvas.width = Math.round(video.videoWidth * scale);
@@ -453,13 +638,12 @@
       return canvas.toDataURL("image/jpeg", quality);
     }
 
-    // Bộ đệm ghi ngầm 1.5 giây trước khi bấm chụp
     function startRollingBuffer() {
       if (bufferInterval) clearInterval(bufferInterval);
       ringBuffer = [];
 
       bufferInterval = setInterval(() => {
-        if (!isLiveEnabled || isCapturing || video.readyState < 2) return;
+        if (!isCameraReady || !isLiveEnabled || isCapturing || video.readyState < 2) return;
         const frame = grabFrame(0.65, 0.55);
         if (frame) {
           ringBuffer.push(frame);
@@ -470,7 +654,16 @@
       }, 1000 / FPS);
     }
 
-    // Bật / Tắt chế độ Live
+    requestPermBtn.addEventListener("click", requestAndStartCamera);
+
+    recheckPermBtn.addEventListener("click", () => {
+      setCameraReadyState(false);
+      permissionTitle.textContent = "Quản lý quyền Camera";
+      permissionDesc.textContent =
+        "Bấm nút bên dưới để yêu cầu hoặc kiểm tra lại quyền truy cập Camera.";
+      clearPermissionError();
+    });
+
     liveToggle.addEventListener("click", () => {
       isLiveEnabled = !isLiveEnabled;
       liveToggle.classList.toggle("active", isLiveEnabled);
@@ -479,23 +672,20 @@
       }
     });
 
-    // Đổi Camera trước / sau
-    switchBtn.addEventListener("click", () => {
+    switchBtn.addEventListener("click", async () => {
+      if (!isCameraReady) return;
       facingMode = facingMode === "environment" ? "user" : "environment";
-      startCamera();
+      await requestAndStartCamera();
     });
 
-    // Chụp ảnh + Ghi Live Photo
     shutterBtn.addEventListener("click", async () => {
-      if (isCapturing || !currentStream) return;
+      if (!isCameraReady || isCapturing || !currentStream) return;
       isCapturing = true;
       shutterBtn.classList.add("capturing");
 
-      // Hiệu ứng nháy màn hình
       flashOverlay.classList.add("flash");
       setTimeout(() => flashOverlay.classList.remove("flash"), 120);
 
-      // Lưu ảnh tĩnh chất lượng cao ngay tại thời điểm bấm nút
       const highResStill = grabFrame(0.95, 1.0);
 
       if (isLiveEnabled) {
@@ -503,7 +693,6 @@
         const preFrames = [...ringBuffer];
         const postFrames = [];
 
-        // Tiếp tục thu thập thêm 1.5 giây sau khi bấm chụp
         await new Promise(resolve => {
           let count = 0;
           const postTimer = setInterval(() => {
@@ -531,7 +720,6 @@
         };
       }
 
-      // Cập nhật ảnh thu nhỏ góc trái
       if (highResStill) {
         thumbImg.src = highResStill;
         thumbImg.style.display = "block";
@@ -541,7 +729,6 @@
       isCapturing = false;
     });
 
-    // Mở trình xem lại ảnh
     thumbBtn.addEventListener("click", () => {
       if (!latestPhoto.stillDataUrl) return;
       viewerImg.src = latestPhoto.stillDataUrl;
@@ -557,7 +744,6 @@
       viewerModal.classList.remove("open");
     });
 
-    // Tải ảnh tĩnh về máy
     downloadBtn.addEventListener("click", () => {
       if (!latestPhoto.stillDataUrl) return;
       const a = document.createElement("a");
@@ -566,7 +752,6 @@
       a.click();
     });
 
-    // Phát chuyển động Live Photo khi nhấn giữ
     let playTimer = null;
 
     function startLivePlayback(e) {
@@ -597,7 +782,6 @@
       }
     }
 
-    // Hỗ trợ cả chuột (PC) và cảm ứng (Điện thoại)
     viewerStage.addEventListener("mousedown", startLivePlayback);
     viewerStage.addEventListener("mouseup", stopLivePlayback);
     viewerStage.addEventListener("mouseleave", stopLivePlayback);
@@ -606,8 +790,7 @@
     viewerStage.addEventListener("touchend", stopLivePlayback);
     viewerStage.addEventListener("touchcancel", stopLivePlayback);
 
-    // Khởi chạy
-    startCamera();
+    checkPermissionStatus();
   </script>
 </body>
 </html>
