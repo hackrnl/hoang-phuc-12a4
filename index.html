@@ -1,1430 +1,1690 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Pro Live Camera</title>
-  <style>
-    :root {
-      --yellow: #ffd60a;
-      --green: #30d158;
-      --red: #ff453a;
-      --bg: #000000;
-      --surface: #121214;
-      --card: #18181b;
-      --border: rgba(255, 255, 255, 0.13);
-      --text: #ffffff;
-      --muted: #98989f;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background: #070709;
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      height: 100dvh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 460px;
-      height: 100dvh;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .ico {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      flex-shrink: 0;
-    }
-
-    .ico-lg {
-      width: 22px;
-      height: 22px;
-    }
-
-    /* Thanh trên */
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      z-index: 10;
-      gap: 8px;
-    }
-
-    .pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid var(--border);
-      color: #e4e4e7;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .pill-btn.live-active {
-      color: var(--yellow);
-      border-color: rgba(255, 214, 10, 0.55);
-      background: rgba(255, 214, 10, 0.14);
-    }
-
-    .live-ring {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 1.5px dashed currentColor;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .live-ring::after {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .live-banner {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.7px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--yellow);
-      color: #000;
-      opacity: 0;
-      transform: translateY(-4px);
-      transition: all 0.2s ease;
-    }
-
-    .live-banner.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Khung ngắm */
-    .viewfinder {
-      position: relative;
-      flex: 1;
-      margin: 0 10px;
-      border-radius: 24px;
-      overflow: hidden;
-      background: #101012;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      touch-action: none;
-    }
-
-    video#previewVideo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform-origin: center center;
-      transition: transform 0.08s ease-out;
-    }
-
-    .zoom-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--yellow);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      pointer-events: none;
-      z-index: 6;
-    }
-
-    .flash-overlay {
-      position: absolute;
-      inset: 0;
-      background: #fff;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.16s ease-out;
-      z-index: 8;
-    }
-
-    .flash-overlay.flash {
-      opacity: 0.92;
-      transition: none;
-    }
-
-    .save-toast {
-      position: absolute;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%) translateY(10px);
-      background: rgba(24, 24, 27, 0.9);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-      z-index: 12;
-    }
-
-    .save-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Thanh điều khiển Zoom */
-    .zoom-bar {
-      padding: 10px 18px 2px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .zoom-presets {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .zoom-chip {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.08);
-      color: #d4d4d8;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .zoom-chip.active {
-      background: rgba(255, 214, 10, 0.18);
-      border-color: var(--yellow);
-      color: var(--yellow);
-    }
-
-    .zoom-slider-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    input[type="range"].zoom-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      flex: 1;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.2);
-      outline: none;
-    }
-
-    input[type="range"].zoom-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--yellow);
-      border: 2px solid #000;
-      cursor: pointer;
-    }
-
-    /* Thanh chụp ảnh */
-    .controls {
-      padding: 14px 28px 30px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .thumb-btn {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: var(--card);
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-      overflow: hidden;
-      cursor: pointer;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-    }
-
-    .thumb-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-
-    .photo-count {
-      position: absolute;
-      bottom: 2px;
-      right: 4px;
-      background: rgba(0, 0, 0, 0.75);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 6px;
-      display: none;
-    }
-
-    .shutter-btn {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      border: 3.5px solid #fff;
-      background: transparent;
-      padding: 4px;
-      cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-
-    .shutter-btn:active {
-      transform: scale(0.92);
-    }
-
-    .shutter-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #fff;
-      transition: background 0.2s, transform 0.2s;
-    }
-
-    .shutter-btn.capturing .shutter-inner {
-      background: var(--yellow);
-      transform: scale(0.84);
-    }
-
-    .switch-btn {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid var(--border);
-      color: #fff;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Màn hình cấp quyền */
-    .perm-screen {
-      position: absolute;
-      inset: 0;
-      background: #0b0b0d;
-      z-index: 25;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 24px 20px;
-      overflow-y: auto;
-    }
-
-    .perm-screen.hidden {
-      display: none;
-    }
-
-    .perm-header {
-      text-align: center;
-      margin-top: 6px;
-    }
-
-    .perm-header h2 {
-      font-size: 19px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .perm-header p {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .perm-list {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      margin: 16px 0;
-    }
-
-    .perm-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .perm-info {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .perm-icon-box {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #f4f4f5;
-      flex-shrink: 0;
-    }
-
-    .perm-text h4 {
-      font-size: 13.5px;
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-
-    .perm-text p {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    .perm-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-      background: rgba(255, 255, 255, 0.09);
-      color: var(--muted);
-    }
-
-    .perm-badge.granted {
-      background: rgba(48, 209, 88, 0.16);
-      color: var(--green);
-    }
-
-    .perm-badge.denied {
-      background: rgba(255, 69, 58, 0.16);
-      color: var(--red);
-    }
-
-    .perm-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .btn-main {
-      width: 100%;
-      padding: 13px;
-      border-radius: 14px;
-      border: none;
-      background: var(--yellow);
-      color: #000;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-main:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-sub {
-      width: 100%;
-      padding: 11px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-    }
-
-    .btn-enter {
-      width: 100%;
-      padding: 13px;
-      border-radius: 14px;
-      border: none;
-      background: var(--green);
-      color: #000;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: none;
-    }
-
-    .btn-enter.ready {
-      display: block;
-    }
-
-    .error-box {
-      font-size: 12px;
-      line-height: 1.45;
-      color: var(--red);
-      background: rgba(255, 69, 58, 0.1);
-      border: 1px solid rgba(255, 69, 58, 0.3);
-      padding: 10px 12px;
-      border-radius: 12px;
-      display: none;
-    }
-
-    .error-box.show {
-      display: block;
-    }
-
-    /* Thư viện & Trình xem Live Photo */
-    .gallery-modal {
-      position: absolute;
-      inset: 0;
-      background: #000;
-      z-index: 35;
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .gallery-modal.open {
-      display: flex;
-    }
-
-    .gallery-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-    }
-
-    .viewer-stage {
-      position: relative;
-      flex: 1;
-      margin: 0 12px;
-      border-radius: 20px;
-      overflow: hidden;
-      background: #101012;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      touch-action: none;
-    }
-
-    .viewer-stage img,
-    .viewer-stage video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .viewer-stage video {
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.15s ease, transform 0.35s ease;
-    }
-
-    .viewer-stage.playing video {
-      opacity: 1;
-      transform: scale(1.03);
-    }
-
-    .live-badge {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      z-index: 5;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      padding: 5px 10px;
-      border-radius: 14px;
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .viewer-stage.playing .live-badge {
-      background: var(--yellow);
-      color: #000;
-    }
-
-    .gallery-footer {
-      padding: 12px 14px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .hint-text {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .strip-item {
-      width: 54px;
-      height: 54px;
-      border-radius: 10px;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: 2px solid transparent;
-      cursor: pointer;
-    }
-
-    .strip-item.active {
-      border-color: var(--yellow);
-    }
-
-    .strip-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .download-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .download-row button {
-      flex: 1;
-      padding: 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>KHOXIU CLUB 🎰 — Sảnh Tài Xỉu & PG Nổ Hũ Tiền Ảo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-casino: #080510;
+    --bg-radial: radial-gradient(circle at 50% 0%, #2a0d2e 0%, #12081c 45%, #06040a 100%);
+    --gold-1: #fff3b0;
+    --gold-2: #f5c518;
+    --gold-3: #b45309;
+    --gold-grad: linear-gradient(180deg, #fff3b0 0%, #f5c518 50%, #d97706 100%);
+    --panel-dark: rgba(18, 12, 30, 0.92);
+    --panel-border: rgba(245, 197, 24, 0.45);
+    --tai-red: #ef4444;
+    --tai-bg: radial-gradient(circle at 50% 25%, rgba(220, 38, 38, 0.42), rgba(69, 10, 10, 0.85));
+    --xiu-cyan: #06b6d4;
+    --xiu-bg: radial-gradient(circle at 50% 25%, rgba(6, 182, 212, 0.38), rgba(8, 51, 68, 0.85));
+    --text-main: #f8fafc;
+    --text-muted: #a1a1aa;
+  }
+
+  * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    padding: 0 0 28px 0;
+    background-color: var(--bg-casino);
+    background-image: var(--bg-radial);
+    background-attachment: fixed;
+    color: var(--text-main);
+    font-family: "Be Vietnam Pro", sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Lưới ánh sáng nền sòng bài */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(245, 197, 24, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245, 197, 24, 0.03) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== TOP BAR HUD NHƯ GAME ===== */
+  .game-hud-top {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    background: linear-gradient(180deg, rgba(24, 14, 40, 0.97) 0%, rgba(12, 7, 22, 0.96) 100%);
+    border-bottom: 2px solid var(--gold-3);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+    padding: 8px 14px;
+  }
+
+  .hud-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .brand-game-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: "Chakra Petch", sans-serif;
+    font-weight: 700;
+    font-size: clamp(20px, 4.5vw, 26px);
+    letter-spacing: 1px;
+    background-image: var(--gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 6px rgba(245, 197, 24, 0.35));
+  }
+
+  .hud-player-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .hud-avatar-frame {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f5c518, #92400e);
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 12px rgba(245, 197, 24, 0.45);
+  }
+
+  .hud-avatar-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    background: #140c24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .hud-vip-tag {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    background: linear-gradient(90deg, #dc2626, #f59e0b);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid #fef08a;
+  }
+
+  /* Ví tiền xu giống game */
+  .hud-wallet {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.65);
+    border: 1.5px solid var(--gold-2);
+    border-radius: 999px;
+    padding: 4px 6px 4px 12px;
+    box-shadow: inset 0 0 10px rgba(245, 197, 24, 0.2);
+  }
+
+  .hud-coin-val {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    font-size: 14px;
+    color: #fde047;
+  }
+
+  .btn-plus-coin {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(180deg, #4ade80, #16a34a);
+    color: #052e16;
+    font-weight: 900;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(22, 163, 74, 0.6);
+  }
+
+  .btn-hud-icon {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(245, 197, 24, 0.35);
+    color: #fde047;
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .btn-hud-icon:hover { background: rgba(245, 197, 24, 0.18); }
+
+  /* ===== THANH CHẠY THÔNG BÁO NỔ HŨ (MARQUEE) ===== */
+  .ticker-bar {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 8px auto 0 auto;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(25, 14, 42, 0.85);
+    border: 1px solid rgba(245, 197, 24, 0.3);
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 12px;
+    color: #fde047;
+  }
+
+  .ticker-track {
+    display: inline-block;
+    padding-left: 100%;
+    animation: chayChuGame 22s linear infinite;
+  }
+
+  @keyframes chayChuGame {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ===== SẢNH CHÍNH & TABS CHUYỂN GAME ===== */
+  .lobby-container {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 12px 0 12px;
+  }
+
+  .game-tabs-bar {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .tab-game-btn {
+    padding: 9px 18px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(245, 197, 24, 0.35);
+    background: rgba(20, 13, 34, 0.85);
+    color: #d4d4d8;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .tab-game-btn.active {
+    background: var(--gold-grad);
+    color: #1c1004;
+    border-color: #fff3b0;
+    box-shadow: 0 0 18px rgba(245, 197, 24, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .sanh-hai-game {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+
+  /* ===== BÀN GAME TÀI XỈU SÒNG BÀI ===== */
+  .casino-table-card {
+    position: relative;
+    background: radial-gradient(ellipse at 50% 15%, #2b133d 0%, #13091f 75%);
+    border: 2.5px solid var(--gold-2);
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.8),
+      inset 0 0 24px rgba(245, 197, 24, 0.15);
+  }
+
+  .table-header-badge {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .table-title {
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    background-image: var(--gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .phien-badge {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(245, 197, 24, 0.35);
+    color: #fde047;
+  }
+
+  /* Khu vực TÀI - ĐĨA XÚC XẮC - XỈU */
+  .tx-arena {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 10px;
+    align-items: center;
+    margin: 8px 0 12px 0;
+  }
+
+  .cua-bet-box {
+    position: relative;
+    border-radius: 16px;
+    padding: 14px 8px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  }
+
+  .cua-bet-box.tai { background: var(--tai-bg); }
+  .cua-bet-box.xiu { background: var(--xiu-bg); }
+
+  .cua-bet-box.selected.tai {
+    border-color: #fca5a5;
+    box-shadow: 0 0 22px rgba(239, 68, 68, 0.65), inset 0 0 14px rgba(254, 202, 202, 0.35);
+    transform: scale(1.03);
+  }
+
+  .cua-bet-box.selected.xiu {
+    border-color: #67e8f9;
+    box-shadow: 0 0 22px rgba(6, 182, 212, 0.65), inset 0 0 14px rgba(165, 243, 252, 0.35);
+    transform: scale(1.03);
+  }
+
+  .cua-bet-box.winner-glow {
+    animation: thangNhaySang 0.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes thangNhaySang {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.45); transform: scale(1.05); }
+  }
+
+  .cua-name {
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  .cua-bet-box.tai .cua-name { color: #fecaca; text-shadow: 0 0 12px #ef4444; }
+  .cua-bet-box.xiu .cua-name { color: #cffafe; text-shadow: 0 0 12px #06b6d4; }
+
+  .cua-range {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.78);
+    margin-top: 2px;
+  }
+
+  .cua-my-bet {
+    margin-top: 8px;
+    padding: 3px 6px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.55);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    color: #fde047;
+    font-weight: 800;
+  }
+
+  /* Đĩa & Bát Úp 3D */
+  .dia-xuc-xac-wrap {
+    position: relative;
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #3f3f46, #18181b 72%, #09090b);
+    border: 4px solid var(--gold-2);
+    box-shadow:
+      0 10px 24px rgba(0, 0, 0, 0.85),
+      inset 0 0 16px rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dia-xuc-xac-wrap.rung-dia {
+    animation: rungDiaManh 0.12s infinite alternate;
+  }
+
+  @keyframes rungDiaManh {
+    0% { transform: translate(-4px, -3px) rotate(-6deg); }
+    100% { transform: translate(4px, 3px) rotate(6deg); }
+  }
+
+  .ba-vien-xi-ngau {
+    position: relative;
+    width: 84px;
+    height: 84px;
+  }
+
+  .xi-ngau-3d {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #ffffff, #e4e4e7);
+    border: 1.5px solid #a1a1aa;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.65);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 4px;
+    gap: 2px;
+  }
+
+  .xi-ngau-3d:nth-child(1) { top: 4px; left: 25px; transform: rotate(-8deg); }
+  .xi-ngau-3d:nth-child(2) { bottom: 6px; left: 6px; transform: rotate(12deg); }
+  .xi-ngau-3d:nth-child(3) { bottom: 6px; right: 6px; transform: rotate(-14deg); }
+
+  .pip-dot {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  .pip-dot.on { background: #18181b; }
+  .pip-dot.red { background: #dc2626; }
+
+  /* Nắp Bát Nặn */
+  .bat-up-nan {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f59e0b, #92400e 65%, #451a03);
+    border: 3px solid #fef08a;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fffbeb;
+    font-weight: 900;
+    font-size: 11px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.35s ease, opacity 0.3s ease;
+    z-index: 5;
+  }
+
+  .bat-up-nan.mo-bat {
+    transform: translate(55px, -65px) rotate(22deg) scale(0.85);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Soi cầu (Lịch sử chấm tròn như Sunwin) */
+  .soi-cau-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 10px;
+  }
+
+  .soi-cau-dots {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    overflow-x: auto;
+  }
+
+  .cau-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cau-dot.T { background: #dc2626; color: #fff; border: 1px solid #fca5a5; }
+  .cau-dot.X { background: #0891b2; color: #fff; border: 1px solid #67e8f9; }
+  .cau-dot.B { background: #eab308; color: #18181b; border: 1px solid #fef08a; }
+
+  /* Khay Chip Casino tròn */
+  .casino-chips-tray {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+  }
+
+  .poker-chip {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px dashed #ffffff;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.65), inset 0 0 8px rgba(0, 0, 0, 0.45);
+    transition: transform 0.12s ease;
+  }
+
+  .poker-chip:active { transform: scale(0.92); }
+  .chip-1k { background: #2563eb; }
+  .chip-5k { background: #16a34a; }
+  .chip-10k { background: #d97706; }
+  .chip-50k { background: #dc2626; }
+  .chip-100k { background: #7c3aed; }
+  .chip-all { background: linear-gradient(135deg, #f5c518, #b45309); color: #1c1004; border-color: #fef08a; }
+
+  .bet-control-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .input-bet-game {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--gold-2);
+    background: rgba(0, 0, 0, 0.65);
+    color: #fde047;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 15px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .btn-action-3d {
+    padding: 11px 18px;
+    border-radius: 12px;
+    border: 1.5px solid #fef08a;
+    background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
+    color: #ffffff;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #450a0a, 0 8px 18px rgba(220, 38, 38, 0.45);
+    transition: transform 0.1s ease;
+  }
+
+  .btn-action-3d:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #450a0a;
+  }
+
+  .btn-action-3d:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ===== MÁY SLOT PG SOFT (NỔ HŨ) ===== */
+  .pg-machine-card {
+    position: relative;
+    background: radial-gradient(ellipse at 50% 10%, #3b0764 0%, #160726 78%);
+    border: 2.5px solid #e879f9;
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.8),
+      inset 0 0 26px rgba(217, 70, 239, 0.22);
+  }
+
+  .pg-jackpot-board {
+    background: linear-gradient(180deg, #4c0519 0%, #881337 50%, #4c0519 100%);
+    border: 2px solid #fde047;
+    border-radius: 14px;
+    padding: 8px 12px;
+    text-align: center;
+    margin-bottom: 12px;
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.35);
+  }
+
+  .pg-jp-label {
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #fef08a;
+  }
+
+  .pg-jp-value {
+    font-family: "JetBrains Mono", monospace;
+    font-size: clamp(20px, 5vw, 26px);
+    font-weight: 800;
+    background-image: var(--gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .pg-reels-cabinet {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 12px;
+    border-radius: 16px;
+    background: #090312;
+    border: 2.5px solid #f5c518;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.95);
+    margin-bottom: 10px;
+  }
+
+  /* Đường Payline giữa */
+  .pg-reels-cabinet::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 50%;
+    height: 2px;
+    background: rgba(250, 204, 21, 0.35);
+    pointer-events: none;
+  }
+
+  .pg-cell {
+    height: 66px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #271242 0%, #170929 100%);
+    border: 1px solid rgba(232, 121, 249, 0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    position: relative;
+  }
+
+  .pg-cell.mid-row {
+    border-color: rgba(250, 204, 21, 0.55);
+    background: linear-gradient(180deg, #3b1763 0%, #220b3d 100%);
+  }
+
+  .pg-cell.win-cell {
+    border: 2px solid #fde047;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.85);
+    animation: thangNhaySang 0.35s infinite alternate;
+  }
+
+  .pg-cell.spinning {
+    animation: slotBlur 0.1s infinite;
+  }
+
+  @keyframes slotBlur {
+    0% { transform: translateY(-4px); filter: blur(1px); }
+    100% { transform: translateY(4px); filter: blur(1px); }
+  }
+
+  .pg-cell span.sym-tag {
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #e9d5ff;
+    margin-top: 1px;
+  }
+
+  .btn-spin-pg {
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: 2px solid #fef08a;
+    background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+    color: #ffffff;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #052e16, 0 8px 20px rgba(34, 197, 94, 0.45);
+    margin-top: 8px;
+  }
+
+  .btn-spin-pg:active { transform: translateY(3px); box-shadow: 0 2px 0 #052e16; }
+  .btn-spin-pg:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .status-banner-game {
+    text-align: center;
+    min-height: 26px;
+    font-weight: 800;
+    font-size: 13.5px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fde047;
+  }
+
+  /* ===== BẢNG LỊCH SỬ / MENU / ĐĂNG NHẬP ===== */
+  .auth-portal-card {
+    position: relative;
+    z-index: 10;
+    max-width: 460px;
+    margin: 28px auto;
+    padding: 24px;
+    border-radius: 20px;
+    background: radial-gradient(circle at 50% 0%, #2b1342, #12091f 80%);
+    border: 2px solid var(--gold-2);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+  }
+
+  .auth-portal-card h2 {
+    margin: 0 0 14px 0;
+    text-align: center;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 24px;
+    background-image: var(--gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-lobby-entry {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    border: 1.5px solid #fef08a;
+    background: var(--gold-grad);
+    color: #1c1004;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-lobby-entry.secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fde047;
+    border-color: rgba(245, 197, 24, 0.45);
+  }
+
+  .form-field-game {
+    width: 100%;
+    padding: 10px 12px;
+    margin: 6px 0 12px 0;
+    border-radius: 10px;
+    border: 1px solid rgba(245, 197, 24, 0.4);
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+  }
+
+  .modal-panel-game {
+    position: relative;
+    z-index: 10;
+    max-width: 820px;
+    margin: 14px auto;
+    padding: 18px;
+    border-radius: 18px;
+    background: var(--panel-dark);
+    border: 1.5px solid var(--panel-border);
+  }
+
+  .modal-panel-game h3 {
+    margin: 0 0 12px 0;
+    font-family: "Chakra Petch", sans-serif;
+    color: #fde047;
+  }
+
+  .history-row-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    margin-bottom: 6px;
+    font-size: 12.5px;
+  }
+
+  .dropdown-menu-game {
+    position: absolute;
+    right: 12px;
+    top: 56px;
+    min-width: 220px;
+    background: #180e29;
+    border: 1.5px solid var(--gold-2);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85);
+    z-index: 600;
+  }
+
+  .dropdown-menu-game button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #f4f4f5;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .dropdown-menu-game button:hover {
+    background: rgba(245, 197, 24, 0.15);
+    color: #fde047;
+  }
+
+  .toast-khung {
+    position: fixed;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-14px);
+    background: rgba(20, 11, 36, 0.96);
+    border: 1.5px solid var(--gold-2);
+    color: #fde047;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 999;
+  }
+
+  .toast-khung.hien { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast-khung.toast-ok { border-color: #4ade80; color: #4ade80; }
+  .toast-khung.toast-err { border-color: #f87171; color: #fca5a5; }
+
+  .bang-gs-game { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .bang-gs-game th, .bang-gs-game td { border: 1px solid rgba(255, 255, 255, 0.1); padding: 8px; text-align: left; }
+  .bang-gs-game th { color: #fde047; }
+
+  footer.chan-trang-game {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 24px;
+    padding: 0 12px;
+  }
+</style>
 </head>
 <body>
-  <div class="app">
-    <!-- Màn hình cấp quyền -->
-    <div id="permScreen" class="perm-screen">
-      <div class="perm-header">
-        <h2>Cấp quyền ứng dụng</h2>
-        <p>Cho phép truy cập Camera, Micro và thư mục lưu trữ để chụp ảnh tĩnh cùng 3 giây Live Photo có âm thanh.</p>
+
+<div id="toast-thong-bao" class="toast-khung"></div>
+
+<!-- TOP HUD -->
+<header class="game-hud-top">
+  <div class="hud-inner">
+    <button type="button" class="brand-game-logo" onclick="veSanhChinh()">
+      <span>🎰 KHOXIU CLUB</span>
+    </button>
+
+    <div id="hud-tai-khoan" class="hud-player-box" style="display: none;">
+      <div class="hud-avatar-frame">
+        <div id="hud-avatar-icon" class="hud-avatar-inner">😎</div>
+        <span id="hud-vip-badge" class="hud-vip-tag" style="display: none;">VIP</span>
       </div>
 
-      <div class="perm-list">
-        <div class="perm-card">
-          <div class="perm-info">
-            <div class="perm-icon-box">
-              <svg class="ico ico-lg" viewBox="0 0 24 24">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                <circle cx="12" cy="13" r="4"></circle>
-              </svg>
-            </div>
-            <div class="perm-text">
-              <h4>Camera</h4>
-              <p>Ngắm chụp ảnh độ phân giải cao và ghi chuyển động.</p>
-            </div>
-          </div>
-          <span id="camBadge" class="perm-badge">Chưa cấp</span>
-        </div>
-
-        <div class="perm-card">
-          <div class="perm-info">
-            <div class="perm-icon-box">
-              <svg class="ico ico-lg" viewBox="0 0 24 24">
-                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                <line x1="12" y1="19" x2="12" y2="23"></line>
-                <line x1="8" y1="23" x2="16" y2="23"></line>
-              </svg>
-            </div>
-            <div class="perm-text">
-              <h4>Micro</h4>
-              <p>Thu âm thanh đi kèm đoạn chuyển động Live Photo.</p>
-            </div>
-          </div>
-          <span id="micBadge" class="perm-badge">Chưa cấp</span>
-        </div>
-
-        <div class="perm-card">
-          <div class="perm-info">
-            <div class="perm-icon-box">
-              <svg class="ico ico-lg" viewBox="0 0 24 24">
-                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-              </svg>
-            </div>
-            <div class="perm-text">
-              <h4>Lưu tệp</h4>
-              <p id="folderDesc">Lưu ảnh (.jpg) và clip Live về thiết bị.</p>
-            </div>
-          </div>
-          <span id="fileBadge" class="perm-badge">Downloads</span>
-        </div>
+      <div>
+        <div id="hud-username" style="font-size:12.5px;font-weight:800;color:#fff;"></div>
+        <div style="font-size:10.5px;color:#a1a1aa;" id="hud-rank-label">Lv.1 Tân Thủ</div>
       </div>
 
-      <div id="permError" class="error-box"></div>
-
-      <div class="perm-actions">
-        <button id="grantMediaBtn" class="btn-main">Cấp quyền Camera & Micro</button>
-        <button id="grantFolderBtn" class="btn-sub">
-          <svg class="ico" viewBox="0 0 24 24">
-            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-          </svg>
-          <span>Chọn thư mục lưu (tùy chọn)</span>
-        </button>
-        <button id="enterAppBtn" class="btn-enter">Vào máy ảnh</button>
-      </div>
-    </div>
-
-    <!-- Thanh trên màn hình chụp -->
-    <div class="top-bar">
-      <button id="liveToggle" class="pill-btn live-active" title="Bật/Tắt Live Photo">
-        <span class="live-ring"></span>
-        <span>LIVE</span>
-      </button>
-
-      <div id="liveBanner" class="live-banner">ĐANG GHI LIVE</div>
-
-      <button id="openPermBtn" class="pill-btn" title="Cài đặt quyền">
-        <svg class="ico" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-        <span>Quyền</span>
-      </button>
-    </div>
-
-    <!-- Khung ngắm -->
-    <div id="viewfinder" class="viewfinder">
-      <video id="previewVideo" autoplay playsinline muted></video>
-      <div id="zoomBadge" class="zoom-badge">1.0x</div>
-      <div id="flashOverlay" class="flash-overlay"></div>
-      <div id="saveToast" class="save-toast">Đã lưu ảnh</div>
-    </div>
-
-    <!-- Thanh Zoom -->
-    <div class="zoom-bar">
-      <div class="zoom-presets">
-        <button class="zoom-chip active" data-zoom="1">1x</button>
-        <button class="zoom-chip" data-zoom="1.5">1.5x</button>
-        <button class="zoom-chip" data-zoom="2">2x</button>
-        <button class="zoom-chip" data-zoom="3">3x</button>
-      </div>
-      <div class="zoom-slider-row">
-        <span>1.0x</span>
-        <input id="zoomSlider" class="zoom-slider" type="range" min="1" max="5" step="0.1" value="1" />
-        <span id="zoomMaxLabel">5.0x</span>
-      </div>
-    </div>
-
-    <!-- Thanh nút chụp -->
-    <div class="controls">
-      <button id="thumbBtn" class="thumb-btn" type="button" title="Thư viện ảnh">
-        <span id="thumbPlaceholder">
-          <svg class="ico ico-lg" viewBox="0 0 24 24">
-            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-            <circle cx="8.5" cy="8.5" r="1.5"></circle>
-            <polyline points="21 15 16 10 5 21"></polyline>
-          </svg>
-        </span>
-        <img id="thumbImg" alt="Ảnh mới nhất" />
-        <span id="photoCount" class="photo-count">0</span>
-      </button>
-
-      <button id="shutterBtn" class="shutter-btn" type="button" title="Chụp">
-        <div class="shutter-inner"></div>
-      </button>
-
-      <button id="switchBtn" class="switch-btn" type="button" title="Đổi camera">
-        <svg class="ico ico-lg" viewBox="0 0 24 24">
-          <path d="M20 7h-3.2L15 4H9L7.2 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path>
-          <path d="M9.5 13a2.5 2.5 0 0 1 4.6-1.3"></path>
-          <polyline points="13.5 10.2 14.3 12 12.5 12.6"></polyline>
-          <path d="M14.5 14a2.5 2.5 0 0 1-4.6 1.3"></path>
-          <polyline points="10.5 16.8 9.7 15 11.5 14.4"></polyline>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Thư viện & Trình xem Live Photo -->
-    <div id="galleryModal" class="gallery-modal">
-      <div class="gallery-top">
-        <button id="closeGalleryBtn" class="pill-btn" type="button">
-          <svg class="ico" viewBox="0 0 24 24">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-          <span>Máy ảnh</span>
-        </button>
-        <span id="galleryIndexLabel" style="font-size: 13px; color: var(--muted);">1 / 1</span>
-        <div style="width: 78px;"></div>
+      <div class="hud-wallet">
+        <span style="font-size:15px;">🪙</span>
+        <span id="hud-coin-balance" class="hud-coin-val">0</span>
+        <button type="button" class="btn-plus-coin" title="Nhận thêm tiền ảo" onclick="nhanLocTienAo()">+</button>
       </div>
 
-      <div id="viewerStage" class="viewer-stage">
-        <img id="viewerImg" alt="Ảnh tĩnh" />
-        <video id="viewerVideo" playsinline></video>
-        <div id="liveBadge" class="live-badge">
-          <span class="live-ring"></span>
-          <span>LIVE</span>
-        </div>
-      </div>
-
-      <div class="gallery-footer">
-        <div id="viewerHint" class="hint-text">Nhấn giữ vào ảnh để phát Live Photo</div>
-        <div id="photoStrip" class="strip"></div>
-        <div class="download-row">
-          <button id="dlPhotoBtn" type="button">
-            <svg class="ico" viewBox="0 0 24 24">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Ảnh (.jpg)</span>
-          </button>
-          <button id="dlLiveBtn" type="button">
-            <svg class="ico" viewBox="0 0 24 24">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Live (.webm)</span>
-          </button>
-        </div>
-      </div>
+      <button type="button" id="btn-sound-toggle" class="btn-hud-icon" onclick="batTatAmThanh()">🔊 SFX</button>
+      <button type="button" class="btn-hud-icon" onclick="batTatMenuGame()">☰</button>
     </div>
   </div>
 
-  <canvas id="stillCanvas" style="display: none;"></canvas>
+  <div id="dropdown-menu-game" class="dropdown-menu-game" style="display: none;">
+    <button type="button" onclick="veSanhChinh()">🎮 Sảnh Game Chính</button>
+    <button type="button" onclick="moPanelPhu('panel-nap-ao')">🪙 Nạp Tiền Ảo &amp; VIP</button>
+    <button type="button" onclick="moPanelPhu('panel-lich-su')">📜 Lịch Sử Cược</button>
+    <button type="button" id="menu-admin-gs" style="display: none;" onclick="moPanelPhu('panel-admin')">🛡️ Quản Lý Người Chơi</button>
+    <button type="button" style="color:#f87171;" onclick="dangXuat()">🚪 Thoát Game</button>
+  </div>
+</header>
 
-  <script>
-    const permScreen = document.getElementById("permScreen");
-    const camBadge = document.getElementById("camBadge");
-    const micBadge = document.getElementById("micBadge");
-    const fileBadge = document.getElementById("fileBadge");
-    const folderDesc = document.getElementById("folderDesc");
-    const permError = document.getElementById("permError");
-    const grantMediaBtn = document.getElementById("grantMediaBtn");
-    const grantFolderBtn = document.getElementById("grantFolderBtn");
-    const enterAppBtn = document.getElementById("enterAppBtn");
-    const openPermBtn = document.getElementById("openPermBtn");
+<!-- THANH THÔNG BÁO CHẠY NGANG -->
+<div class="ticker-bar">
+  <div class="ticker-track">
+    🔥 CHÀO MỪNG ĐẾN VỚI KHOXIU CLUB (TIỀN ẢO MÔ PHỎNG) • 🎲 TÀI XỈU CÂN BẢNG 1:1 — BẤM VÀO BÁT ĐỂ NẶN XÚC XẮC • 👑 PG NỔ HŨ JACKPOT TÍCH LŨY LIÊN TỤC — TRÚNG 3 BIỂU TƯỢNG 👑 NỔ TOÀN BỘ HŨ!
+  </div>
+</div>
 
-    const liveToggle = document.getElementById("liveToggle");
-    const liveBanner = document.getElementById("liveBanner");
-    const viewfinder = document.getElementById("viewfinder");
-    const previewVideo = document.getElementById("previewVideo");
-    const zoomBadge = document.getElementById("zoomBadge");
-    const zoomSlider = document.getElementById("zoomSlider");
-    const zoomMaxLabel = document.getElementById("zoomMaxLabel");
-    const zoomChips = Array.from(document.querySelectorAll(".zoom-chip"));
-    const flashOverlay = document.getElementById("flashOverlay");
-    const saveToast = document.getElementById("saveToast");
+<!-- CỔNG ĐĂNG NHẬP / ĐĂNG KÝ -->
+<div id="khu-vuc-xac-thuc" class="auth-portal-card">
+  <h2>🎰 CỔNG GAME KHOXIU</h2>
+  <div id="hai-dong-lua-chon">
+    <button type="button" class="btn-lobby-entry" onclick="hienFormDangNhap()">▶ VÀO SẢNH GAME (ĐĂNG NHẬP)</button>
+    <button type="button" class="btn-lobby-entry secondary" onclick="hienFormDangKy()">＋ TẠO TÀI KHOẢN (+100.000 XU)</button>
+  </div>
 
-    const thumbBtn = document.getElementById("thumbBtn");
-    const thumbPlaceholder = document.getElementById("thumbPlaceholder");
-    const thumbImg = document.getElementById("thumbImg");
-    const photoCount = document.getElementById("photoCount");
-    const shutterBtn = document.getElementById("shutterBtn");
-    const switchBtn = document.getElementById("switchBtn");
+  <form id="form-dang-nhap" style="display: none;" onsubmit="return xuLyDangNhap()">
+    <label style="font-size:13px;font-weight:700;">Tài khoản</label>
+    <input type="text" id="taikhoan" class="form-field-game" placeholder="Nhập tên nhân vật...">
+    <label style="font-size:13px;font-weight:700;">Mật khẩu</label>
+    <input type="password" id="matkhau" class="form-field-game" placeholder="Nhập mật khẩu...">
+    <button type="submit" class="btn-lobby-entry">ĐĂNG NHẬP NGAY</button>
+    <button type="button" class="btn-lobby-entry secondary" onclick="veHaiDongLuaChon()">Quay lại</button>
+    <div id="loi-dang-nhap" style="color:#f87171;font-size:13px;font-weight:700;text-align:center;"></div>
+  </form>
 
-    const galleryModal = document.getElementById("galleryModal");
-    const closeGalleryBtn = document.getElementById("closeGalleryBtn");
-    const galleryIndexLabel = document.getElementById("galleryIndexLabel");
-    const viewerStage = document.getElementById("viewerStage");
-    const viewerImg = document.getElementById("viewerImg");
-    const viewerVideo = document.getElementById("viewerVideo");
-    const liveBadge = document.getElementById("liveBadge");
-    const viewerHint = document.getElementById("viewerHint");
-    const photoStrip = document.getElementById("photoStrip");
-    const dlPhotoBtn = document.getElementById("dlPhotoBtn");
-    const dlLiveBtn = document.getElementById("dlLiveBtn");
+  <form id="form-dang-ky" style="display: none;" onsubmit="return xuLyDangKy()">
+    <div style="font-size:12px;color:#d4d4d8;margin-bottom:8px;">
+      Tài khoản 6–15 ký tự (chữ hoa, chữ thường, số) • Mật khẩu có ít nhất 1 ký tự đặc biệt.
+    </div>
+    <label style="font-size:13px;font-weight:700;">Tên nhân vật</label>
+    <input type="text" id="dk-taikhoan" maxlength="15" class="form-field-game" placeholder="VD: Phuc2026">
+    <label style="font-size:13px;font-weight:700;">Mật khẩu</label>
+    <input type="password" id="dk-matkhau" class="form-field-game" placeholder="VD: matkhau@123">
+    <label style="font-size:13px;font-weight:700;">Nhập lại mật khẩu</label>
+    <input type="password" id="dk-nhaplaimk" class="form-field-game">
+    <button type="submit" class="btn-lobby-entry">TẠO TÀI KHOẢN &amp; NHẬN 100K XU</button>
+    <button type="button" class="btn-lobby-entry secondary" onclick="veHaiDongLuaChon()">Quay lại</button>
+    <div id="loi-dang-ky" style="color:#f87171;font-size:13px;font-weight:700;text-align:center;"></div>
+  </form>
+</div>
 
-    const stillCanvas = document.getElementById("stillCanvas");
-    const stillCtx = stillCanvas.getContext("2d");
+<!-- SẢNH GAME CHÍNH -->
+<main id="sanh-game-chinh" class="lobby-container" style="display: none;">
+  <div class="game-tabs-bar">
+    <button type="button" id="tab-all" class="tab-game-btn active" onclick="chonTabGame('all')">🔥 TẤT CẢ BÀN CHƠI</button>
+    <button type="button" id="tab-tx" class="tab-game-btn" onclick="chonTabGame('tx')">🎲 BÀN TÀI XỈU</button>
+    <button type="button" id="tab-pg" class="tab-game-btn" onclick="chonTabGame('pg')">👑 PG NỔ HŨ</button>
+  </div>
 
-    let mediaStream = null;
-    let videoTrack = null;
-    let hasCamera = false;
-    let hasMic = false;
-    let directoryHandle = null;
+  <div class="sanh-hai-game">
+    <!-- BÀN 1: TÀI XỈU SÒNG BÀI -->
+    <section id="card-tai-xiu" class="casino-table-card">
+      <div class="table-header-badge">
+        <span class="table-title">🎲 TÀI XỈU MD5 ẢO</span>
+        <span id="tx-phien-id" class="phien-badge">#PHIÊN 1001</span>
+      </div>
 
-    let facingMode = "environment";
-    let isLiveEnabled = true;
-    let isCapturing = false;
+      <div class="tx-arena">
+        <!-- CỬA TÀI -->
+        <div id="box-cua-tai" class="cua-bet-box tai selected" onclick="chonCuaTaiXiu('TAI')">
+          <div class="cua-name">TÀI</div>
+          <div class="cua-range">11 – 17 ĐIỂM</div>
+          <div id="bet-display-tai" class="cua-my-bet">Cược: 5.000</div>
+        </div>
 
-    // Zoom state
-    let currentZoom = 1.0;
-    let minZoom = 1.0;
-    let maxZoom = 5.0;
-    let hardwareZoomSupported = false;
+        <!-- ĐĨA XÚC XẮC & BÁT NẶN -->
+        <div id="dia-xuc-xac" class="dia-xuc-xac-wrap">
+          <div class="ba-vien-xi-ngau">
+            <div id="die-1" class="xi-ngau-3d"></div>
+            <div id="die-2" class="xi-ngau-3d"></div>
+            <div id="die-3" class="xi-ngau-3d"></div>
+          </div>
+          <div id="bat-nan-overlay" class="bat-up-nan mo-bat" onclick="moBatNan()">
+            <span style="font-size:20px;">🥣</span>
+            <span>CHẠM MỞ BÁT</span>
+          </div>
+        </div>
 
-    const photos = [];
-    let selectedIndex = 0;
+        <!-- CỬA XỈU -->
+        <div id="box-cua-xiu" class="cua-bet-box xiu" onclick="chonCuaTaiXiu('XIU')">
+          <div class="cua-name">XỈU</div>
+          <div class="cua-range">4 – 10 ĐIỂM</div>
+          <div id="bet-display-xiu" class="cua-my-bet">Cược: 0</div>
+        </div>
+      </div>
 
-    function showToast(msg) {
-      saveToast.textContent = msg;
-      saveToast.classList.add("show");
-      setTimeout(() => saveToast.classList.remove("show"), 2400);
+      <div id="tx-status-text" class="status-banner-game">
+        Chọn cửa TÀI hoặc XỈU rồi bấm LẮC!
+      </div>
+
+      <!-- SOI CẦU -->
+      <div class="soi-cau-strip" style="margin-top:10px;">
+        <span style="font-size:11px;font-weight:800;color:#a1a1aa;white-space:nowrap;">SOI CẦU:</span>
+        <div id="soi-cau-dots" class="soi-cau-dots"></div>
+      </div>
+
+      <!-- KHAY CHIP POKER -->
+      <div class="casino-chips-tray">
+        <button type="button" class="poker-chip chip-1k" onclick="datMucCuocTx(1000)">1K</button>
+        <button type="button" class="poker-chip chip-5k" onclick="datMucCuocTx(5000)">5K</button>
+        <button type="button" class="poker-chip chip-10k" onclick="datMucCuocTx(10000)">10K</button>
+        <button type="button" class="poker-chip chip-50k" onclick="datMucCuocTx(50000)">50K</button>
+        <button type="button" class="poker-chip chip-100k" onclick="datMucCuocTx(100000)">100K</button>
+        <button type="button" class="poker-chip chip-all" onclick="allInTx()">ALL</button>
+      </div>
+
+      <div class="bet-control-row">
+        <input type="number" id="input-cuoc-tx" class="input-bet-game" min="100" step="100" value="5000" oninput="capNhatHienThiCuaCuoc()">
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#fde047;cursor:pointer;">
+          <input type="checkbox" id="chk-che-do-nan"> Nặn bát
+        </label>
+        <button type="button" id="btn-lac-tx" class="btn-action-3d" onclick="quayTaiXiu()">🎲 LẮC</button>
+      </div>
+    </section>
+
+    <!-- BÀN 2: MÁY PG NỔ HŨ -->
+    <section id="card-pg-slot" class="pg-machine-card">
+      <div class="table-header-badge">
+        <span class="table-title" style="background-image:linear-gradient(180deg,#f5d0fe,#e879f9,#a21caf);">👑 PG FORTUNE SLOT</span>
+        <span class="phien-badge" style="border-color:#e879f9;color:#f5d0fe;">3x3 PAYLINE</span>
+      </div>
+
+      <div class="pg-jackpot-board">
+        <div class="pg-jp-label">🏆 GRAND JACKPOT TÍCH LŨY</div>
+        <div id="pg-jackpot-val" class="pg-jp-value">500.000</div>
+      </div>
+
+      <div id="pg-reels-grid" class="pg-reels-cabinet"></div>
+
+      <div id="pg-status-text" class="status-banner-game" style="color:#f5d0fe;">
+        Trúng 3 biểu tượng hàng giữa để nhận thưởng • 3x 👑 NỔ HŨ!
+      </div>
+
+      <div class="casino-chips-tray">
+        <button type="button" class="poker-chip chip-1k" onclick="datMucCuocPg(1000)">1K</button>
+        <button type="button" class="poker-chip chip-5k" onclick="datMucCuocPg(5000)">5K</button>
+        <button type="button" class="poker-chip chip-10k" onclick="datMucCuocPg(10000)">10K</button>
+        <button type="button" class="poker-chip chip-50k" onclick="datMucCuocPg(50000)">50K</button>
+        <button type="button" class="poker-chip chip-all" onclick="allInPg()">ALL</button>
+      </div>
+
+      <div class="bet-control-row">
+        <input type="number" id="input-cuoc-pg" class="input-bet-game" style="border-color:#e879f9;" min="100" step="100" value="5000">
+        <button type="button" id="btn-quay-pg" class="btn-spin-pg" style="margin-top:0;flex:1;" onclick="quayPgSlot()">⚡ QUAY HŨ</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- CÁC PANEL PHỤ (NẠP ẢO, LỊCH SỬ, ADMIN) -->
+<section id="panel-nap-ao" class="modal-panel-game" style="display: none;">
+  <h3>🪙 Nạp Xu Ảo &amp; Đặc Quyền VIP</h3>
+  <p style="font-size:13px;color:#d4d4d8;">Số dư xu ảo miễn phí dùng để trải nghiệm tất cả các bàn chơi:</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+    <button type="button" class="btn-hud-icon" onclick="congXuAo(50000)">+50.000 Xu</button>
+    <button type="button" class="btn-hud-icon" onclick="congXuAo(200000)">+200.000 Xu</button>
+    <button type="button" class="btn-hud-icon" onclick="congXuAo(1000000)">+1.000.000 Xu</button>
+    <button type="button" class="btn-hud-icon" style="border-color:#4ade80;color:#4ade80;" onclick="muaVipAo()">👑 Kích hoạt VIP (100.000 Xu)</button>
+  </div>
+  <button type="button" class="btn-hud-icon" onclick="veSanhChinh()">← Quay lại Sảnh Game</button>
+</section>
+
+<section id="panel-lich-su" class="modal-panel-game" style="display: none;">
+  <h3>📜 Lịch Sử Phiên Cược</h3>
+  <div id="list-history-box"></div>
+  <div style="margin-top:10px;display:flex;gap:8px;">
+    <button type="button" class="btn-hud-icon" style="color:#f87171;" onclick="xoaLichSu()">Xóa lịch sử</button>
+    <button type="button" class="btn-hud-icon" onclick="veSanhChinh()">← Quay lại Sảnh Game</button>
+  </div>
+</section>
+
+<section id="panel-admin" class="modal-panel-game" style="display: none;">
+  <h3>🛡️ Quản Lý Tài Khoản &amp; Xu Ảo (Admin)</h3>
+  <table class="bang-gs-game">
+    <thead>
+      <tr><th>Tài Khoản</th><th>VIP</th><th>Xu Ảo</th><th>Thao Tác</th></tr>
+    </thead>
+    <tbody id="tbody-admin-users"></tbody>
+  </table>
+  <button type="button" class="btn-hud-icon" style="margin-top:10px;" onclick="veSanhChinh()">← Quay lại Sảnh Game</button>
+</section>
+
+<footer class="chan-trang-game">
+  KHOXIU CLUB 🎰 — Trò chơi mô phỏng Tài Xỉu &amp; PG Slot sử dụng 100% tiền ảo giải trí, không quy đổi tiền thật.
+</footer>
+
+<script>
+  const CONFIG = {
+    storageKey: "danh_sach_tai_khoan_kc",
+    sessionKey: "phien_dang_nhap_kc",
+    historyKey: "lich_su_game_khoxiu_kc",
+    jackpotKey: "jackpot_pg_khoxiu_kc",
+    cauKey: "soi_cau_tx_khoxiu_kc",
+    adminUsername: "PhucADMIN",
+    adminPassword: "phuc2009.?"
+  };
+
+  const PG_ITEMS = [
+    { icon: "👑", tag: "JACKPOT", mult: 10 },
+    { icon: "💎", tag: "x6", mult: 6 },
+    { icon: "🐉", tag: "x5", mult: 5 },
+    { icon: "🍀", tag: "x3", mult: 3 },
+    { icon: "🍒", tag: "x2.5", mult: 2.5 },
+    { icon: "🔔", tag: "x2", mult: 2 }
+  ];
+
+  /* Bản đồ chấm xúc xắc 3x3 */
+  const DICE_PIPS = {
+    1: [0,0,0, 0,2,0, 0,0,0],
+    2: [1,0,0, 0,0,0, 0,0,1],
+    3: [1,0,0, 0,1,0, 0,0,1],
+    4: [2,0,2, 0,0,0, 2,0,2],
+    5: [1,0,1, 0,1,0, 1,0,1],
+    6: [1,0,1, 1,0,1, 1,0,1]
+  };
+
+  const state = {
+    user: "",
+    cuaTx: "TAI",
+    spinningTx: false,
+    spinningPg: false,
+    pendingTxResult: null,
+    soundOn: true,
+    phienNum: 1001,
+    toastTimer: null
+  };
+
+  /* Hiệu ứng âm thanh tổng hợp nhẹ bằng Web Audio API */
+  function playTone(freq, type, dur) {
+    if (!state.soundOn) return;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function batTatAmThanh() {
+    state.soundOn = !state.soundOn;
+    const btn = document.getElementById("btn-sound-toggle");
+    if (btn) btn.innerText = state.soundOn ? "🔊 SFX" : "🔇 Tắt";
+  }
+
+  function readJson(k, fb) {
+    try {
+      const r = localStorage.getItem(k);
+      return r ? JSON.parse(r) : fb;
+    } catch (e) { return fb; }
+  }
+
+  function writeJson(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+  }
+
+  function formatNum(n) {
+    return Math.max(0, Math.floor(Number(n) || 0)).toLocaleString("vi-VN");
+  }
+
+  function hienToast(msg, loai) {
+    const el = document.getElementById("toast-thong-bao");
+    if (!el) return;
+    el.className = "toast-khung" + (loai === "ok" ? " toast-ok" : (loai === "err" ? " toast-err" : ""));
+    el.innerText = msg;
+    el.classList.add("hien");
+    if (state.toastTimer) clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(function() { el.classList.remove("hien"); }, 2200);
+  }
+
+  function layDsTk() {
+    const d = readJson(CONFIG.storageKey, {});
+    return (d && typeof d === "object" && !Array.isArray(d)) ? d : {};
+  }
+
+  function layTk(tk) {
+    if (!tk) return null;
+    const ds = layDsTk();
+    if (tk === CONFIG.adminUsername) {
+      const s = ds[tk] || {};
+      return { matKhau: s.matKhau || CONFIG.adminPassword, isVip: true, soDu: typeof s.soDu === "number" ? s.soDu : 5000000 };
     }
+    const raw = ds[tk];
+    if (!raw) return null;
+    if (typeof raw === "string") return { matKhau: raw, isVip: false, soDu: 100000 };
+    return { matKhau: raw.matKhau || "", isVip: !!raw.isVip, soDu: Number(raw.soDu) || 0 };
+  }
 
-    function showError(msg) {
-      permError.innerHTML = msg;
-      permError.classList.add("show");
-    }
+  function luuTk(tk, info) {
+    const ds = layDsTk();
+    ds[tk] = {
+      matKhau: info.matKhau || "",
+      isVip: tk === CONFIG.adminUsername ? true : !!info.isVip,
+      soDu: Math.max(0, Math.floor(Number(info.soDu) || 0))
+    };
+    writeJson(CONFIG.storageKey, ds);
+  }
 
-    function clearError() {
-      permError.textContent = "";
-      permError.classList.remove("show");
-    }
+  function capNhatHud() {
+    if (!state.user) return;
+    const info = layTk(state.user);
+    const soDu = info ? info.soDu : 0;
+    document.getElementById("hud-coin-balance").innerText = formatNum(soDu);
+    document.getElementById("hud-vip-badge").style.display = (info && info.isVip) ? "inline-block" : "none";
 
-    function updateBadges() {
-      camBadge.textContent = hasCamera ? "Đã cấp" : "Chưa cấp";
-      camBadge.className = "perm-badge " + (hasCamera ? "granted" : "");
+    const hist = (readJson(CONFIG.historyKey, {})[state.user]) || [];
+    const lv = Math.min(99, 1 + Math.floor(hist.length / 3));
+    document.getElementById("hud-rank-label").innerText = "Lv." + lv + (info && info.isVip ? " • Hoàng Gia" : " • Cao Thủ");
+    capNhatHienThiCuaCuoc();
+  }
 
-      micBadge.textContent = hasMic ? "Đã cấp" : "Tắt tiếng";
-      micBadge.className = "perm-badge " + (hasMic ? "granted" : "");
+  /* ===== VẼ XÚC XẮC 3D & SOI CẦU ===== */
+  function veXucXac(elId, val) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    const map = DICE_PIPS[val] || DICE_PIPS[1];
+    el.innerHTML = map.map(function(v) {
+      if (v === 2) return '<span class="pip-dot red"></span>';
+      if (v === 1) return '<span class="pip-dot on"></span>';
+      return '<span class="pip-dot"></span>';
+    }).join("");
+  }
 
-      if (directoryHandle) {
-        fileBadge.textContent = "Thư mục";
-        fileBadge.className = "perm-badge granted";
-        folderDesc.textContent = `Lưu trực tiếp vào "${directoryHandle.name}".`;
-      } else {
-        fileBadge.textContent = "Downloads";
-        fileBadge.className = "perm-badge";
+  function renderSoiCau() {
+    const box = document.getElementById("soi-cau-dots");
+    if (!box) return;
+    const arr = readJson(CONFIG.cauKey, ["T", "X", "T", "T", "X", "T", "X", "X"]);
+    box.innerHTML = arr.slice(-14).map(function(c) {
+      return '<span class="cau-dot ' + c + '">' + c + '</span>';
+    }).join("");
+  }
+
+  function themSoiCau(kyHieu) {
+    const arr = readJson(CONFIG.cauKey, ["T", "X", "T", "T", "X", "T", "X", "X"]);
+    arr.push(kyHieu);
+    writeJson(CONFIG.cauKey, arr.slice(-20));
+    renderSoiCau();
+  }
+
+  /* ===== LOGIC TÀI XỈU ===== */
+  function chonCuaTaiXiu(cua) {
+    if (state.spinningTx || state.pendingTxResult) return;
+    state.cuaTx = cua;
+    document.getElementById("box-cua-tai").classList.toggle("selected", cua === "TAI");
+    document.getElementById("box-cua-xiu").classList.toggle("selected", cua === "XIU");
+    playTone(520, "triangle", 0.06);
+    capNhatHienThiCuaCuoc();
+  }
+
+  function capNhatHienThiCuaCuoc() {
+    const cuoc = Math.max(0, Math.floor(Number(document.getElementById("input-cuoc-tx").value) || 0));
+    document.getElementById("bet-display-tai").innerText = "Cược: " + (state.cuaTx === "TAI" ? formatNum(cuoc) : "0");
+    document.getElementById("bet-display-xiu").innerText = "Cược: " + (state.cuaTx === "XIU" ? formatNum(cuoc) : "0");
+  }
+
+  function datMucCuocTx(v) {
+    document.getElementById("input-cuoc-tx").value = String(v);
+    playTone(660, "sine", 0.05);
+    capNhatHienThiCuaCuoc();
+  }
+
+  function allInTx() {
+    const info = layTk(state.user);
+    if (!info) return;
+    document.getElementById("input-cuoc-tx").value = String(info.soDu);
+    capNhatHienThiCuaCuoc();
+  }
+
+  function quayTaiXiu() {
+    if (state.spinningTx || state.pendingTxResult || !state.user) return;
+    const cuoc = Math.floor(Number(document.getElementById("input-cuoc-tx").value) || 0);
+    const info = layTk(state.user);
+    if (cuoc <= 0) { hienToast("Nhập mức xu cược hợp lệ!", "err"); return; }
+    if (info.soDu < cuoc) { hienToast("Không đủ xu ảo! Bấm dấu + trên ví để nhận thêm.", "err"); return; }
+
+    state.spinningTx = true;
+    const btn = document.getElementById("btn-lac-tx");
+    const dia = document.getElementById("dia-xuc-xac");
+    const bat = document.getElementById("bat-nan-overlay");
+    const boxTai = document.getElementById("box-cua-tai");
+    const boxXiu = document.getElementById("box-cua-xiu");
+
+    boxTai.classList.remove("winner-glow");
+    boxXiu.classList.remove("winner-glow");
+    btn.disabled = true;
+    bat.classList.remove("mo-bat");
+    dia.classList.add("rung-dia");
+
+    let count = 0;
+    const timer = setInterval(function() {
+      count += 1;
+      playTone(220 + count * 25, "square", 0.04);
+      veXucXac("die-1", 1 + Math.floor(Math.random() * 6));
+      veXucXac("die-2", 1 + Math.floor(Math.random() * 6));
+      veXucXac("die-3", 1 + Math.floor(Math.random() * 6));
+
+      if (count >= 10) {
+        clearInterval(timer);
+        dia.classList.remove("rung-dia");
+
+        const d1 = 1 + Math.floor(Math.random() * 6);
+        const d2 = 1 + Math.floor(Math.random() * 6);
+        const d3 = 1 + Math.floor(Math.random() * 6);
+        veXucXac("die-1", d1);
+        veXucXac("die-2", d2);
+        veXucXac("die-3", d3);
+
+        state.pendingTxResult = { d1: d1, d2: d2, d3: d3, cuoc: cuoc, cua: state.cuaTx };
+        state.spinningTx = false;
+
+        const cheDoNan = document.getElementById("chk-che-do-nan").checked;
+        if (cheDoNan) {
+          document.getElementById("tx-status-text").innerText = "🥣 Đã lắc xong! Chạm vào BÁT để mở kết quả!";
+        } else {
+          moBatNan();
+        }
       }
+    }, 65);
+  }
 
-      enterAppBtn.classList.toggle("ready", hasCamera);
+  function moBatNan() {
+    if (!state.pendingTxResult) return;
+    const res = state.pendingTxResult;
+    state.pendingTxResult = null;
+
+    document.getElementById("bat-nan-overlay").classList.add("mo-bat");
+    document.getElementById("btn-lac-tx").disabled = false;
+
+    const tong = res.d1 + res.d2 + res.d3;
+    const bao = (res.d1 === res.d2 && res.d2 === res.d3);
+    const kqCua = tong >= 11 ? "TAI" : "XIU";
+    const thang = !bao && (kqCua === res.cua);
+    const delta = thang ? res.cuoc : -res.cuoc;
+
+    const info = layTk(state.user);
+    luuTk(state.user, { ...info, soDu: info.soDu + delta });
+    capNhatHud();
+
+    themSoiCau(bao ? "B" : (kqCua === "TAI" ? "T" : "X"));
+    state.phienNum += 1;
+    document.getElementById("tx-phien-id").innerText = "#PHIÊN " + state.phienNum;
+
+    if (!bao) {
+      document.getElementById(kqCua === "TAI" ? "box-cua-tai" : "box-cua-xiu").classList.add("winner-glow");
     }
 
-    // Áp dụng transform gương + digital zoom nếu chưa hỗ trợ zoom phần cứng
-    function updateVideoTransform() {
-      const mirrorX = facingMode === "user" ? -1 : 1;
-      const digitalScale = hardwareZoomSupported ? 1 : currentZoom;
-      previewVideo.style.transform = `scale(${mirrorX * digitalScale}, ${digitalScale})`;
+    const st = document.getElementById("tx-status-text");
+    const labelKq = bao ? ("BÃO " + res.d1) : ((kqCua === "TAI" ? "TÀI" : "XỈU") + " " + tong + " điểm");
+    if (thang) {
+      playTone(880, "triangle", 0.25);
+      st.style.color = "#4ade80";
+      st.innerText = "🎉 THẮNG +" + formatNum(res.cuoc) + " XU • KQ: " + labelKq;
+    } else {
+      playTone(180, "sawtooth", 0.22);
+      st.style.color = "#fca5a5";
+      st.innerText = "💥 THUA -" + formatNum(res.cuoc) + " XU • KQ: " + labelKq;
     }
 
-    function syncZoomUI() {
-      currentZoom = Math.min(maxZoom, Math.max(minZoom, Number(currentZoom.toFixed(1))));
-      zoomBadge.textContent = `${currentZoom.toFixed(1)}x`;
-      zoomSlider.value = currentZoom;
+    ghiLichSu("Tài Xỉu", "Đặt " + res.cua + " • Ra " + labelKq, delta);
+  }
 
-      zoomChips.forEach((chip) => {
-        const target = parseFloat(chip.dataset.zoom);
-        chip.classList.toggle("active", Math.abs(target - currentZoom) < 0.15);
+  /* ===== LOGIC PG NỔ HŨ ===== */
+  function layJp() {
+    const v = Number(readJson(CONFIG.jackpotKey, 500000));
+    return isNaN(v) ? 500000 : v;
+  }
+
+  function luuJp(v) {
+    const next = Math.max(250000, Math.floor(v));
+    writeJson(CONFIG.jackpotKey, next);
+    const el = document.getElementById("pg-jackpot-val");
+    if (el) el.innerText = formatNum(next);
+  }
+
+  function renderPgGrid(items, spin, winMid) {
+    const box = document.getElementById("pg-reels-grid");
+    if (!box) return;
+    box.innerHTML = "";
+    items.forEach(function(it, idx) {
+      const isMid = (idx >= 3 && idx <= 5);
+      const cell = document.createElement("div");
+      cell.className = "pg-cell" + (isMid ? " mid-row" : "") + (spin ? " spinning" : "") + (winMid && isMid ? " win-cell" : "");
+      cell.innerHTML = '<span>' + it.icon + '</span><span class="sym-tag">' + it.tag + '</span>';
+      box.appendChild(cell);
+    });
+  }
+
+  function datMucCuocPg(v) {
+    document.getElementById("input-cuoc-pg").value = String(v);
+    playTone(660, "sine", 0.05);
+  }
+
+  function allInPg() {
+    const info = layTk(state.user);
+    if (info) document.getElementById("input-cuoc-pg").value = String(info.soDu);
+  }
+
+  function quayPgSlot() {
+    if (state.spinningPg || !state.user) return;
+    const cuoc = Math.floor(Number(document.getElementById("input-cuoc-pg").value) || 0);
+    const info = layTk(state.user);
+    if (cuoc <= 0) { hienToast("Nhập mức xu quay hợp lệ!", "err"); return; }
+    if (info.soDu < cuoc) { hienToast("Không đủ xu ảo!", "err"); return; }
+
+    state.spinningPg = true;
+    const btn = document.getElementById("btn-quay-pg");
+    btn.disabled = true;
+
+    luuJp(layJp() + Math.round(cuoc * 0.12));
+
+    let tick = 0;
+    const timer = setInterval(function() {
+      tick += 1;
+      playTone(320 + tick * 30, "sine", 0.04);
+      const rand9 = Array.from({ length: 9 }, function() {
+        return PG_ITEMS[Math.floor(Math.random() * PG_ITEMS.length)];
       });
-      updateVideoTransform();
-    }
+      renderPgGrid(rand9, true, false);
 
-    async function setZoom(value) {
-      const next = Math.min(maxZoom, Math.max(minZoom, Number(value)));
-      currentZoom = next;
-      syncZoomUI();
-
-      if (videoTrack && hardwareZoomSupported) {
-        try {
-          await videoTrack.applyConstraints({ advanced: [{ zoom: next }] });
-        } catch {
-          hardwareZoomSupported = false;
-          updateVideoTransform();
-        }
-      }
-    }
-
-    function initZoomCapabilities() {
-      minZoom = 1.0;
-      maxZoom = 5.0;
-      hardwareZoomSupported = false;
-
-      if (videoTrack && typeof videoTrack.getCapabilities === "function") {
-        const caps = videoTrack.getCapabilities();
-        if (caps && typeof caps.zoom === "object" && caps.zoom !== null) {
-          minZoom = Math.max(1.0, Number(caps.zoom.min) || 1.0);
-          maxZoom = Math.min(8.0, Math.max(minZoom + 1, Number(caps.zoom.max) || 5.0));
-          hardwareZoomSupported = true;
-        }
-      }
-
-      zoomSlider.min = minZoom;
-      zoomSlider.max = maxZoom;
-      zoomSlider.step = 0.1;
-      zoomMaxLabel.textContent = `${maxZoom.toFixed(1)}x`;
-
-      zoomChips.forEach((chip) => {
-        const val = parseFloat(chip.dataset.zoom);
-        chip.style.display = val <= maxZoom + 0.05 ? "inline-flex" : "none";
-      });
-
-      setZoom(1.0);
-    }
-
-    // Xin quyền Camera & Micro
-    async function requestCameraAndMic() {
-      clearError();
-      grantMediaBtn.disabled = true;
-      grantMediaBtn.textContent = "Đang xin quyền...";
-
-      if (mediaStream) {
-        mediaStream.getTracks().forEach((t) => t.stop());
-        mediaStream = null;
-        videoTrack = null;
-      }
-
-      if (!navigator.mediaDevices?.getUserMedia) {
-        showError("Trình duyệt không hỗ trợ Camera/Micro hoặc chưa mở qua <b>HTTPS / localhost</b>.");
-        grantMediaBtn.disabled = false;
-        grantMediaBtn.textContent = "Cấp quyền Camera & Micro";
-        return;
-      }
-
-      try {
-        mediaStream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: { ideal: facingMode },
-            width: { ideal: 1280 },
-            height: { ideal: 720 }
-          },
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: true
-          }
+      if (tick >= 11) {
+        clearInterval(timer);
+        const grid = Array.from({ length: 9 }, function() {
+          return PG_ITEMS[Math.floor(Math.random() * PG_ITEMS.length)];
         });
-        hasCamera = true;
-        hasMic = mediaStream.getAudioTracks().length > 0;
-      } catch (err) {
-        try {
-          mediaStream = await navigator.mediaDevices.getUserMedia({
-            video: {
-              facingMode: { ideal: facingMode },
-              width: { ideal: 1280 },
-              height: { ideal: 720 }
-            },
-            audio: false
-          });
-          hasCamera = true;
-          hasMic = false;
-          showError("Đã bật Camera; Micro bị từ chối nên Live Photo sẽ không có âm thanh.");
-        } catch (camErr) {
-          hasCamera = false;
-          hasMic = false;
-          camBadge.textContent = "Bị từ chối";
-          camBadge.className = "perm-badge denied";
-          showError("Không mở được Camera (" + (camErr.name || "Lỗi") + "). Hãy cấp quyền trong cài đặt trình duyệt.");
+
+        const mid = [grid[3], grid[4], grid[5]];
+        let mult = 0;
+        let jackpotHit = false;
+
+        if (mid[0].icon === mid[1].icon && mid[1].icon === mid[2].icon) {
+          mult = mid[0].mult;
+          if (mid[0].icon === "👑") jackpotHit = true;
+        } else if (mid[0].icon === mid[1].icon || mid[1].icon === mid[2].icon) {
+          mult = 1.2;
         }
-      }
 
-      if (hasCamera && mediaStream) {
-        videoTrack = mediaStream.getVideoTracks()[0] || null;
-        previewVideo.srcObject = mediaStream;
-        await previewVideo.play().catch(() => {});
-        initZoomCapabilities();
-      }
-
-      updateBadges();
-      grantMediaBtn.disabled = false;
-      grantMediaBtn.textContent = hasCamera ? "Đã cấp quyền Camera & Micro" : "Cấp quyền Camera & Micro";
-    }
-
-    async function requestFolderAccess() {
-      clearError();
-      if (!window.showDirectoryPicker) {
-        showError("Trình duyệt này sẽ lưu file trực tiếp vào thư mục <b>Downloads</b> của thiết bị.");
-        return;
-      }
-      try {
-        directoryHandle = await window.showDirectoryPicker({
-          mode: "readwrite",
-          startIn: "pictures"
-        });
-        updateBadges();
-      } catch (err) {
-        if (err.name !== "AbortError") {
-          showError("Không thể chọn thư mục: " + err.message);
+        let winCoins = Math.round(cuoc * mult);
+        if (jackpotHit) {
+          winCoins += layJp();
+          luuJp(500000);
         }
-      }
-    }
 
-    async function saveBlobToDevice(blob, filename) {
-      if (directoryHandle) {
-        try {
-          const handle = await directoryHandle.getFileHandle(filename, { create: true });
-          const writable = await handle.createWritable();
-          await writable.write(blob);
-          await writable.close();
-          return `Đã lưu vào ${directoryHandle.name}`;
-        } catch {}
-      }
+        const delta = winCoins - cuoc;
+        const latest = layTk(state.user);
+        luuTk(state.user, { ...latest, soDu: latest.soDu + delta });
+        capNhatHud();
 
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-      return "Đã lưu vào Downloads";
-    }
+        renderPgGrid(grid, false, winCoins > 0);
+        const st = document.getElementById("pg-status-text");
+        const rowStr = mid.map(function(x) { return x.icon; }).join(" ");
 
-    // Chụp ảnh tĩnh có áp dụng đúng phần crop zoom (nếu dùng digital zoom) và gương (nếu camera trước)
-    function captureStillBlob() {
-      return new Promise((resolve) => {
-        const vw = previewVideo.videoWidth || 1280;
-        const vh = previewVideo.videoHeight || 720;
-        stillCanvas.width = vw;
-        stillCanvas.height = vh;
-
-        const scale = !hardwareZoomSupported ? currentZoom : 1;
-        const cropW = vw / scale;
-        const cropH = vh / scale;
-        const sx = (vw - cropW) / 2;
-        const sy = (vh - cropH) / 2;
-
-        stillCtx.save();
-        if (facingMode === "user") {
-          stillCtx.translate(vw, 0);
-          stillCtx.scale(-1, 1);
+        if (jackpotHit) {
+          playTone(1040, "triangle", 0.4);
+          st.style.color = "#fde047";
+          st.innerText = "🏆 NỔ HŨ GRAND JACKPOT! +" + formatNum(winCoins) + " XU (" + rowStr + ")";
+        } else if (winCoins > 0) {
+          playTone(780, "triangle", 0.22);
+          st.style.color = "#4ade80";
+          st.innerText = "✨ TRÚNG THƯỞNG +" + formatNum(winCoins) + " XU (" + rowStr + ")";
+        } else {
+          st.style.color = "#a1a1aa";
+          st.innerText = "Hàng giữa: " + rowStr + " • -" + formatNum(cuoc) + " XU";
         }
-        stillCtx.drawImage(previewVideo, sx, sy, cropW, cropH, 0, 0, vw, vh);
-        stillCtx.restore();
 
-        stillCanvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.95);
-      });
+        ghiLichSu("PG Nổ Hũ", "Hàng giữa " + rowStr + (jackpotHit ? " [NỔ HŨ]" : ""), delta);
+        state.spinningPg = false;
+        btn.disabled = false;
+      }
+    }, 70);
+  }
+
+  /* ===== TÀI KHOẢN, LỊCH SỬ & ĐIỀU HƯỚNG ===== */
+  function ghiLichSu(game, detail, delta) {
+    if (!state.user) return;
+    const all = readJson(CONFIG.historyKey, {});
+    const arr = Array.isArray(all[state.user]) ? all[state.user] : [];
+    arr.unshift({
+      game: game,
+      detail: detail,
+      delta: delta,
+      time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+    });
+    all[state.user] = arr.slice(0, 30);
+    writeJson(CONFIG.historyKey, all);
+  }
+
+  function renderLichSu() {
+    const box = document.getElementById("list-history-box");
+    const arr = (readJson(CONFIG.historyKey, {})[state.user]) || [];
+    if (!arr.length) {
+      box.innerHTML = '<div style="color:#a1a1aa;font-size:13px;">Chưa có phiên cược nào.</div>';
+      return;
     }
+    box.innerHTML = arr.map(function(it) {
+      const c = it.delta >= 0 ? "#4ade80" : "#fca5a5";
+      const s = it.delta >= 0 ? "+" : "";
+      return '<div class="history-row-item"><div><b>' + it.game + '</b> — ' + it.detail + ' <span style="color:#a1a1aa;">(' + it.time + ')</span></div><span style="font-family:\'JetBrains Mono\',monospace;font-weight:800;color:' + c + ';">' + s + formatNum(it.delta) + '</span></div>';
+    }).join("");
+  }
 
-    // Ghi clip Live Photo an toàn (không làm đứng app nếu thiết bị không hỗ trợ ghi video)
-    async function captureLiveClipBlob() {
-      if (!mediaStream || !window.MediaRecorder) return null;
+  function xoaLichSu() {
+    const all = readJson(CONFIG.historyKey, {});
+    all[state.user] = [];
+    writeJson(CONFIG.historyKey, all);
+    renderLichSu();
+    hienToast("Đã xóa lịch sử", "ok");
+  }
 
-      try {
-        const recorder = new MediaRecorder(mediaStream);
-        const chunks = [];
+  function nhanLocTienAo() {
+    congXuAo(50000);
+  }
 
-        return await new Promise((resolve) => {
-          recorder.ondataavailable = (e) => {
-            if (e.data && e.data.size > 0) chunks.push(e.data);
-          };
-          recorder.onerror = () => resolve(null);
-          recorder.onstop = () => {
-            if (!chunks.length) return resolve(null);
-            resolve(new Blob(chunks, { type: recorder.mimeType || "video/webm" }));
-          };
+  function congXuAo(amount) {
+    if (!state.user) return;
+    const info = layTk(state.user);
+    luuTk(state.user, { ...info, soDu: info.soDu + amount });
+    capNhatHud();
+    playTone(900, "sine", 0.14);
+    hienToast("Đã cộng +" + formatNum(amount) + " Xu ảo!", "ok");
+  }
 
-          recorder.start(250);
-          setTimeout(() => {
-            if (recorder.state !== "inactive") {
-              try {
-                recorder.stop();
-              } catch {
-                resolve(null);
-              }
-            }
-          }, 2200);
-        });
-      } catch {
-        return null;
-      }
+  function muaVipAo() {
+    if (!state.user) return;
+    const info = layTk(state.user);
+    if (info.isVip) { hienToast("Bạn đã sở hữu VIP!", "ok"); return; }
+    if (info.soDu < 100000) { hienToast("Cần tối thiểu 100.000 Xu ảo!", "err"); return; }
+    luuTk(state.user, { ...info, soDu: info.soDu - 100000, isVip: true });
+    capNhatHud();
+    hienToast("Đã nâng cấp VIP thành công!", "ok");
+  }
+
+  function chonTabGame(tab) {
+    ["tab-all", "tab-tx", "tab-pg"].forEach(function(id) {
+      document.getElementById(id).classList.remove("active");
+    });
+    document.getElementById("tab-" + tab).classList.add("active");
+    document.getElementById("card-tai-xiu").style.display = (tab === "all" || tab === "tx") ? "block" : "none";
+    document.getElementById("card-pg-slot").style.display = (tab === "all" || tab === "pg") ? "block" : "none";
+  }
+
+  function veHaiDongLuaChon() {
+    document.getElementById("hai-dong-lua-chon").style.display = "block";
+    document.getElementById("form-dang-nhap").style.display = "none";
+    document.getElementById("form-dang-ky").style.display = "none";
+  }
+
+  function hienFormDangNhap() {
+    document.getElementById("hai-dong-lua-chon").style.display = "none";
+    document.getElementById("form-dang-nhap").style.display = "block";
+    document.getElementById("loi-dang-nhap").innerText = "";
+  }
+
+  function hienFormDangKy() {
+    document.getElementById("hai-dong-lua-chon").style.display = "none";
+    document.getElementById("form-dang-ky").style.display = "block";
+    document.getElementById("loi-dang-ky").innerText = "";
+  }
+
+  function xuLyDangNhap() {
+    const tk = document.getElementById("taikhoan").value.trim();
+    const mk = document.getElementById("matkhau").value;
+    const info = layTk(tk);
+    if (!info || info.matKhau !== mk) {
+      document.getElementById("loi-dang-nhap").innerText = "Sai tài khoản hoặc mật khẩu!";
+      return false;
     }
+    vaoSanhGame(tk);
+    return false;
+  }
 
-    shutterBtn.addEventListener("click", async () => {
-      if (!hasCamera || isCapturing) return;
-      isCapturing = true;
-      shutterBtn.classList.add("capturing");
+  function xuLyDangKy() {
+    const tk = document.getElementById("dk-taikhoan").value.trim();
+    const mk = document.getElementById("dk-matkhau").value;
+    const nl = document.getElementById("dk-nhaplaimk").value;
+    const err = document.getElementById("loi-dang-ky");
+    err.style.color = "#f87171";
 
-      flashOverlay.classList.add("flash");
-      setTimeout(() => flashOverlay.classList.remove("flash"), 140);
+    if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z0-9]{6,15}$/.test(tk)) {
+      err.innerText = "Tên nhân vật 6–15 ký tự, gồm chữ hoa, chữ thường và số!";
+      return false;
+    }
+    if (!mk || mk.length < 4 || !/[^A-Za-z0-9\s]/.test(mk)) {
+      err.innerText = "Mật khẩu tối thiểu 4 ký tự và có ít nhất 1 ký tự đặc biệt!";
+      return false;
+    }
+    if (mk !== nl) { err.innerText = "Mật khẩu nhập lại không khớp!"; return false; }
+    if (tk === CONFIG.adminUsername || layTk(tk)) { err.innerText = "Tên nhân vật đã tồn tại!"; return false; }
 
-      const timestamp = Date.now();
-      let stillBlob = null;
-      let stillUrl = null;
+    luuTk(tk, { matKhau: mk, isVip: false, soDu: 100000 });
+    vaoSanhGame(tk);
+    hienToast("Tạo tài khoản thành công! +100.000 Xu", "ok");
+    return false;
+  }
 
-      try {
-        stillBlob = await captureStillBlob();
-        if (stillBlob) stillUrl = URL.createObjectURL(stillBlob);
-      } catch {
-        stillBlob = null;
-      }
+  function vaoSanhGame(tk) {
+    state.user = tk;
+    writeJson(CONFIG.sessionKey, { username: tk });
+    document.getElementById("khu-vuc-xac-thuc").style.display = "none";
+    document.getElementById("hud-tai-khoan").style.display = "flex";
+    document.getElementById("hud-username").innerText = tk;
+    document.getElementById("hud-avatar-icon").innerText = (tk === CONFIG.adminUsername) ? "👑" : "😎";
+    document.getElementById("menu-admin-gs").style.display = (tk === CONFIG.adminUsername) ? "block" : "none";
 
-      let liveBlob = null;
-      let liveUrl = null;
+    veXucXac("die-1", 6);
+    veXucXac("die-2", 5);
+    veXucXac("die-3", 6);
+    renderSoiCau();
+    luuJp(layJp());
+    renderPgGrid(Array.from({ length: 9 }, function(_, i) { return PG_ITEMS[i % PG_ITEMS.length]; }), false, false);
+    capNhatHud();
+    veSanhChinh();
+  }
 
-      if (isLiveEnabled) {
-        liveBanner.classList.add("show");
-        liveBlob = await captureLiveClipBlob();
-        if (liveBlob && liveBlob.size > 0) {
-          liveUrl = URL.createObjectURL(liveBlob);
-        }
-        liveBanner.classList.remove("show");
-      }
+  function batTatMenuGame() {
+    const m = document.getElementById("dropdown-menu-game");
+    m.style.display = (m.style.display === "block") ? "none" : "block";
+  }
 
-      if (stillBlob && stillUrl) {
-        const item = {
-          id: timestamp,
-          stillBlob,
-          stillUrl,
-          liveBlob,
-          liveUrl,
-          isLive: Boolean(liveUrl),
-          mirrored: facingMode === "user"
+  function anTatCaPanel() {
+    document.getElementById("dropdown-menu-game").style.display = "none";
+    ["panel-nap-ao", "panel-lich-su", "panel-admin"].forEach(function(id) {
+      document.getElementById(id).style.display = "none";
+    });
+  }
+
+  function veSanhChinh() {
+    if (!state.user) return;
+    anTatCaPanel();
+    document.getElementById("sanh-game-chinh").style.display = "block";
+  }
+
+  function moPanelPhu(id) {
+    anTatCaPanel();
+    document.getElementById("sanh-game-chinh").style.display = "none";
+    document.getElementById(id).style.display = "block";
+    if (id === "panel-lich-su") renderLichSu();
+    if (id === "panel-admin") renderAdminTable();
+  }
+
+  function renderAdminTable() {
+    const tbody = document.getElementById("tbody-admin-users");
+    const ds = layDsTk();
+    const names = Array.from(new Set([CONFIG.adminUsername, ...Object.keys(ds)]));
+    tbody.innerHTML = "";
+    names.forEach(function(name) {
+      const info = layTk(name);
+      const tr = document.createElement("tr");
+      tr.innerHTML = '<td>' + name + '</td><td>' + (info.isVip ? "👑 VIP" : "Thường") + '</td><td>' + formatNum(info.soDu) + '</td><td></td>';
+      if (name !== CONFIG.adminUsername) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn-hud-icon";
+        b.innerText = "+100K Xu";
+        b.onclick = function() {
+          const c = layTk(name);
+          luuTk(name, { ...c, soDu: c.soDu + 100000 });
+          renderAdminTable();
+          hienToast("Đã tặng +100K Xu cho " + name, "ok");
         };
-        photos.unshift(item);
-
-        thumbPlaceholder.style.display = "none";
-        thumbImg.src = stillUrl;
-        thumbImg.style.display = "block";
-        photoCount.textContent = photos.length;
-        photoCount.style.display = "block";
-
-        const status = await saveBlobToDevice(stillBlob, `IMG_${timestamp}.jpg`);
-        if (liveBlob && liveBlob.size > 0) {
-          const ext = (liveBlob.type || "").includes("mp4") ? "mp4" : "webm";
-          await saveBlobToDevice(liveBlob, `LIVE_${timestamp}.${ext}`);
-        }
-        showToast(`${item.isLive ? "Live Photo" : "Ảnh"} (${currentZoom.toFixed(1)}x) · ${status}`);
-      } else {
-        showToast("Không chụp được khung hình");
+        tr.lastChild.appendChild(b);
       }
-
-      shutterBtn.classList.remove("capturing");
-      isCapturing = false;
+      tbody.appendChild(tr);
     });
+  }
 
-    // Sự kiện Zoom (Slider, nút nhanh, chụm 2 ngón tay, lăn chuột)
-    zoomSlider.addEventListener("input", (e) => {
-      setZoom(parseFloat(e.target.value));
-    });
+  function dangXuat() {
+    anTatCaPanel();
+    state.user = "";
+    try { localStorage.removeItem(CONFIG.sessionKey); } catch (e) {}
+    document.getElementById("hud-tai-khoan").style.display = "none";
+    document.getElementById("sanh-game-chinh").style.display = "none";
+    document.getElementById("khu-vuc-xac-thuc").style.display = "block";
+    veHaiDongLuaChon();
+  }
 
-    zoomChips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        setZoom(parseFloat(chip.dataset.zoom));
-      });
-    });
-
-    viewfinder.addEventListener(
-      "wheel",
-      (e) => {
-        e.preventDefault();
-        const delta = e.deltaY < 0 ? 0.2 : -0.2;
-        setZoom(currentZoom + delta);
-      },
-      { passive: false }
-    );
-
-    let pinchStartDist = 0;
-    let pinchStartZoom = 1;
-
-    function getTouchDistance(touches) {
-      const dx = touches[0].clientX - touches[1].clientX;
-      const dy = touches[0].clientY - touches[1].clientY;
-      return Math.hypot(dx, dy);
+  window.addEventListener("DOMContentLoaded", function() {
+    const sess = readJson(CONFIG.sessionKey, null);
+    if (sess && sess.username && layTk(sess.username)) {
+      vaoSanhGame(sess.username);
     }
-
-    viewfinder.addEventListener(
-      "touchstart",
-      (e) => {
-        if (e.touches.length === 2) {
-          pinchStartDist = getTouchDistance(e.touches);
-          pinchStartZoom = currentZoom;
-        }
-      },
-      { passive: true }
-    );
-
-    viewfinder.addEventListener(
-      "touchmove",
-      (e) => {
-        if (e.touches.length === 2 && pinchStartDist > 0) {
-          e.preventDefault();
-          const dist = getTouchDistance(e.touches);
-          const ratio = dist / pinchStartDist;
-          setZoom(pinchStartZoom * ratio);
-        }
-      },
-      { passive: false }
-    );
-
-    viewfinder.addEventListener("touchend", (e) => {
-      if (e.touches.length < 2) {
-        pinchStartDist = 0;
-      }
-    });
-
-    // Đổi Camera & bật/tắt LIVE
-    switchBtn.addEventListener("click", async () => {
-      if (!hasCamera || isCapturing) return;
-      facingMode = facingMode === "environment" ? "user" : "environment";
-      await requestCameraAndMic();
-    });
-
-    liveToggle.addEventListener("click", () => {
-      isLiveEnabled = !isLiveEnabled;
-      liveToggle.classList.toggle("live-active", isLiveEnabled);
-    });
-
-    // Thư viện & phát Live Photo
-    thumbBtn.addEventListener("click", () => {
-      if (photos.length === 0) return;
-      selectedIndex = 0;
-      renderGallery();
-      galleryModal.classList.add("open");
-    });
-
-    closeGalleryBtn.addEventListener("click", () => {
-      stopLivePreview();
-      galleryModal.classList.remove("open");
-    });
-
-    function renderGallery() {
-      const current = photos[selectedIndex];
-      if (!current) return;
-
-      stopLivePreview();
-      galleryIndexLabel.textContent = `${selectedIndex + 1} / ${photos.length}`;
-      viewerImg.src = current.stillUrl;
-      viewerVideo.src = current.liveUrl || "";
-      viewerVideo.style.transform = current.mirrored ? "scaleX(-1)" : "none";
-
-      liveBadge.style.display = current.isLive ? "flex" : "none";
-      dlLiveBtn.style.display = current.isLive ? "inline-flex" : "none";
-      viewerHint.textContent = current.isLive
-        ? "Nhấn giữ vào ảnh để phát Live Photo"
-        : "Ảnh tĩnh";
-
-      photoStrip.innerHTML = "";
-      photos.forEach((p, idx) => {
-        const div = document.createElement("div");
-        div.className = "strip-item" + (idx === selectedIndex ? " active" : "");
-        div.innerHTML = `<img src="${p.stillUrl}" alt="thumb" />`;
-        div.onclick = () => {
-          selectedIndex = idx;
-          renderGallery();
-        };
-        photoStrip.appendChild(div);
-      });
-    }
-
-    function playLivePreview(e) {
-      if (e) e.preventDefault();
-      const current = photos[selectedIndex];
-      if (!current || !current.isLive || !current.liveUrl) return;
-
-      viewerStage.classList.add("playing");
-      viewerVideo.currentTime = 0;
-      viewerVideo.muted = false;
-      viewerVideo.play().catch(() => {});
-    }
-
-    function stopLivePreview() {
-      viewerStage.classList.remove("playing");
-      viewerVideo.pause();
-      viewerVideo.currentTime = 0;
-    }
-
-    viewerVideo.onended = () => stopLivePreview();
-
-    viewerStage.addEventListener("mousedown", playLivePreview);
-    viewerStage.addEventListener("mouseup", stopLivePreview);
-    viewerStage.addEventListener("mouseleave", stopLivePreview);
-    viewerStage.addEventListener("touchstart", playLivePreview, { passive: false });
-    viewerStage.addEventListener("touchend", stopLivePreview);
-    viewerStage.addEventListener("touchcancel", stopLivePreview);
-
-    dlPhotoBtn.addEventListener("click", () => {
-      const current = photos[selectedIndex];
-      if (current) saveBlobToDevice(current.stillBlob, `IMG_${current.id}.jpg`);
-    });
-
-    dlLiveBtn.addEventListener("click", () => {
-      const current = photos[selectedIndex];
-      if (current?.liveBlob) {
-        const ext = (current.liveBlob.type || "").includes("mp4") ? "mp4" : "webm";
-        saveBlobToDevice(current.liveBlob, `LIVE_${current.id}.${ext}`);
-      }
-    });
-
-    grantMediaBtn.addEventListener("click", requestCameraAndMic);
-    grantFolderBtn.addEventListener("click", requestFolderAccess);
-    enterAppBtn.addEventListener("click", () => {
-      if (hasCamera) permScreen.classList.add("hidden");
-    });
-    openPermBtn.addEventListener("click", () => {
-      permScreen.classList.remove("hidden");
-    });
-
-    (async function init() {
-      if (navigator.permissions?.query) {
-        try {
-          const camPerm = await navigator.permissions.query({ name: "camera" });
-          if (camPerm.state === "granted") {
-            await requestCameraAndMic();
-            if (hasCamera) permScreen.classList.add("hidden");
-          }
-        } catch {}
-      }
-    })();
-  </script>
+  });
+</script>
 </body>
 </html>
