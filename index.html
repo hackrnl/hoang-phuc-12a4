@@ -1,1690 +1,2312 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>KHOXIU CLUB 🎰 — Sảnh Tài Xỉu & PG Nổ Hũ Tiền Ảo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cờ Vua Trực Tuyến — Mã Phòng 6 Số</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg-casino: #080510;
-    --bg-radial: radial-gradient(circle at 50% 0%, #2a0d2e 0%, #12081c 45%, #06040a 100%);
-    --gold-1: #fff3b0;
-    --gold-2: #f5c518;
-    --gold-3: #b45309;
-    --gold-grad: linear-gradient(180deg, #fff3b0 0%, #f5c518 50%, #d97706 100%);
-    --panel-dark: rgba(18, 12, 30, 0.92);
-    --panel-border: rgba(245, 197, 24, 0.45);
-    --tai-red: #ef4444;
-    --tai-bg: radial-gradient(circle at 50% 25%, rgba(220, 38, 38, 0.42), rgba(69, 10, 10, 0.85));
-    --xiu-cyan: #06b6d4;
-    --xiu-bg: radial-gradient(circle at 50% 25%, rgba(6, 182, 212, 0.38), rgba(8, 51, 68, 0.85));
-    --text-main: #f8fafc;
-    --text-muted: #a1a1aa;
+    --bg-app: #161512;
+    --bg-panel: #262421;
+    --bg-card: #2f2c28;
+    --bg-hover: #3a3732;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #f3f1ed;
+    --muted: #a6a096;
+    --accent: #81b64c;
+    --accent-hover: #92c85a;
+    --danger: #e05353;
+    --warn: #e5a93c;
+    --sq-light: #eeeed2;
+    --sq-dark: #769656;
+    --sq-last-light: #f6f669;
+    --sq-last-dark: #baca2b;
+    --sq-select: rgba(255, 245, 110, 0.65);
+    --sq-check: rgba(235, 64, 52, 0.78);
   }
 
-  * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
   body {
-    margin: 0;
-    padding: 0 0 28px 0;
-    background-color: var(--bg-casino);
-    background-image: var(--bg-radial);
-    background-attachment: fixed;
-    color: var(--text-main);
-    font-family: "Be Vietnam Pro", sans-serif;
-    overflow-x: hidden;
+    font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-app);
+    color: var(--text);
     min-height: 100vh;
+    overflow-x: hidden;
   }
 
-  /* Lưới ánh sáng nền sòng bài */
-  body::before {
-    content: "";
+  #snow-canvas {
     position: fixed;
     inset: 0;
-    background-image:
-      linear-gradient(rgba(245, 197, 24, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(245, 197, 24, 0.03) 1px, transparent 1px);
-    background-size: 36px 36px;
     pointer-events: none;
-    z-index: 0;
+    z-index: 2;
   }
 
-  /* ===== TOP BAR HUD NHƯ GAME ===== */
-  .game-hud-top {
-    position: sticky;
-    top: 0;
-    z-index: 500;
-    background: linear-gradient(180deg, rgba(24, 14, 40, 0.97) 0%, rgba(12, 7, 22, 0.96) 100%);
-    border-bottom: 2px solid var(--gold-3);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
-    padding: 8px 14px;
-  }
-
-  .hud-inner {
-    max-width: 1200px;
+  .app-shell {
+    position: relative;
+    z-index: 5;
+    max-width: 1220px;
     margin: 0 auto;
+    padding: 16px;
+  }
+
+  .topbar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
     gap: 10px;
-    flex-wrap: wrap;
   }
 
-  .brand-game-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: transparent;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    font-family: "Chakra Petch", sans-serif;
-    font-weight: 700;
-    font-size: clamp(20px, 4.5vw, 26px);
-    letter-spacing: 1px;
-    background-image: var(--gold-grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 2px 6px rgba(245, 197, 24, 0.35));
-  }
-
-  .hud-player-box {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .hud-avatar-frame {
-    position: relative;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #f5c518, #92400e);
-    padding: 2px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 12px rgba(245, 197, 24, 0.45);
-  }
-
-  .hud-avatar-inner {
-    width: 100%;
-    height: 100%;
+  .brand-badge {
+    width: 38px;
+    height: 38px;
     border-radius: 10px;
-    background: #140c24;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: linear-gradient(135deg, #81b64c, #527a2b);
+    display: grid;
+    place-items: center;
     font-size: 20px;
+    box-shadow: 0 4px 14px rgba(129, 182, 76, 0.28);
   }
 
-  .hud-vip-tag {
-    position: absolute;
-    bottom: -5px;
-    right: -5px;
-    background: linear-gradient(90deg, #dc2626, #f59e0b);
-    color: #fff;
-    font-size: 9px;
-    font-weight: 900;
-    padding: 1px 5px;
-    border-radius: 4px;
-    border: 1px solid #fef08a;
+  .brand h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
 
-  /* Ví tiền xu giống game */
-  .hud-wallet {
+  .brand span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  button, input, select {
+    font-family: inherit;
+  }
+
+  .btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    background: rgba(0, 0, 0, 0.65);
-    border: 1.5px solid var(--gold-2);
-    border-radius: 999px;
-    padding: 4px 6px 4px 12px;
-    box-shadow: inset 0 0 10px rgba(245, 197, 24, 0.2);
-  }
-
-  .hud-coin-val {
-    font-family: "JetBrains Mono", monospace;
-    font-weight: 800;
-    font-size: 14px;
-    color: #fde047;
-  }
-
-  .btn-plus-coin {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    border: none;
-    background: linear-gradient(180deg, #4ade80, #16a34a);
-    color: #052e16;
-    font-weight: 900;
-    font-size: 16px;
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(22, 163, 74, 0.6);
-  }
-
-  .btn-hud-icon {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(245, 197, 24, 0.35);
-    color: #fde047;
-    border-radius: 9px;
-    padding: 6px 10px;
-    font-size: 13px;
-    font-weight: 800;
-    font-family: inherit;
-    cursor: pointer;
-  }
-
-  .btn-hud-icon:hover { background: rgba(245, 197, 24, 0.18); }
-
-  /* ===== THANH CHẠY THÔNG BÁO NỔ HŨ (MARQUEE) ===== */
-  .ticker-bar {
-    position: relative;
-    z-index: 10;
-    max-width: 1200px;
-    margin: 8px auto 0 auto;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: rgba(25, 14, 42, 0.85);
-    border: 1px solid rgba(245, 197, 24, 0.3);
-    overflow: hidden;
-    white-space: nowrap;
-    font-size: 12px;
-    color: #fde047;
-  }
-
-  .ticker-track {
-    display: inline-block;
-    padding-left: 100%;
-    animation: chayChuGame 22s linear infinite;
-  }
-
-  @keyframes chayChuGame {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
-  }
-
-  /* ===== SẢNH CHÍNH & TABS CHUYỂN GAME ===== */
-  .lobby-container {
-    position: relative;
-    z-index: 10;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 12px 12px 0 12px;
-  }
-
-  .game-tabs-bar {
-    display: flex;
-    gap: 8px;
     justify-content: center;
-    margin-bottom: 14px;
-    flex-wrap: wrap;
-  }
-
-  .tab-game-btn {
-    padding: 9px 18px;
-    border-radius: 12px;
-    border: 1.5px solid rgba(245, 197, 24, 0.35);
-    background: rgba(20, 13, 34, 0.85);
-    color: #d4d4d8;
-    font-family: "Chakra Petch", sans-serif;
-    font-size: 14.5px;
-    font-weight: 700;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.16s ease;
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
   }
 
-  .tab-game-btn.active {
-    background: var(--gold-grad);
-    color: #1c1004;
-    border-color: #fff3b0;
-    box-shadow: 0 0 18px rgba(245, 197, 24, 0.45);
-    transform: translateY(-1px);
+  .btn:hover:not(:disabled) {
+    background: var(--bg-hover);
+    border-color: rgba(255, 255, 255, 0.2);
   }
 
-  .sanh-hai-game {
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #14180e;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .btn-danger {
+    background: rgba(224, 83, 83, 0.16);
+    border-color: rgba(224, 83, 83, 0.45);
+    color: #ff9898;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: rgba(224, 83, 83, 0.28);
+  }
+
+  .btn.active {
+    background: rgba(129, 182, 76, 0.2);
+    border-color: var(--accent);
+    color: #b7e883;
+  }
+
+  .main-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) 370px;
+    gap: 18px;
     align-items: start;
   }
 
-  /* ===== BÀN GAME TÀI XỈU SÒNG BÀI ===== */
-  .casino-table-card {
-    position: relative;
-    background: radial-gradient(ellipse at 50% 15%, #2b133d 0%, #13091f 75%);
-    border: 2.5px solid var(--gold-2);
-    border-radius: 22px;
-    padding: 16px;
-    box-shadow:
-      0 18px 40px rgba(0, 0, 0, 0.8),
-      inset 0 0 24px rgba(245, 197, 24, 0.15);
+  @media (max-width: 960px) {
+    .main-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
-  .table-header-badge {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-
-  .table-title {
-    font-family: "Chakra Petch", sans-serif;
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    background-image: var(--gold-grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .phien-badge {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11.5px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: rgba(0, 0, 0, 0.55);
-    border: 1px solid rgba(245, 197, 24, 0.35);
-    color: #fde047;
-  }
-
-  /* Khu vực TÀI - ĐĨA XÚC XẮC - XỈU */
-  .tx-arena {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 10px;
-    align-items: center;
-    margin: 8px 0 12px 0;
-  }
-
-  .cua-bet-box {
-    position: relative;
-    border-radius: 16px;
-    padding: 14px 8px;
-    text-align: center;
-    cursor: pointer;
-    border: 2px solid rgba(255, 255, 255, 0.15);
-    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
-  }
-
-  .cua-bet-box.tai { background: var(--tai-bg); }
-  .cua-bet-box.xiu { background: var(--xiu-bg); }
-
-  .cua-bet-box.selected.tai {
-    border-color: #fca5a5;
-    box-shadow: 0 0 22px rgba(239, 68, 68, 0.65), inset 0 0 14px rgba(254, 202, 202, 0.35);
-    transform: scale(1.03);
-  }
-
-  .cua-bet-box.selected.xiu {
-    border-color: #67e8f9;
-    box-shadow: 0 0 22px rgba(6, 182, 212, 0.65), inset 0 0 14px rgba(165, 243, 252, 0.35);
-    transform: scale(1.03);
-  }
-
-  .cua-bet-box.winner-glow {
-    animation: thangNhaySang 0.5s ease-in-out infinite alternate;
-  }
-
-  @keyframes thangNhaySang {
-    from { filter: brightness(1); }
-    to { filter: brightness(1.45); transform: scale(1.05); }
-  }
-
-  .cua-name {
-    font-family: "Chakra Petch", sans-serif;
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    line-height: 1.1;
-  }
-
-  .cua-bet-box.tai .cua-name { color: #fecaca; text-shadow: 0 0 12px #ef4444; }
-  .cua-bet-box.xiu .cua-name { color: #cffafe; text-shadow: 0 0 12px #06b6d4; }
-
-  .cua-range {
-    font-size: 11px;
-    color: rgba(255, 255, 255, 0.78);
-    margin-top: 2px;
-  }
-
-  .cua-my-bet {
-    margin-top: 8px;
-    padding: 3px 6px;
-    border-radius: 999px;
-    background: rgba(0, 0, 0, 0.55);
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11.5px;
-    color: #fde047;
-    font-weight: 800;
-  }
-
-  /* Đĩa & Bát Úp 3D */
-  .dia-xuc-xac-wrap {
-    position: relative;
-    width: 124px;
-    height: 124px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #3f3f46, #18181b 72%, #09090b);
-    border: 4px solid var(--gold-2);
-    box-shadow:
-      0 10px 24px rgba(0, 0, 0, 0.85),
-      inset 0 0 16px rgba(0, 0, 0, 0.9);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .dia-xuc-xac-wrap.rung-dia {
-    animation: rungDiaManh 0.12s infinite alternate;
-  }
-
-  @keyframes rungDiaManh {
-    0% { transform: translate(-4px, -3px) rotate(-6deg); }
-    100% { transform: translate(4px, 3px) rotate(6deg); }
-  }
-
-  .ba-vien-xi-ngau {
-    position: relative;
-    width: 84px;
-    height: 84px;
-  }
-
-  .xi-ngau-3d {
-    position: absolute;
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    background: linear-gradient(145deg, #ffffff, #e4e4e7);
-    border: 1.5px solid #a1a1aa;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.65);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    padding: 4px;
-    gap: 2px;
-  }
-
-  .xi-ngau-3d:nth-child(1) { top: 4px; left: 25px; transform: rotate(-8deg); }
-  .xi-ngau-3d:nth-child(2) { bottom: 6px; left: 6px; transform: rotate(12deg); }
-  .xi-ngau-3d:nth-child(3) { bottom: 6px; right: 6px; transform: rotate(-14deg); }
-
-  .pip-dot {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: transparent;
-  }
-
-  .pip-dot.on { background: #18181b; }
-  .pip-dot.red { background: #dc2626; }
-
-  /* Nắp Bát Nặn */
-  .bat-up-nan {
-    position: absolute;
-    inset: -3px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #f59e0b, #92400e 65%, #451a03);
-    border: 3px solid #fef08a;
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.8);
+  .board-column {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #fffbeb;
-    font-weight: 900;
-    font-size: 11px;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 0.35s ease, opacity 0.3s ease;
-    z-index: 5;
+    gap: 8px;
+    scroll-margin-top: 14px;
   }
 
-  .bat-up-nan.mo-bat {
-    transform: translate(55px, -65px) rotate(22deg) scale(0.85);
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  /* Soi cầu (Lịch sử chấm tròn như Sunwin) */
-  .soi-cau-strip {
+  .player-strip {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
-    padding: 6px 10px;
-    border-radius: 12px;
-    background: rgba(0, 0, 0, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    margin-bottom: 10px;
+    gap: 10px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 13px;
   }
 
-  .soi-cau-dots {
+  .player-info {
     display: flex;
-    gap: 5px;
     align-items: center;
-    overflow-x: auto;
+    gap: 10px;
+    min-width: 0;
   }
 
-  .cau-dot {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    font-size: 10px;
-    font-weight: 900;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  .avatar-chip {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    font-weight: 700;
     flex-shrink: 0;
   }
 
-  .cau-dot.T { background: #dc2626; color: #fff; border: 1px solid #fca5a5; }
-  .cau-dot.X { background: #0891b2; color: #fff; border: 1px solid #67e8f9; }
-  .cau-dot.B { background: #eab308; color: #18181b; border: 1px solid #fef08a; }
-
-  /* Khay Chip Casino tròn */
-  .casino-chips-tray {
-    display: flex;
-    justify-content: center;
-    gap: 7px;
-    flex-wrap: wrap;
-    margin: 10px 0;
+  .avatar-white {
+    background: #f3f1ed;
+    color: #1a1916;
   }
 
-  .poker-chip {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: 3px dashed #ffffff;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
-    font-weight: 800;
-    color: #ffffff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.65), inset 0 0 8px rgba(0, 0, 0, 0.45);
-    transition: transform 0.12s ease;
+  .avatar-black {
+    background: #141311;
+    color: #f3f1ed;
+    border: 1px solid rgba(255, 255, 255, 0.22);
   }
 
-  .poker-chip:active { transform: scale(0.92); }
-  .chip-1k { background: #2563eb; }
-  .chip-5k { background: #16a34a; }
-  .chip-10k { background: #d97706; }
-  .chip-50k { background: #dc2626; }
-  .chip-100k { background: #7c3aed; }
-  .chip-all { background: linear-gradient(135deg, #f5c518, #b45309); color: #1c1004; border-color: #fef08a; }
-
-  .bet-control-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    margin-top: 8px;
+  .player-name-wrap {
+    min-width: 0;
   }
 
-  .input-bet-game {
-    flex: 1;
-    min-width: 100px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    border: 1.5px solid var(--gold-2);
-    background: rgba(0, 0, 0, 0.65);
-    color: #fde047;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 15px;
-    font-weight: 800;
-    text-align: center;
-  }
-
-  .btn-action-3d {
-    padding: 11px 18px;
-    border-radius: 12px;
-    border: 1.5px solid #fef08a;
-    background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
-    color: #ffffff;
-    font-family: "Chakra Petch", sans-serif;
-    font-size: 16px;
+  .player-name {
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: 0.6px;
-    cursor: pointer;
-    box-shadow: 0 5px 0 #450a0a, 0 8px 18px rgba(220, 38, 38, 0.45);
-    transition: transform 0.1s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .btn-action-3d:active {
-    transform: translateY(3px);
-    box-shadow: 0 2px 0 #450a0a;
+  .captured-row {
+    font-size: 13px;
+    line-height: 1.2;
+    min-height: 16px;
+    color: var(--muted);
+    letter-spacing: 1px;
   }
 
-  .btn-action-3d:disabled { opacity: 0.5; cursor: not-allowed; }
-
-  /* ===== MÁY SLOT PG SOFT (NỔ HŨ) ===== */
-  .pg-machine-card {
-    position: relative;
-    background: radial-gradient(ellipse at 50% 10%, #3b0764 0%, #160726 78%);
-    border: 2.5px solid #e879f9;
-    border-radius: 22px;
-    padding: 16px;
-    box-shadow:
-      0 18px 40px rgba(0, 0, 0, 0.8),
-      inset 0 0 26px rgba(217, 70, 239, 0.22);
-  }
-
-  .pg-jackpot-board {
-    background: linear-gradient(180deg, #4c0519 0%, #881337 50%, #4c0519 100%);
-    border: 2px solid #fde047;
-    border-radius: 14px;
-    padding: 8px 12px;
-    text-align: center;
-    margin-bottom: 12px;
-    box-shadow: 0 0 20px rgba(250, 204, 21, 0.35);
-  }
-
-  .pg-jp-label {
-    font-size: 10.5px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-    color: #fef08a;
-  }
-
-  .pg-jp-value {
-    font-family: "JetBrains Mono", monospace;
-    font-size: clamp(20px, 5vw, 26px);
-    font-weight: 800;
-    background-image: var(--gold-grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .pg-reels-cabinet {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+  .top-strip-right {
+    display: flex;
+    align-items: center;
     gap: 8px;
-    padding: 12px;
-    border-radius: 16px;
-    background: #090312;
-    border: 2.5px solid #f5c518;
-    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.95);
-    margin-bottom: 10px;
+    flex-shrink: 0;
   }
 
-  /* Đường Payline giữa */
-  .pg-reels-cabinet::after {
-    content: "";
+  .board-code-chip {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(129, 182, 76, 0.16);
+    border: 1px solid rgba(129, 182, 76, 0.5);
+    color: #c8f39a;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .board-code-chip.visible {
+    display: inline-flex;
+  }
+
+  .board-code-chip code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13.5px;
+    letter-spacing: 0.14em;
+    color: #ffffff;
+  }
+
+  .turn-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .turn-pill.active {
+    background: rgba(129, 182, 76, 0.2);
+    color: #b8ea83;
+    border-color: rgba(129, 182, 76, 0.5);
+  }
+
+  .board-frame {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    border: 3px solid #35322d;
+    user-select: none;
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    width: 100%;
+    height: 100%;
+  }
+
+  .square {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .square.light { background: var(--sq-light); color: var(--sq-dark); }
+  .square.dark { background: var(--sq-dark); color: var(--sq-light); }
+  .square.light.last-move { background: var(--sq-last-light); }
+  .square.dark.last-move { background: var(--sq-last-dark); }
+  .square.selected { box-shadow: inset 0 0 0 4px var(--sq-select); }
+  .square.in-check { background: var(--sq-check) !important; }
+
+  .coord-rank, .coord-file {
     position: absolute;
-    left: 6px;
-    right: 6px;
-    top: 50%;
-    height: 2px;
-    background: rgba(250, 204, 21, 0.35);
+    font-size: 10px;
+    font-weight: 700;
     pointer-events: none;
+    line-height: 1;
   }
 
-  .pg-cell {
-    height: 66px;
+  .coord-rank { top: 3px; left: 4px; }
+  .coord-file { bottom: 3px; right: 4px; }
+
+  .legal-dot {
+    position: absolute;
+    width: 28%;
+    height: 28%;
+    border-radius: 50%;
+    background: rgba(20, 24, 14, 0.34);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .legal-ring {
+    position: absolute;
+    width: 82%;
+    height: 82%;
+    border-radius: 50%;
+    border: 4px solid rgba(20, 24, 14, 0.42);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .piece-svg {
+    width: 82%;
+    height: 82%;
+    position: relative;
+    z-index: 3;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+    transition: transform 0.14s ease;
+  }
+
+  .square:hover .piece-svg {
+    transform: scale(1.05);
+  }
+
+  #fx-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .promo-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.68);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 16px;
+  }
+
+  .promo-modal.open {
+    display: flex;
+  }
+
+  .promo-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    max-width: 340px;
+    width: 100%;
+  }
+
+  .promo-box h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .promo-choices {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .promo-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
     border-radius: 10px;
-    background: linear-gradient(180deg, #271242 0%, #170929 100%);
-    border: 1px solid rgba(232, 121, 249, 0.28);
+    padding: 8px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .promo-btn:hover {
+    border-color: var(--accent);
+    background: var(--bg-hover);
+  }
+
+  .sidebar {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: 27px;
-    position: relative;
+    gap: 12px;
   }
 
-  .pg-cell.mid-row {
-    border-color: rgba(250, 204, 21, 0.55);
-    background: linear-gradient(180deg, #3b1763 0%, #220b3d 100%);
-  }
-
-  .pg-cell.win-cell {
-    border: 2px solid #fde047;
-    box-shadow: 0 0 18px rgba(250, 204, 21, 0.85);
-    animation: thangNhaySang 0.35s infinite alternate;
-  }
-
-  .pg-cell.spinning {
-    animation: slotBlur 0.1s infinite;
-  }
-
-  @keyframes slotBlur {
-    0% { transform: translateY(-4px); filter: blur(1px); }
-    100% { transform: translateY(4px); filter: blur(1px); }
-  }
-
-  .pg-cell span.sym-tag {
-    font-family: "Chakra Petch", sans-serif;
-    font-size: 9.5px;
-    font-weight: 700;
-    color: #e9d5ff;
-    margin-top: 1px;
-  }
-
-  .btn-spin-pg {
-    width: 100%;
-    padding: 12px 18px;
-    border-radius: 14px;
-    border: 2px solid #fef08a;
-    background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
-    color: #ffffff;
-    font-family: "Chakra Petch", sans-serif;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    cursor: pointer;
-    box-shadow: 0 5px 0 #052e16, 0 8px 20px rgba(34, 197, 94, 0.45);
-    margin-top: 8px;
-  }
-
-  .btn-spin-pg:active { transform: translateY(3px); box-shadow: 0 2px 0 #052e16; }
-  .btn-spin-pg:disabled { opacity: 0.5; cursor: not-allowed; }
-
-  .status-banner-game {
-    text-align: center;
-    min-height: 26px;
-    font-weight: 800;
-    font-size: 13.5px;
-    padding: 4px 8px;
-    border-radius: 8px;
-    background: rgba(0, 0, 0, 0.45);
-    color: #fde047;
-  }
-
-  /* ===== BẢNG LỊCH SỬ / MENU / ĐĂNG NHẬP ===== */
-  .auth-portal-card {
-    position: relative;
-    z-index: 10;
-    max-width: 460px;
-    margin: 28px auto;
-    padding: 24px;
-    border-radius: 20px;
-    background: radial-gradient(circle at 50% 0%, #2b1342, #12091f 80%);
-    border: 2px solid var(--gold-2);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
-  }
-
-  .auth-portal-card h2 {
-    margin: 0 0 14px 0;
-    text-align: center;
-    font-family: "Chakra Petch", sans-serif;
-    font-size: 24px;
-    background-image: var(--gold-grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .btn-lobby-entry {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 10px;
+  .card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
     border-radius: 12px;
-    border: 1.5px solid #fef08a;
-    background: var(--gold-grad);
-    color: #1c1004;
-    font-family: "Chakra Petch", sans-serif;
-    font-size: 17px;
+    padding: 14px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .mode-tab {
+    padding: 8px 6px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--muted);
+    font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
   }
 
-  .btn-lobby-entry.secondary {
-    background: rgba(255, 255, 255, 0.08);
-    color: #fde047;
-    border-color: rgba(245, 197, 24, 0.45);
+  .mode-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #14180e;
   }
 
-  .form-field-game {
-    width: 100%;
-    padding: 10px 12px;
-    margin: 6px 0 12px 0;
-    border-radius: 10px;
-    border: 1px solid rgba(245, 197, 24, 0.4);
-    background: rgba(0, 0, 0, 0.6);
-    color: #fff;
-    font-family: inherit;
-    font-size: 14px;
-  }
-
-  .modal-panel-game {
-    position: relative;
-    z-index: 10;
-    max-width: 820px;
-    margin: 14px auto;
-    padding: 18px;
-    border-radius: 18px;
-    background: var(--panel-dark);
-    border: 1.5px solid var(--panel-border);
-  }
-
-  .modal-panel-game h3 {
-    margin: 0 0 12px 0;
-    font-family: "Chakra Petch", sans-serif;
-    color: #fde047;
-  }
-
-  .history-row-item {
+  .field-row {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
     gap: 8px;
-    padding: 8px 10px;
+    margin-bottom: 8px;
+  }
+
+  .input {
+    width: 100%;
+    padding: 8px 11px;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.04);
-    margin-bottom: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 13.5px;
+  }
+
+  .input.code-input {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 15px;
+    letter-spacing: 0.22em;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .room-banner {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+
+  .room-code-big {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: #b7e883;
+  }
+
+  .status-banner {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border-left: 4px solid var(--accent);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .status-banner.check {
+    border-left-color: var(--danger);
+    background: rgba(224, 83, 83, 0.14);
+    color: #ffb0b0;
+  }
+
+  .status-banner.gameover {
+    border-left-color: var(--warn);
+    background: rgba(229, 169, 60, 0.15);
+    color: #ffd88a;
+  }
+
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .moves-box {
+    max-height: 155px;
+    overflow-y: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .chat-messages {
+    max-height: 140px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
     font-size: 12.5px;
   }
 
-  .dropdown-menu-game {
-    position: absolute;
-    right: 12px;
-    top: 56px;
-    min-width: 220px;
-    background: #180e29;
-    border: 1.5px solid var(--gold-2);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85);
-    z-index: 600;
+  .chat-msg {
+    word-break: break-word;
   }
 
-  .dropdown-menu-game button {
-    display: block;
-    width: 100%;
-    text-align: left;
-    padding: 11px 14px;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    color: #f4f4f5;
-    font-family: inherit;
-    font-size: 13.5px;
-    font-weight: 700;
-    cursor: pointer;
+  .chat-msg strong {
+    color: #b7e883;
   }
 
-  .dropdown-menu-game button:hover {
-    background: rgba(245, 197, 24, 0.15);
-    color: #fde047;
-  }
-
-  .toast-khung {
-    position: fixed;
-    top: 64px;
-    left: 50%;
-    transform: translateX(-50%) translateY(-14px);
-    background: rgba(20, 11, 36, 0.96);
-    border: 1.5px solid var(--gold-2);
-    color: #fde047;
-    padding: 9px 18px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 800;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.2s ease;
-    z-index: 999;
-  }
-
-  .toast-khung.hien { opacity: 1; transform: translateX(-50%) translateY(0); }
-  .toast-khung.toast-ok { border-color: #4ade80; color: #4ade80; }
-  .toast-khung.toast-err { border-color: #f87171; color: #fca5a5; }
-
-  .bang-gs-game { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .bang-gs-game th, .bang-gs-game td { border: 1px solid rgba(255, 255, 255, 0.1); padding: 8px; text-align: left; }
-  .bang-gs-game th { color: #fde047; }
-
-  footer.chan-trang-game {
-    position: relative;
-    z-index: 10;
-    text-align: center;
-    font-size: 11.5px;
-    color: var(--text-muted);
-    margin-top: 24px;
-    padding: 0 12px;
+  .hint-text {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
   }
 </style>
 </head>
 <body>
+<canvas id="snow-canvas"></canvas>
 
-<div id="toast-thong-bao" class="toast-khung"></div>
-
-<!-- TOP HUD -->
-<header class="game-hud-top">
-  <div class="hud-inner">
-    <button type="button" class="brand-game-logo" onclick="veSanhChinh()">
-      <span>🎰 KHOXIU CLUB</span>
-    </button>
-
-    <div id="hud-tai-khoan" class="hud-player-box" style="display: none;">
-      <div class="hud-avatar-frame">
-        <div id="hud-avatar-icon" class="hud-avatar-inner">😎</div>
-        <span id="hud-vip-badge" class="hud-vip-tag" style="display: none;">VIP</span>
-      </div>
-
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">♛</div>
       <div>
-        <div id="hud-username" style="font-size:12.5px;font-weight:800;color:#fff;"></div>
-        <div style="font-size:10.5px;color:#a1a1aa;" id="hud-rank-label">Lv.1 Tân Thủ</div>
+        <h1>Cờ Vua Trực Tuyến</h1>
+        <span>Firebase Realtime • Mã phòng 6 chữ số • AI &amp; 2 người</span>
       </div>
-
-      <div class="hud-wallet">
-        <span style="font-size:15px;">🪙</span>
-        <span id="hud-coin-balance" class="hud-coin-val">0</span>
-        <button type="button" class="btn-plus-coin" title="Nhận thêm tiền ảo" onclick="nhanLocTienAo()">+</button>
-      </div>
-
-      <button type="button" id="btn-sound-toggle" class="btn-hud-icon" onclick="batTatAmThanh()">🔊 SFX</button>
-      <button type="button" class="btn-hud-icon" onclick="batTatMenuGame()">☰</button>
     </div>
-  </div>
 
-  <div id="dropdown-menu-game" class="dropdown-menu-game" style="display: none;">
-    <button type="button" onclick="veSanhChinh()">🎮 Sảnh Game Chính</button>
-    <button type="button" onclick="moPanelPhu('panel-nap-ao')">🪙 Nạp Tiền Ảo &amp; VIP</button>
-    <button type="button" onclick="moPanelPhu('panel-lich-su')">📜 Lịch Sử Cược</button>
-    <button type="button" id="menu-admin-gs" style="display: none;" onclick="moPanelPhu('panel-admin')">🛡️ Quản Lý Người Chơi</button>
-    <button type="button" style="color:#f87171;" onclick="dangXuat()">🚪 Thoát Game</button>
-  </div>
-</header>
-
-<!-- THANH THÔNG BÁO CHẠY NGANG -->
-<div class="ticker-bar">
-  <div class="ticker-track">
-    🔥 CHÀO MỪNG ĐẾN VỚI KHOXIU CLUB (TIỀN ẢO MÔ PHỎNG) • 🎲 TÀI XỈU CÂN BẢNG 1:1 — BẤM VÀO BÁT ĐỂ NẶN XÚC XẮC • 👑 PG NỔ HŨ JACKPOT TÍCH LŨY LIÊN TỤC — TRÚNG 3 BIỂU TƯỢNG 👑 NỔ TOÀN BỘ HŨ!
-  </div>
-</div>
-
-<!-- CỔNG ĐĂNG NHẬP / ĐĂNG KÝ -->
-<div id="khu-vuc-xac-thuc" class="auth-portal-card">
-  <h2>🎰 CỔNG GAME KHOXIU</h2>
-  <div id="hai-dong-lua-chon">
-    <button type="button" class="btn-lobby-entry" onclick="hienFormDangNhap()">▶ VÀO SẢNH GAME (ĐĂNG NHẬP)</button>
-    <button type="button" class="btn-lobby-entry secondary" onclick="hienFormDangKy()">＋ TẠO TÀI KHOẢN (+100.000 XU)</button>
-  </div>
-
-  <form id="form-dang-nhap" style="display: none;" onsubmit="return xuLyDangNhap()">
-    <label style="font-size:13px;font-weight:700;">Tài khoản</label>
-    <input type="text" id="taikhoan" class="form-field-game" placeholder="Nhập tên nhân vật...">
-    <label style="font-size:13px;font-weight:700;">Mật khẩu</label>
-    <input type="password" id="matkhau" class="form-field-game" placeholder="Nhập mật khẩu...">
-    <button type="submit" class="btn-lobby-entry">ĐĂNG NHẬP NGAY</button>
-    <button type="button" class="btn-lobby-entry secondary" onclick="veHaiDongLuaChon()">Quay lại</button>
-    <div id="loi-dang-nhap" style="color:#f87171;font-size:13px;font-weight:700;text-align:center;"></div>
-  </form>
-
-  <form id="form-dang-ky" style="display: none;" onsubmit="return xuLyDangKy()">
-    <div style="font-size:12px;color:#d4d4d8;margin-bottom:8px;">
-      Tài khoản 6–15 ký tự (chữ hoa, chữ thường, số) • Mật khẩu có ít nhất 1 ký tự đặc biệt.
+    <div class="top-controls">
+      <button id="btn-snow" class="btn active" type="button">❄️ Tuyết: Bật</button>
+      <button id="btn-sound" class="btn active" type="button">🔊 Âm thanh: Bật</button>
+      <button id="btn-flip" class="btn" type="button">🔄 Lật bàn</button>
     </div>
-    <label style="font-size:13px;font-weight:700;">Tên nhân vật</label>
-    <input type="text" id="dk-taikhoan" maxlength="15" class="form-field-game" placeholder="VD: Phuc2026">
-    <label style="font-size:13px;font-weight:700;">Mật khẩu</label>
-    <input type="password" id="dk-matkhau" class="form-field-game" placeholder="VD: matkhau@123">
-    <label style="font-size:13px;font-weight:700;">Nhập lại mật khẩu</label>
-    <input type="password" id="dk-nhaplaimk" class="form-field-game">
-    <button type="submit" class="btn-lobby-entry">TẠO TÀI KHOẢN &amp; NHẬN 100K XU</button>
-    <button type="button" class="btn-lobby-entry secondary" onclick="veHaiDongLuaChon()">Quay lại</button>
-    <div id="loi-dang-ky" style="color:#f87171;font-size:13px;font-weight:700;text-align:center;"></div>
-  </form>
-</div>
+  </header>
 
-<!-- SẢNH GAME CHÍNH -->
-<main id="sanh-game-chinh" class="lobby-container" style="display: none;">
-  <div class="game-tabs-bar">
-    <button type="button" id="tab-all" class="tab-game-btn active" onclick="chonTabGame('all')">🔥 TẤT CẢ BÀN CHƠI</button>
-    <button type="button" id="tab-tx" class="tab-game-btn" onclick="chonTabGame('tx')">🎲 BÀN TÀI XỈU</button>
-    <button type="button" id="tab-pg" class="tab-game-btn" onclick="chonTabGame('pg')">👑 PG NỔ HŨ</button>
-  </div>
-
-  <div class="sanh-hai-game">
-    <!-- BÀN 1: TÀI XỈU SÒNG BÀI -->
-    <section id="card-tai-xiu" class="casino-table-card">
-      <div class="table-header-badge">
-        <span class="table-title">🎲 TÀI XỈU MD5 ẢO</span>
-        <span id="tx-phien-id" class="phien-badge">#PHIÊN 1001</span>
-      </div>
-
-      <div class="tx-arena">
-        <!-- CỬA TÀI -->
-        <div id="box-cua-tai" class="cua-bet-box tai selected" onclick="chonCuaTaiXiu('TAI')">
-          <div class="cua-name">TÀI</div>
-          <div class="cua-range">11 – 17 ĐIỂM</div>
-          <div id="bet-display-tai" class="cua-my-bet">Cược: 5.000</div>
-        </div>
-
-        <!-- ĐĨA XÚC XẮC & BÁT NẶN -->
-        <div id="dia-xuc-xac" class="dia-xuc-xac-wrap">
-          <div class="ba-vien-xi-ngau">
-            <div id="die-1" class="xi-ngau-3d"></div>
-            <div id="die-2" class="xi-ngau-3d"></div>
-            <div id="die-3" class="xi-ngau-3d"></div>
-          </div>
-          <div id="bat-nan-overlay" class="bat-up-nan mo-bat" onclick="moBatNan()">
-            <span style="font-size:20px;">🥣</span>
-            <span>CHẠM MỞ BÁT</span>
+  <main class="main-grid">
+    <section class="board-column" id="board-column">
+      <div class="player-strip" id="top-player-strip">
+        <div class="player-info">
+          <div class="avatar-chip avatar-black" id="top-avatar">♚</div>
+          <div class="player-name-wrap">
+            <div class="player-name" id="top-name">Đen</div>
+            <div class="captured-row" id="top-captured"></div>
           </div>
         </div>
-
-        <!-- CỬA XỈU -->
-        <div id="box-cua-xiu" class="cua-bet-box xiu" onclick="chonCuaTaiXiu('XIU')">
-          <div class="cua-name">XỈU</div>
-          <div class="cua-range">4 – 10 ĐIỂM</div>
-          <div id="bet-display-xiu" class="cua-my-bet">Cược: 0</div>
+        <div class="top-strip-right">
+          <button id="board-code-chip" class="board-code-chip" type="button" title="Nhấn để sao chép mã phòng">
+            <span>Phòng</span>
+            <code id="board-code-value">------</code>
+          </button>
+          <span class="turn-pill" id="top-turn-pill">Lượt Đen</span>
         </div>
       </div>
 
-      <div id="tx-status-text" class="status-banner-game">
-        Chọn cửa TÀI hoặc XỈU rồi bấm LẮC!
+      <div class="board-frame">
+        <div class="board" id="board"></div>
+        <canvas id="fx-canvas"></canvas>
       </div>
 
-      <!-- SOI CẦU -->
-      <div class="soi-cau-strip" style="margin-top:10px;">
-        <span style="font-size:11px;font-weight:800;color:#a1a1aa;white-space:nowrap;">SOI CẦU:</span>
-        <div id="soi-cau-dots" class="soi-cau-dots"></div>
-      </div>
-
-      <!-- KHAY CHIP POKER -->
-      <div class="casino-chips-tray">
-        <button type="button" class="poker-chip chip-1k" onclick="datMucCuocTx(1000)">1K</button>
-        <button type="button" class="poker-chip chip-5k" onclick="datMucCuocTx(5000)">5K</button>
-        <button type="button" class="poker-chip chip-10k" onclick="datMucCuocTx(10000)">10K</button>
-        <button type="button" class="poker-chip chip-50k" onclick="datMucCuocTx(50000)">50K</button>
-        <button type="button" class="poker-chip chip-100k" onclick="datMucCuocTx(100000)">100K</button>
-        <button type="button" class="poker-chip chip-all" onclick="allInTx()">ALL</button>
-      </div>
-
-      <div class="bet-control-row">
-        <input type="number" id="input-cuoc-tx" class="input-bet-game" min="100" step="100" value="5000" oninput="capNhatHienThiCuaCuoc()">
-        <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#fde047;cursor:pointer;">
-          <input type="checkbox" id="chk-che-do-nan"> Nặn bát
-        </label>
-        <button type="button" id="btn-lac-tx" class="btn-action-3d" onclick="quayTaiXiu()">🎲 LẮC</button>
+      <div class="player-strip" id="bottom-player-strip">
+        <div class="player-info">
+          <div class="avatar-chip avatar-white" id="bottom-avatar">♔</div>
+          <div class="player-name-wrap">
+            <div class="player-name" id="bottom-name">Trắng</div>
+            <div class="captured-row" id="bottom-captured"></div>
+          </div>
+        </div>
+        <span class="turn-pill active" id="bottom-turn-pill">Lượt Trắng</span>
       </div>
     </section>
 
-    <!-- BÀN 2: MÁY PG NỔ HŨ -->
-    <section id="card-pg-slot" class="pg-machine-card">
-      <div class="table-header-badge">
-        <span class="table-title" style="background-image:linear-gradient(180deg,#f5d0fe,#e879f9,#a21caf);">👑 PG FORTUNE SLOT</span>
-        <span class="phien-badge" style="border-color:#e879f9;color:#f5d0fe;">3x3 PAYLINE</span>
+    <aside class="sidebar">
+      <div class="card">
+        <div class="card-title">Chế độ chơi</div>
+        <div class="mode-tabs">
+          <button class="mode-tab active" data-mode="online" type="button">🌐 Online 6 số</button>
+          <button class="mode-tab" data-mode="ai" type="button">🤖 Đấu máy</button>
+          <button class="mode-tab" data-mode="local" type="button">👥 2 người</button>
+        </div>
+
+        <div id="panel-online">
+          <div class="field-row">
+            <input id="player-name-input" class="input" type="text" maxlength="20" placeholder="Tên của bạn (VD: Hoàng Phúc)" />
+          </div>
+          <div class="field-row">
+            <button id="btn-create-room" class="btn btn-primary" style="flex:1" type="button">＋ Tạo phòng 6 số</button>
+          </div>
+          <div class="field-row">
+            <input id="join-code-input" class="input code-input" type="text" maxlength="6" inputmode="numeric" placeholder="000000" />
+            <button id="btn-join-room" class="btn" type="button">Vào phòng</button>
+          </div>
+          <div class="room-banner" id="room-banner">
+            Chưa vào phòng. Tạo mã 6 số hoặc nhập mã của bạn bè để chơi khác máy.
+          </div>
+        </div>
+
+        <div id="panel-ai" style="display:none">
+          <div class="field-row">
+            <select id="ai-side-select" class="input">
+              <option value="w">Bạn cầm Trắng (đi trước)</option>
+              <option value="b">Bạn cầm Đen (máy đi trước)</option>
+            </select>
+            <select id="ai-depth-select" class="input">
+              <option value="1">Máy: Dễ</option>
+              <option value="2" selected>Máy: Vừa</option>
+              <option value="3">Máy: Khó</option>
+            </select>
+          </div>
+          <p class="hint-text">Hỗ trợ nhập thành, bắt tốt qua đường, phong cấp và phát hiện chiếu hết/hòa.</p>
+        </div>
+
+        <div id="panel-local" style="display:none">
+          <p class="hint-text">Chơi luân phiên Trắng — Đen ngay trên cùng một thiết bị.</p>
+        </div>
+
+        <div class="action-bar">
+          <button id="btn-new-game" class="btn btn-primary" style="flex:1" type="button">Ván mới</button>
+          <button id="btn-undo" class="btn" type="button">↩ Đi lại</button>
+          <button id="btn-resign" class="btn btn-danger" type="button">🏳 Đầu hàng</button>
+        </div>
       </div>
 
-      <div class="pg-jackpot-board">
-        <div class="pg-jp-label">🏆 GRAND JACKPOT TÍCH LŨY</div>
-        <div id="pg-jackpot-val" class="pg-jp-value">500.000</div>
+      <div class="card">
+        <div class="status-banner" id="status-banner">Lượt của Trắng</div>
       </div>
 
-      <div id="pg-reels-grid" class="pg-reels-cabinet"></div>
-
-      <div id="pg-status-text" class="status-banner-game" style="color:#f5d0fe;">
-        Trúng 3 biểu tượng hàng giữa để nhận thưởng • 3x 👑 NỔ HŨ!
+      <div class="card">
+        <div class="card-title">
+          <span>Lịch sử nước đi</span>
+          <span id="move-count-badge">0 nước</span>
+        </div>
+        <div class="moves-box" id="moves-box">Chưa có nước đi nào.</div>
       </div>
 
-      <div class="casino-chips-tray">
-        <button type="button" class="poker-chip chip-1k" onclick="datMucCuocPg(1000)">1K</button>
-        <button type="button" class="poker-chip chip-5k" onclick="datMucCuocPg(5000)">5K</button>
-        <button type="button" class="poker-chip chip-10k" onclick="datMucCuocPg(10000)">10K</button>
-        <button type="button" class="poker-chip chip-50k" onclick="datMucCuocPg(50000)">50K</button>
-        <button type="button" class="poker-chip chip-all" onclick="allInPg()">ALL</button>
+      <div class="card" id="chat-card">
+        <div class="card-title">Trò chuyện phòng</div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-msg" style="color:var(--muted)">Vào phòng 6 số để trò chuyện với đối thủ.</div>
+        </div>
+        <form class="field-row" id="chat-form" style="margin-bottom:0">
+          <input id="chat-input" class="input" type="text" maxlength="160" placeholder="Nhắn tin..." disabled />
+          <button id="chat-send" class="btn" type="submit" disabled>Gửi</button>
+        </form>
       </div>
+    </aside>
+  </main>
+</div>
 
-      <div class="bet-control-row">
-        <input type="number" id="input-cuoc-pg" class="input-bet-game" style="border-color:#e879f9;" min="100" step="100" value="5000">
-        <button type="button" id="btn-quay-pg" class="btn-spin-pg" style="margin-top:0;flex:1;" onclick="quayPgSlot()">⚡ QUAY HŨ</button>
-      </div>
-    </section>
+<div class="promo-modal" id="promo-modal">
+  <div class="promo-box">
+    <h3>Chọn quân phong cấp</h3>
+    <div class="promo-choices" id="promo-choices"></div>
   </div>
-</main>
+</div>
 
-<!-- CÁC PANEL PHỤ (NẠP ẢO, LỊCH SỬ, ADMIN) -->
-<section id="panel-nap-ao" class="modal-panel-game" style="display: none;">
-  <h3>🪙 Nạp Xu Ảo &amp; Đặc Quyền VIP</h3>
-  <p style="font-size:13px;color:#d4d4d8;">Số dư xu ảo miễn phí dùng để trải nghiệm tất cả các bàn chơi:</p>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-    <button type="button" class="btn-hud-icon" onclick="congXuAo(50000)">+50.000 Xu</button>
-    <button type="button" class="btn-hud-icon" onclick="congXuAo(200000)">+200.000 Xu</button>
-    <button type="button" class="btn-hud-icon" onclick="congXuAo(1000000)">+1.000.000 Xu</button>
-    <button type="button" class="btn-hud-icon" style="border-color:#4ade80;color:#4ade80;" onclick="muaVipAo()">👑 Kích hoạt VIP (100.000 Xu)</button>
-  </div>
-  <button type="button" class="btn-hud-icon" onclick="veSanhChinh()">← Quay lại Sảnh Game</button>
-</section>
-
-<section id="panel-lich-su" class="modal-panel-game" style="display: none;">
-  <h3>📜 Lịch Sử Phiên Cược</h3>
-  <div id="list-history-box"></div>
-  <div style="margin-top:10px;display:flex;gap:8px;">
-    <button type="button" class="btn-hud-icon" style="color:#f87171;" onclick="xoaLichSu()">Xóa lịch sử</button>
-    <button type="button" class="btn-hud-icon" onclick="veSanhChinh()">← Quay lại Sảnh Game</button>
-  </div>
-</section>
-
-<section id="panel-admin" class="modal-panel-game" style="display: none;">
-  <h3>🛡️ Quản Lý Tài Khoản &amp; Xu Ảo (Admin)</h3>
-  <table class="bang-gs-game">
-    <thead>
-      <tr><th>Tài Khoản</th><th>VIP</th><th>Xu Ảo</th><th>Thao Tác</th></tr>
-    </thead>
-    <tbody id="tbody-admin-users"></tbody>
-  </table>
-  <button type="button" class="btn-hud-icon" style="margin-top:10px;" onclick="veSanhChinh()">← Quay lại Sảnh Game</button>
-</section>
-
-<footer class="chan-trang-game">
-  KHOXIU CLUB 🎰 — Trò chơi mô phỏng Tài Xỉu &amp; PG Slot sử dụng 100% tiền ảo giải trí, không quy đổi tiền thật.
-</footer>
-
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-  const CONFIG = {
-    storageKey: "danh_sach_tai_khoan_kc",
-    sessionKey: "phien_dang_nhap_kc",
-    historyKey: "lich_su_game_khoxiu_kc",
-    jackpotKey: "jackpot_pg_khoxiu_kc",
-    cauKey: "soi_cau_tx_khoxiu_kc",
-    adminUsername: "PhucADMIN",
-    adminPassword: "phuc2009.?"
+(() => {
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyAszTRW2V61L35treIk2FMVba3SJKo_C1g",
+    authDomain: "khofilm-sync.firebaseapp.com",
+    databaseURL: "https://khofilm-sync-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "khofilm-sync",
+    storageBucket: "khofilm-sync.firebasestorage.app",
+    messagingSenderId: "334189276455",
+    appId: "1:334189276455:web:f7b6d3988d462649e70d02",
+    measurementId: "G-NR1KWBL11Z"
   };
 
-  const PG_ITEMS = [
-    { icon: "👑", tag: "JACKPOT", mult: 10 },
-    { icon: "💎", tag: "x6", mult: 6 },
-    { icon: "🐉", tag: "x5", mult: 5 },
-    { icon: "🍀", tag: "x3", mult: 3 },
-    { icon: "🍒", tag: "x2.5", mult: 2.5 },
-    { icon: "🔔", tag: "x2", mult: 2 }
-  ];
-
-  /* Bản đồ chấm xúc xắc 3x3 */
-  const DICE_PIPS = {
-    1: [0,0,0, 0,2,0, 0,0,0],
-    2: [1,0,0, 0,0,0, 0,0,1],
-    3: [1,0,0, 0,1,0, 0,0,1],
-    4: [2,0,2, 0,0,0, 2,0,2],
-    5: [1,0,1, 0,1,0, 1,0,1],
-    6: [1,0,1, 1,0,1, 1,0,1]
-  };
-
-  const state = {
-    user: "",
-    cuaTx: "TAI",
-    spinningTx: false,
-    spinningPg: false,
-    pendingTxResult: null,
-    soundOn: true,
-    phienNum: 1001,
-    toastTimer: null
-  };
-
-  /* Hiệu ứng âm thanh tổng hợp nhẹ bằng Web Audio API */
-  function playTone(freq, type, dur) {
-    if (!state.soundOn) return;
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = type || "sine";
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.08, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + dur);
-    } catch (e) {}
-  }
-
-  function batTatAmThanh() {
-    state.soundOn = !state.soundOn;
-    const btn = document.getElementById("btn-sound-toggle");
-    if (btn) btn.innerText = state.soundOn ? "🔊 SFX" : "🔇 Tắt";
-  }
-
-  function readJson(k, fb) {
-    try {
-      const r = localStorage.getItem(k);
-      return r ? JSON.parse(r) : fb;
-    } catch (e) { return fb; }
-  }
-
-  function writeJson(k, v) {
-    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
-  }
-
-  function formatNum(n) {
-    return Math.max(0, Math.floor(Number(n) || 0)).toLocaleString("vi-VN");
-  }
-
-  function hienToast(msg, loai) {
-    const el = document.getElementById("toast-thong-bao");
-    if (!el) return;
-    el.className = "toast-khung" + (loai === "ok" ? " toast-ok" : (loai === "err" ? " toast-err" : ""));
-    el.innerText = msg;
-    el.classList.add("hien");
-    if (state.toastTimer) clearTimeout(state.toastTimer);
-    state.toastTimer = setTimeout(function() { el.classList.remove("hien"); }, 2200);
-  }
-
-  function layDsTk() {
-    const d = readJson(CONFIG.storageKey, {});
-    return (d && typeof d === "object" && !Array.isArray(d)) ? d : {};
-  }
-
-  function layTk(tk) {
-    if (!tk) return null;
-    const ds = layDsTk();
-    if (tk === CONFIG.adminUsername) {
-      const s = ds[tk] || {};
-      return { matKhau: s.matKhau || CONFIG.adminPassword, isVip: true, soDu: typeof s.soDu === "number" ? s.soDu : 5000000 };
+  let db = null;
+  let onlineReady = false;
+  try {
+    if (window.firebase && FIREBASE_CONFIG.databaseURL) {
+      const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+      db = app.database();
+      onlineReady = true;
     }
-    const raw = ds[tk];
-    if (!raw) return null;
-    if (typeof raw === "string") return { matKhau: raw, isVip: false, soDu: 100000 };
-    return { matKhau: raw.matKhau || "", isVip: !!raw.isVip, soDu: Number(raw.soDu) || 0 };
+  } catch (err) {
+    console.warn("Firebase init error:", err);
   }
 
-  function luuTk(tk, info) {
-    const ds = layDsTk();
-    ds[tk] = {
-      matKhau: info.matKhau || "",
-      isVip: tk === CONFIG.adminUsername ? true : !!info.isVip,
-      soDu: Math.max(0, Math.floor(Number(info.soDu) || 0))
+  const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
+  const PIECE_VALUES = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
+  const CAPTURED_GLYPHS = { w: { q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" }, b: { q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" } };
+
+  const PST = {
+    p: [
+      [0,  0,  0,  0,  0,  0,  0,  0],
+      [50, 50, 50, 50, 50, 50, 50, 50],
+      [10, 10, 20, 30, 30, 20, 10, 10],
+      [5,  5, 10, 25, 25, 10,  5,  5],
+      [0,  0,  0, 20, 20,  0,  0,  0],
+      [5, -5,-10,  0,  0,-10, -5,  5],
+      [5, 10, 10,-20,-20, 10, 10,  5],
+      [0,  0,  0,  0,  0,  0,  0,  0]
+    ],
+    n: [
+      [-50,-40,-30,-30,-30,-30,-40,-50],
+      [-40,-20,  0,  0,  0,  0,-20,-40],
+      [-30,  0, 10, 15, 15, 10,  0,-30],
+      [-30,  5, 15, 20, 20, 15,  5,-30],
+      [-30,  0, 15, 20, 20, 15,  0,-30],
+      [-30,  5, 10, 15, 15, 10,  5,-30],
+      [-40,-20,  0,  5,  5,  0,-20,-40],
+      [-50,-40,-30,-30,-30,-30,-40,-50]
+    ],
+    b: [
+      [-20,-10,-10,-10,-10,-10,-10,-20],
+      [-10,  0,  0,  0,  0,  0,  0,-10],
+      [-10,  0,  5, 10, 10,  5,  0,-10],
+      [-10,  5,  5, 10, 10,  5,  5,-10],
+      [-10,  0, 10, 10, 10, 10,  0,-10],
+      [-10, 10, 10, 10, 10, 10, 10,-10],
+      [-10,  5,  0,  0,  0,  0,  5,-10],
+      [-20,-10,-10,-10,-10,-10,-10,-20]
+    ],
+    r: [
+      [0,  0,  0,  0,  0,  0,  0,  0],
+      [5, 10, 10, 10, 10, 10, 10,  5],
+      [-5,  0,  0,  0,  0,  0,  0, -5],
+      [-5,  0,  0,  0,  0,  0,  0, -5],
+      [-5,  0,  0,  0,  0,  0,  0, -5],
+      [-5,  0,  0,  0,  0,  0,  0, -5],
+      [-5,  0,  0,  0,  0,  0,  0, -5],
+      [0,  0,  0,  5,  5,  0,  0,  0]
+    ],
+    q: [
+      [-20,-10,-10, -5, -5,-10,-10,-20],
+      [-10,  0,  0,  0,  0,  0,  0,-10],
+      [-10,  0,  5,  5,  5,  5,  0,-10],
+      [-5,   0,  5,  5,  5,  5,  0, -5],
+      [0,    0,  5,  5,  5,  5,  0, -5],
+      [-10,  5,  5,  5,  5,  5,  0,-10],
+      [-10,  0,  5,  0,  0,  0,  0,-10],
+      [-20,-10,-10, -5, -5,-10,-10,-20]
+    ],
+    k: [
+      [-30,-40,-40,-50,-50,-40,-40,-30],
+      [-30,-40,-40,-50,-50,-40,-40,-30],
+      [-30,-40,-40,-50,-50,-40,-40,-30],
+      [-30,-40,-40,-50,-50,-40,-40,-30],
+      [-20,-30,-30,-40,-40,-30,-30,-20],
+      [-10,-20,-20,-20,-20,-20,-20,-10],
+      [20, 20,  0,  0,  0,  0, 20, 20],
+      [20, 30, 10,  0,  0, 10, 30, 20]
+    ]
+  };
+
+  function pieceSvgMarkup(color, type) {
+    const isWhite = color === "w";
+    const fill = isWhite ? "#fffdf7" : "#22201d";
+    const stroke = isWhite ? "#1c1a17" : "#f7f4ec";
+    const accent = isWhite ? "#e6e0d0" : "#3a3630";
+
+    const paths = {
+      p: `<circle cx="22.5" cy="14" r="6.2" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>
+          <path d="M15 35.5c1.2-6.5 4.2-10.5 7.5-11.5 3.3 1 6.3 5 7.5 11.5H15z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+          <rect x="11.5" y="35.5" width="22" height="4" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`,
+      r: `<path d="M13 13h4v3.5h3.5V13h4v3.5H28V13h4v8l-3 3v11H16V24l-3-3v-8z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+          <rect x="11" y="35" width="23" height="4.5" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`,
+      n: `<path d="M14.5 35.5c.5-7.5 3.2-12.5 8-15.5l-2.2-3.2 4.8-2.8c4.8 1.4 8.4 5.6 8.4 11.6 0 4.5-1.5 7.8-2.5 10.1H14.5z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="19.5" cy="16.5" r="1.5" fill="${stroke}"/>
+          <path d="M24.5 19.5c2.4 1.5 3.8 4.2 3.5 7.5" fill="none" stroke="${accent}" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="11.5" y="35.5" width="22" height="4" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`,
+      b: `<circle cx="22.5" cy="9.5" r="2.6" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+          <path d="M22.5 12.5c-5.5 4-7.5 9.5-5.5 16l2.5 3h6l2.5-3c2-6.5 0-12-5.5-16z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M19.5 19l6 5M25.5 19l-4 3.5" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="11.5" y="35.5" width="22" height="4" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`,
+      q: `<circle cx="10.5" cy="15.5" r="2.3" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
+          <circle cx="16.5" cy="12.5" r="2.3" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
+          <circle cx="22.5" cy="11" r="2.5" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
+          <circle cx="28.5" cy="12.5" r="2.3" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
+          <circle cx="34.5" cy="15.5" r="2.3" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
+          <path d="M11.5 17.8l3.5 17.7h15l3.5-17.7-5 7.5-6-11.5-6 11.5-5-7.5z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+          <rect x="11.5" y="35.5" width="22" height="4" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`,
+      k: `<path d="M22.5 7.5v7M19.2 10.8h6.6" stroke="${stroke}" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M22.5 14.5c-4.5 0-8.5 3.5-8.5 8.5 0 4.5 2.5 8.5 4.5 12.5h8c2-4 4.5-8 4.5-12.5 0-5-4-8.5-8.5-8.5z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M22.5 15v20.5" stroke="${accent}" stroke-width="1.8"/>
+          <rect x="11.5" y="35.5" width="22" height="4" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
     };
-    writeJson(CONFIG.storageKey, ds);
+
+    return `<svg class="piece-svg" viewBox="0 0 45 45" aria-hidden="true">${paths[type] || ""}</svg>`;
   }
 
-  function capNhatHud() {
-    if (!state.user) return;
-    const info = layTk(state.user);
-    const soDu = info ? info.soDu : 0;
-    document.getElementById("hud-coin-balance").innerText = formatNum(soDu);
-    document.getElementById("hud-vip-badge").style.display = (info && info.isVip) ? "inline-block" : "none";
+  let audioCtx = null;
+  let soundEnabled = true;
 
-    const hist = (readJson(CONFIG.historyKey, {})[state.user]) || [];
-    const lv = Math.min(99, 1 + Math.floor(hist.length / 3));
-    document.getElementById("hud-rank-label").innerText = "Lv." + lv + (info && info.isVip ? " • Hoàng Gia" : " • Cao Thủ");
-    capNhatHienThiCuaCuoc();
-  }
-
-  /* ===== VẼ XÚC XẮC 3D & SOI CẦU ===== */
-  function veXucXac(elId, val) {
-    const el = document.getElementById(elId);
-    if (!el) return;
-    const map = DICE_PIPS[val] || DICE_PIPS[1];
-    el.innerHTML = map.map(function(v) {
-      if (v === 2) return '<span class="pip-dot red"></span>';
-      if (v === 1) return '<span class="pip-dot on"></span>';
-      return '<span class="pip-dot"></span>';
-    }).join("");
-  }
-
-  function renderSoiCau() {
-    const box = document.getElementById("soi-cau-dots");
-    if (!box) return;
-    const arr = readJson(CONFIG.cauKey, ["T", "X", "T", "T", "X", "T", "X", "X"]);
-    box.innerHTML = arr.slice(-14).map(function(c) {
-      return '<span class="cau-dot ' + c + '">' + c + '</span>';
-    }).join("");
-  }
-
-  function themSoiCau(kyHieu) {
-    const arr = readJson(CONFIG.cauKey, ["T", "X", "T", "T", "X", "T", "X", "X"]);
-    arr.push(kyHieu);
-    writeJson(CONFIG.cauKey, arr.slice(-20));
-    renderSoiCau();
-  }
-
-  /* ===== LOGIC TÀI XỈU ===== */
-  function chonCuaTaiXiu(cua) {
-    if (state.spinningTx || state.pendingTxResult) return;
-    state.cuaTx = cua;
-    document.getElementById("box-cua-tai").classList.toggle("selected", cua === "TAI");
-    document.getElementById("box-cua-xiu").classList.toggle("selected", cua === "XIU");
-    playTone(520, "triangle", 0.06);
-    capNhatHienThiCuaCuoc();
-  }
-
-  function capNhatHienThiCuaCuoc() {
-    const cuoc = Math.max(0, Math.floor(Number(document.getElementById("input-cuoc-tx").value) || 0));
-    document.getElementById("bet-display-tai").innerText = "Cược: " + (state.cuaTx === "TAI" ? formatNum(cuoc) : "0");
-    document.getElementById("bet-display-xiu").innerText = "Cược: " + (state.cuaTx === "XIU" ? formatNum(cuoc) : "0");
-  }
-
-  function datMucCuocTx(v) {
-    document.getElementById("input-cuoc-tx").value = String(v);
-    playTone(660, "sine", 0.05);
-    capNhatHienThiCuaCuoc();
-  }
-
-  function allInTx() {
-    const info = layTk(state.user);
-    if (!info) return;
-    document.getElementById("input-cuoc-tx").value = String(info.soDu);
-    capNhatHienThiCuaCuoc();
-  }
-
-  function quayTaiXiu() {
-    if (state.spinningTx || state.pendingTxResult || !state.user) return;
-    const cuoc = Math.floor(Number(document.getElementById("input-cuoc-tx").value) || 0);
-    const info = layTk(state.user);
-    if (cuoc <= 0) { hienToast("Nhập mức xu cược hợp lệ!", "err"); return; }
-    if (info.soDu < cuoc) { hienToast("Không đủ xu ảo! Bấm dấu + trên ví để nhận thêm.", "err"); return; }
-
-    state.spinningTx = true;
-    const btn = document.getElementById("btn-lac-tx");
-    const dia = document.getElementById("dia-xuc-xac");
-    const bat = document.getElementById("bat-nan-overlay");
-    const boxTai = document.getElementById("box-cua-tai");
-    const boxXiu = document.getElementById("box-cua-xiu");
-
-    boxTai.classList.remove("winner-glow");
-    boxXiu.classList.remove("winner-glow");
-    btn.disabled = true;
-    bat.classList.remove("mo-bat");
-    dia.classList.add("rung-dia");
-
-    let count = 0;
-    const timer = setInterval(function() {
-      count += 1;
-      playTone(220 + count * 25, "square", 0.04);
-      veXucXac("die-1", 1 + Math.floor(Math.random() * 6));
-      veXucXac("die-2", 1 + Math.floor(Math.random() * 6));
-      veXucXac("die-3", 1 + Math.floor(Math.random() * 6));
-
-      if (count >= 10) {
-        clearInterval(timer);
-        dia.classList.remove("rung-dia");
-
-        const d1 = 1 + Math.floor(Math.random() * 6);
-        const d2 = 1 + Math.floor(Math.random() * 6);
-        const d3 = 1 + Math.floor(Math.random() * 6);
-        veXucXac("die-1", d1);
-        veXucXac("die-2", d2);
-        veXucXac("die-3", d3);
-
-        state.pendingTxResult = { d1: d1, d2: d2, d3: d3, cuoc: cuoc, cua: state.cuaTx };
-        state.spinningTx = false;
-
-        const cheDoNan = document.getElementById("chk-che-do-nan").checked;
-        if (cheDoNan) {
-          document.getElementById("tx-status-text").innerText = "🥣 Đã lắc xong! Chạm vào BÁT để mở kết quả!";
-        } else {
-          moBatNan();
-        }
-      }
-    }, 65);
-  }
-
-  function moBatNan() {
-    if (!state.pendingTxResult) return;
-    const res = state.pendingTxResult;
-    state.pendingTxResult = null;
-
-    document.getElementById("bat-nan-overlay").classList.add("mo-bat");
-    document.getElementById("btn-lac-tx").disabled = false;
-
-    const tong = res.d1 + res.d2 + res.d3;
-    const bao = (res.d1 === res.d2 && res.d2 === res.d3);
-    const kqCua = tong >= 11 ? "TAI" : "XIU";
-    const thang = !bao && (kqCua === res.cua);
-    const delta = thang ? res.cuoc : -res.cuoc;
-
-    const info = layTk(state.user);
-    luuTk(state.user, { ...info, soDu: info.soDu + delta });
-    capNhatHud();
-
-    themSoiCau(bao ? "B" : (kqCua === "TAI" ? "T" : "X"));
-    state.phienNum += 1;
-    document.getElementById("tx-phien-id").innerText = "#PHIÊN " + state.phienNum;
-
-    if (!bao) {
-      document.getElementById(kqCua === "TAI" ? "box-cua-tai" : "box-cua-xiu").classList.add("winner-glow");
+  function ensureAudio() {
+    if (!soundEnabled) return null;
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
     }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
 
-    const st = document.getElementById("tx-status-text");
-    const labelKq = bao ? ("BÃO " + res.d1) : ((kqCua === "TAI" ? "TÀI" : "XỈU") + " " + tong + " điểm");
-    if (thang) {
-      playTone(880, "triangle", 0.25);
-      st.style.color = "#4ade80";
-      st.innerText = "🎉 THẮNG +" + formatNum(res.cuoc) + " XU • KQ: " + labelKq;
+  function playTone(freq, duration = 0.09, type = "triangle", gainPeak = 0.14, delay = 0) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t0 = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(gainPeak, t0 + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + duration + 0.02);
+  }
+
+  function sfxMove() {
+    playTone(250, 0.07, "triangle", 0.14, 0);
+    playTone(340, 0.05, "sine", 0.08, 0.03);
+  }
+
+  function sfxCapture() {
+    playTone(170, 0.14, "sawtooth", 0.16, 0);
+    playTone(460, 0.09, "square", 0.1, 0.03);
+    playTone(620, 0.11, "triangle", 0.12, 0.06);
+  }
+
+  function sfxCheck() {
+    playTone(580, 0.08, "sawtooth", 0.13, 0);
+    playTone(780, 0.13, "sawtooth", 0.14, 0.08);
+  }
+
+  function sfxGameOver(win = true) {
+    if (win) {
+      playTone(523.25, 0.12, "triangle", 0.15, 0);
+      playTone(659.25, 0.12, "triangle", 0.15, 0.11);
+      playTone(783.99, 0.24, "triangle", 0.17, 0.22);
     } else {
-      playTone(180, "sawtooth", 0.22);
-      st.style.color = "#fca5a5";
-      st.innerText = "💥 THUA -" + formatNum(res.cuoc) + " XU • KQ: " + labelKq;
+      playTone(392, 0.15, "sine", 0.14, 0);
+      playTone(311.13, 0.24, "sine", 0.14, 0.14);
+    }
+  }
+
+  const fxCanvas = document.getElementById("fx-canvas");
+  const fxCtx = fxCanvas.getContext("2d");
+  const particles = [];
+  const shockwaves = [];
+
+  function resizeFxCanvas() {
+    const rect = fxCanvas.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    fxCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    fxCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function spawnCaptureEffect(r, c, color) {
+    resizeFxCanvas();
+    const rect = fxCanvas.getBoundingClientRect();
+    const sqSize = rect.width / 8;
+    const x = (c + 0.5) * sqSize;
+    const y = (r + 0.5) * sqSize;
+
+    shockwaves.push({ x, y, radius: sqSize * 0.15, maxRadius: sqSize * 0.95, alpha: 0.9, color: color === "w" ? "#ffe680" : "#ff8a80" });
+
+    const palette = color === "w"
+      ? ["#fff3b0", "#ffd166", "#f4a261", "#ffffff"]
+      : ["#ff6b6b", "#ffa94d", "#ffd43b", "#f8f9fa"];
+
+    for (let i = 0; i < 24; i++) {
+      const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.35;
+      const speed = 1.6 + Math.random() * 4.2;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.8,
+        size: 3 + Math.random() * 4.5,
+        alpha: 1,
+        decay: 0.024 + Math.random() * 0.02,
+        color: palette[i % palette.length],
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.25
+      });
+    }
+  }
+
+  function stepFxCanvas() {
+    const rect = fxCanvas.getBoundingClientRect();
+    fxCtx.clearRect(0, 0, rect.width, rect.height);
+
+    for (let i = shockwaves.length - 1; i >= 0; i--) {
+      const sw = shockwaves[i];
+      sw.radius += (sw.maxRadius - sw.radius) * 0.22;
+      sw.alpha -= 0.055;
+      if (sw.alpha <= 0) {
+        shockwaves.splice(i, 1);
+        continue;
+      }
+      fxCtx.save();
+      fxCtx.globalAlpha = Math.max(0, sw.alpha);
+      fxCtx.strokeStyle = sw.color;
+      fxCtx.lineWidth = 3;
+      fxCtx.beginPath();
+      fxCtx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+      fxCtx.stroke();
+      fxCtx.restore();
     }
 
-    ghiLichSu("Tài Xỉu", "Đặt " + res.cua + " • Ra " + labelKq, delta);
-  }
-
-  /* ===== LOGIC PG NỔ HŨ ===== */
-  function layJp() {
-    const v = Number(readJson(CONFIG.jackpotKey, 500000));
-    return isNaN(v) ? 500000 : v;
-  }
-
-  function luuJp(v) {
-    const next = Math.max(250000, Math.floor(v));
-    writeJson(CONFIG.jackpotKey, next);
-    const el = document.getElementById("pg-jackpot-val");
-    if (el) el.innerText = formatNum(next);
-  }
-
-  function renderPgGrid(items, spin, winMid) {
-    const box = document.getElementById("pg-reels-grid");
-    if (!box) return;
-    box.innerHTML = "";
-    items.forEach(function(it, idx) {
-      const isMid = (idx >= 3 && idx <= 5);
-      const cell = document.createElement("div");
-      cell.className = "pg-cell" + (isMid ? " mid-row" : "") + (spin ? " spinning" : "") + (winMid && isMid ? " win-cell" : "");
-      cell.innerHTML = '<span>' + it.icon + '</span><span class="sym-tag">' + it.tag + '</span>';
-      box.appendChild(cell);
-    });
-  }
-
-  function datMucCuocPg(v) {
-    document.getElementById("input-cuoc-pg").value = String(v);
-    playTone(660, "sine", 0.05);
-  }
-
-  function allInPg() {
-    const info = layTk(state.user);
-    if (info) document.getElementById("input-cuoc-pg").value = String(info.soDu);
-  }
-
-  function quayPgSlot() {
-    if (state.spinningPg || !state.user) return;
-    const cuoc = Math.floor(Number(document.getElementById("input-cuoc-pg").value) || 0);
-    const info = layTk(state.user);
-    if (cuoc <= 0) { hienToast("Nhập mức xu quay hợp lệ!", "err"); return; }
-    if (info.soDu < cuoc) { hienToast("Không đủ xu ảo!", "err"); return; }
-
-    state.spinningPg = true;
-    const btn = document.getElementById("btn-quay-pg");
-    btn.disabled = true;
-
-    luuJp(layJp() + Math.round(cuoc * 0.12));
-
-    let tick = 0;
-    const timer = setInterval(function() {
-      tick += 1;
-      playTone(320 + tick * 30, "sine", 0.04);
-      const rand9 = Array.from({ length: 9 }, function() {
-        return PG_ITEMS[Math.floor(Math.random() * PG_ITEMS.length)];
-      });
-      renderPgGrid(rand9, true, false);
-
-      if (tick >= 11) {
-        clearInterval(timer);
-        const grid = Array.from({ length: 9 }, function() {
-          return PG_ITEMS[Math.floor(Math.random() * PG_ITEMS.length)];
-        });
-
-        const mid = [grid[3], grid[4], grid[5]];
-        let mult = 0;
-        let jackpotHit = false;
-
-        if (mid[0].icon === mid[1].icon && mid[1].icon === mid[2].icon) {
-          mult = mid[0].mult;
-          if (mid[0].icon === "👑") jackpotHit = true;
-        } else if (mid[0].icon === mid[1].icon || mid[1].icon === mid[2].icon) {
-          mult = 1.2;
-        }
-
-        let winCoins = Math.round(cuoc * mult);
-        if (jackpotHit) {
-          winCoins += layJp();
-          luuJp(500000);
-        }
-
-        const delta = winCoins - cuoc;
-        const latest = layTk(state.user);
-        luuTk(state.user, { ...latest, soDu: latest.soDu + delta });
-        capNhatHud();
-
-        renderPgGrid(grid, false, winCoins > 0);
-        const st = document.getElementById("pg-status-text");
-        const rowStr = mid.map(function(x) { return x.icon; }).join(" ");
-
-        if (jackpotHit) {
-          playTone(1040, "triangle", 0.4);
-          st.style.color = "#fde047";
-          st.innerText = "🏆 NỔ HŨ GRAND JACKPOT! +" + formatNum(winCoins) + " XU (" + rowStr + ")";
-        } else if (winCoins > 0) {
-          playTone(780, "triangle", 0.22);
-          st.style.color = "#4ade80";
-          st.innerText = "✨ TRÚNG THƯỞNG +" + formatNum(winCoins) + " XU (" + rowStr + ")";
-        } else {
-          st.style.color = "#a1a1aa";
-          st.innerText = "Hàng giữa: " + rowStr + " • -" + formatNum(cuoc) + " XU";
-        }
-
-        ghiLichSu("PG Nổ Hũ", "Hàng giữa " + rowStr + (jackpotHit ? " [NỔ HŨ]" : ""), delta);
-        state.spinningPg = false;
-        btn.disabled = false;
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.14;
+      p.vx *= 0.98;
+      p.rot += p.vRot;
+      p.alpha -= p.decay;
+      if (p.alpha <= 0) {
+        particles.splice(i, 1);
+        continue;
       }
-    }, 70);
+      fxCtx.save();
+      fxCtx.globalAlpha = Math.max(0, p.alpha);
+      fxCtx.translate(p.x, p.y);
+      fxCtx.rotate(p.rot);
+      fxCtx.fillStyle = p.color;
+      fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      fxCtx.restore();
+    }
+
+    requestAnimationFrame(stepFxCanvas);
+  }
+  requestAnimationFrame(stepFxCanvas);
+
+  const snowCanvas = document.getElementById("snow-canvas");
+  const snowCtx = snowCanvas.getContext("2d");
+  let snowEnabled = true;
+  let flakes = [];
+
+  function resizeSnow() {
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
   }
 
-  /* ===== TÀI KHOẢN, LỊCH SỬ & ĐIỀU HƯỚNG ===== */
-  function ghiLichSu(game, detail, delta) {
-    if (!state.user) return;
-    const all = readJson(CONFIG.historyKey, {});
-    const arr = Array.isArray(all[state.user]) ? all[state.user] : [];
-    arr.unshift({
-      game: game,
-      detail: detail,
-      delta: delta,
-      time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+  function initSnow() {
+    resizeSnow();
+    const count = Math.min(90, Math.floor((window.innerWidth * window.innerHeight) / 16000));
+    flakes = Array.from({ length: Math.max(28, count) }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: 1.5 + Math.random() * 3.2,
+      vy: 0.7 + Math.random() * 1.6,
+      vx: -0.4 + Math.random() * 0.8,
+      drift: Math.random() * Math.PI * 2,
+      alpha: 0.35 + Math.random() * 0.55
+    }));
+  }
+
+  function stepSnow() {
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    if (snowEnabled) {
+      for (const f of flakes) {
+        f.drift += 0.015;
+        f.x += f.vx + Math.sin(f.drift) * 0.45;
+        f.y += f.vy;
+        if (f.y > snowCanvas.height + 10) {
+          f.y = -10;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        if (f.x < -10) f.x = snowCanvas.width + 10;
+        if (f.x > snowCanvas.width + 10) f.x = -10;
+
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = `rgba(245, 248, 255, ${f.alpha})`;
+        snowCtx.fill();
+      }
+    }
+    requestAnimationFrame(stepSnow);
+  }
+
+  window.addEventListener("resize", () => {
+    resizeSnow();
+    resizeFxCanvas();
+  });
+  initSnow();
+  stepSnow();
+
+  function createInitialGameState() {
+    return {
+      board: [
+        ["br","bn","bb","bq","bk","bb","bn","br"],
+        ["bp","bp","bp","bp","bp","bp","bp","bp"],
+        [null,null,null,null,null,null,null,null],
+        [null,null,null,null,null,null,null,null],
+        [null,null,null,null,null,null,null,null],
+        [null,null,null,null,null,null,null,null],
+        ["wp","wp","wp","wp","wp","wp","wp","wp"],
+        ["wr","wn","wb","wq","wk","wb","wn","wr"]
+      ],
+      turn: "w",
+      castling: { wK: true, wQ: true, bK: true, bQ: true },
+      enPassant: null,
+      lastMove: null,
+      captured: { w: [], b: [] },
+      movesSan: [],
+      status: "playing",
+      winner: null,
+      statusText: "Lượt của Trắng",
+      undoStack: []
+    };
+  }
+
+  function cloneBoard(b) {
+    return b.map(row => row.slice());
+  }
+
+  function cloneStateForUndo(gs) {
+    return {
+      board: cloneBoard(gs.board),
+      turn: gs.turn,
+      castling: { ...gs.castling },
+      enPassant: gs.enPassant ? [...gs.enPassant] : null,
+      lastMove: gs.lastMove ? { from: [...gs.lastMove.from], to: [...gs.lastMove.to] } : null,
+      captured: { w: [...gs.captured.w], b: [...gs.captured.b] },
+      movesSan: [...gs.movesSan],
+      status: gs.status,
+      winner: gs.winner,
+      statusText: gs.statusText
+    };
+  }
+
+  function inBounds(r, c) {
+    return r >= 0 && r < 8 && c >= 0 && c < 8;
+  }
+
+  function findKing(board, color) {
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const p = board[r][c];
+        if (p && p[0] === color && p[1] === "k") return [r, c];
+      }
+    }
+    return null;
+  }
+
+  function isSquareAttacked(board, targetR, targetC, byColor) {
+    const pawnDir = byColor === "w" ? -1 : 1;
+    const pr = targetR - pawnDir;
+    for (const dc of [-1, 1]) {
+      const pc = targetC + dc;
+      if (inBounds(pr, pc) && board[pr][pc] === byColor + "p") return true;
+    }
+
+    const knightJumps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+    for (const [dr, dc] of knightJumps) {
+      const nr = targetR + dr, nc = targetC + dc;
+      if (inBounds(nr, nc) && board[nr][nc] === byColor + "n") return true;
+    }
+
+    for (let dr = -1; dr <= 1; dr++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        if (!dr && !dc) continue;
+        const kr = targetR + dr, kc = targetC + dc;
+        if (inBounds(kr, kc) && board[kr][kc] === byColor + "k") return true;
+      }
+    }
+
+    const ortho = [[-1,0],[1,0],[0,-1],[0,1]];
+    for (const [dr, dc] of ortho) {
+      let nr = targetR + dr, nc = targetC + dc;
+      while (inBounds(nr, nc)) {
+        const p = board[nr][nc];
+        if (p) {
+          if (p[0] === byColor && (p[1] === "r" || p[1] === "q")) return true;
+          break;
+        }
+        nr += dr; nc += dc;
+      }
+    }
+
+    const diag = [[-1,-1],[-1,1],[1,-1],[1,1]];
+    for (const [dr, dc] of diag) {
+      let nr = targetR + dr, nc = targetC + dc;
+      while (inBounds(nr, nc)) {
+        const p = board[nr][nc];
+        if (p) {
+          if (p[0] === byColor && (p[1] === "b" || p[1] === "q")) return true;
+          break;
+        }
+        nr += dr; nc += dc;
+      }
+    }
+
+    return false;
+  }
+
+  function isKingInCheck(board, color) {
+    const kPos = findKing(board, color);
+    if (!kPos) return false;
+    return isSquareAttacked(board, kPos[0], kPos[1], color === "w" ? "b" : "w");
+  }
+
+  function generatePseudoMoves(gs, r, c) {
+    const piece = gs.board[r][c];
+    if (!piece) return [];
+    const color = piece[0];
+    const type = piece[1];
+    const enemy = color === "w" ? "b" : "w";
+    const moves = [];
+
+    if (type === "p") {
+      const dir = color === "w" ? -1 : 1;
+      const startRow = color === "w" ? 6 : 1;
+      const promoRow = color === "w" ? 0 : 7;
+
+      const addPawnMove = (tr, tc, opts = {}) => {
+        if (tr === promoRow) {
+          for (const promo of ["q", "r", "b", "n"]) {
+            moves.push({ from: [r, c], to: [tr, tc], promotion: promo, ...opts });
+          }
+        } else {
+          moves.push({ from: [r, c], to: [tr, tc], ...opts });
+        }
+      };
+
+      if (inBounds(r + dir, c) && !gs.board[r + dir][c]) {
+        addPawnMove(r + dir, c);
+        if (r === startRow && !gs.board[r + dir * 2][c]) {
+          addPawnMove(r + dir * 2, c, { doublePawn: true });
+        }
+      }
+
+      for (const dc of [-1, 1]) {
+        const tr = r + dir, tc = c + dc;
+        if (!inBounds(tr, tc)) continue;
+        const target = gs.board[tr][tc];
+        if (target && target[0] === enemy) {
+          addPawnMove(tr, tc, { capture: target });
+        } else if (gs.enPassant && gs.enPassant[0] === tr && gs.enPassant[1] === tc) {
+          const capPawn = gs.board[r][tc];
+          if (capPawn && capPawn[0] === enemy && capPawn[1] === "p") {
+            addPawnMove(tr, tc, { capture: capPawn, enPassantCapture: [r, tc] });
+          }
+        }
+      }
+    } else if (type === "n") {
+      const jumps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+      for (const [dr, dc] of jumps) {
+        const tr = r + dr, tc = c + dc;
+        if (!inBounds(tr, tc)) continue;
+        const target = gs.board[tr][tc];
+        if (!target) moves.push({ from: [r, c], to: [tr, tc] });
+        else if (target[0] === enemy) moves.push({ from: [r, c], to: [tr, tc], capture: target });
+      }
+    } else if (type === "b" || type === "r" || type === "q") {
+      const dirs = [];
+      if (type === "b" || type === "q") dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+      if (type === "r" || type === "q") dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+
+      for (const [dr, dc] of dirs) {
+        let tr = r + dr, tc = c + dc;
+        while (inBounds(tr, tc)) {
+          const target = gs.board[tr][tc];
+          if (!target) {
+            moves.push({ from: [r, c], to: [tr, tc] });
+          } else {
+            if (target[0] === enemy) moves.push({ from: [r, c], to: [tr, tc], capture: target });
+            break;
+          }
+          tr += dr; tc += dc;
+        }
+      }
+    } else if (type === "k") {
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          if (!dr && !dc) continue;
+          const tr = r + dr, tc = c + dc;
+          if (!inBounds(tr, tc)) continue;
+          const target = gs.board[tr][tc];
+          if (!target) moves.push({ from: [r, c], to: [tr, tc] });
+          else if (target[0] === enemy) moves.push({ from: [r, c], to: [tr, tc], capture: target });
+        }
+      }
+
+      const homeRow = color === "w" ? 7 : 0;
+      if (r === homeRow && c === 4 && !isSquareAttacked(gs.board, homeRow, 4, enemy)) {
+        const canShort = color === "w" ? gs.castling.wK : gs.castling.bK;
+        if (
+          canShort &&
+          !gs.board[homeRow][5] &&
+          !gs.board[homeRow][6] &&
+          gs.board[homeRow][7] === color + "r" &&
+          !isSquareAttacked(gs.board, homeRow, 5, enemy) &&
+          !isSquareAttacked(gs.board, homeRow, 6, enemy)
+        ) {
+          moves.push({ from: [homeRow, 4], to: [homeRow, 6], castle: "K" });
+        }
+
+        const canLong = color === "w" ? gs.castling.wQ : gs.castling.bQ;
+        if (
+          canLong &&
+          !gs.board[homeRow][3] &&
+          !gs.board[homeRow][2] &&
+          !gs.board[homeRow][1] &&
+          gs.board[homeRow][0] === color + "r" &&
+          !isSquareAttacked(gs.board, homeRow, 3, enemy) &&
+          !isSquareAttacked(gs.board, homeRow, 2, enemy)
+        ) {
+          moves.push({ from: [homeRow, 4], to: [homeRow, 2], castle: "Q" });
+        }
+      }
+    }
+
+    return moves;
+  }
+
+  function applyMoveToBoardCopy(gs, move) {
+    const nextBoard = cloneBoard(gs.board);
+    const [fr, fc] = move.from;
+    const [tr, tc] = move.to;
+    const piece = nextBoard[fr][fc];
+    nextBoard[fr][fc] = null;
+
+    if (move.enPassantCapture) {
+      const [er, ec] = move.enPassantCapture;
+      nextBoard[er][ec] = null;
+    }
+
+    nextBoard[tr][tc] = move.promotion ? (piece[0] + move.promotion) : piece;
+
+    if (move.castle === "K") {
+      nextBoard[tr][5] = nextBoard[tr][7];
+      nextBoard[tr][7] = null;
+    } else if (move.castle === "Q") {
+      nextBoard[tr][3] = nextBoard[tr][0];
+      nextBoard[tr][0] = null;
+    }
+
+    return nextBoard;
+  }
+
+  function getLegalMovesForSquare(gs, r, c) {
+    const piece = gs.board[r][c];
+    if (!piece || piece[0] !== gs.turn || gs.status !== "playing") return [];
+    const pseudo = generatePseudoMoves(gs, r, c);
+    return pseudo.filter(m => {
+      const bAfter = applyMoveToBoardCopy(gs, m);
+      return !isKingInCheck(bAfter, gs.turn);
     });
-    all[state.user] = arr.slice(0, 30);
-    writeJson(CONFIG.historyKey, all);
   }
 
-  function renderLichSu() {
-    const box = document.getElementById("list-history-box");
-    const arr = (readJson(CONFIG.historyKey, {})[state.user]) || [];
-    if (!arr.length) {
-      box.innerHTML = '<div style="color:#a1a1aa;font-size:13px;">Chưa có phiên cược nào.</div>';
+  function getAllLegalMoves(gs, color = gs.turn) {
+    if (gs.status !== "playing") return [];
+    const all = [];
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const p = gs.board[r][c];
+        if (p && p[0] === color) {
+          const pseudo = generatePseudoMoves(gs, r, c);
+          for (const m of pseudo) {
+            const bAfter = applyMoveToBoardCopy(gs, m);
+            if (!isKingInCheck(bAfter, color)) all.push(m);
+          }
+        }
+      }
+    }
+    return all;
+  }
+
+  function formatCoord(r, c) {
+    return `${FILES[c]}${8 - r}`;
+  }
+
+  function buildMoveNotation(gsBefore, move, nextBoard, nextTurn) {
+    const [fr, fc] = move.from;
+    const [tr, tc] = move.to;
+    const piece = gsBefore.board[fr][fc];
+    const type = piece[1];
+    const toName = formatCoord(tr, tc);
+    const isCap = Boolean(move.capture);
+
+    let san = "";
+    if (move.castle === "K") {
+      san = "O-O";
+    } else if (move.castle === "Q") {
+      san = "O-O-O";
+    } else if (type === "p") {
+      san = isCap ? `${FILES[fc]}x${toName}` : toName;
+      if (move.promotion) san += `=${move.promotion.toUpperCase()}`;
+    } else {
+      const letter = type.toUpperCase();
+      const peers = [];
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (r === fr && c === fc) continue;
+          if (gsBefore.board[r][c] === piece) {
+            const m2 = generatePseudoMoves(gsBefore, r, c).find(
+              x => x.to[0] === tr && x.to[1] === tc && !isKingInCheck(applyMoveToBoardCopy(gsBefore, x), gsBefore.turn)
+            );
+            if (m2) peers.push([r, c]);
+          }
+        }
+      }
+      let disambig = "";
+      if (peers.length > 0) {
+        const sameFile = peers.some(([, pc]) => pc === fc);
+        const sameRank = peers.some(([pr]) => pr === fr);
+        if (!sameFile) disambig = FILES[fc];
+        else if (!sameRank) disambig = String(8 - fr);
+        else disambig = formatCoord(fr, fc);
+      }
+      san = `${letter}${disambig}${isCap ? "x" : ""}${toName}`;
+    }
+
+    const inCheckNext = isKingInCheck(nextBoard, nextTurn);
+    const tempGs = { ...gsBefore, board: nextBoard, turn: nextTurn, status: "playing" };
+    const hasReply = getAllLegalMoves(tempGs, nextTurn).length > 0;
+    if (inCheckNext && !hasReply) san += "#";
+    else if (inCheckNext) san += "+";
+    return san;
+  }
+
+  function executeMove(gs, move, recordUndo = true) {
+    const prevSnapshot = recordUndo ? cloneStateForUndo(gs) : null;
+    const [fr, fc] = move.from;
+    const [tr, tc] = move.to;
+    const mover = gs.board[fr][fc];
+    const moverColor = mover[0];
+
+    const nextBoard = applyMoveToBoardCopy(gs, move);
+
+    const nextCastling = { ...gs.castling };
+    if (mover === "wk") { nextCastling.wK = false; nextCastling.wQ = false; }
+    if (mover === "bk") { nextCastling.bK = false; nextCastling.bQ = false; }
+    if (fr === 7 && fc === 7 || tr === 7 && tc === 7) nextCastling.wK = false;
+    if (fr === 7 && fc === 0 || tr === 7 && tc === 0) nextCastling.wQ = false;
+    if (fr === 0 && fc === 7 || tr === 0 && tc === 7) nextCastling.bK = false;
+    if (fr === 0 && fc === 0 || tr === 0 && tc === 0) nextCastling.bQ = false;
+
+    const nextEnPassant = move.doublePawn ? [(fr + tr) / 2, fc] : null;
+
+    const nextCaptured = { w: [...gs.captured.w], b: [...gs.captured.b] };
+    if (move.capture) {
+      const capType = move.capture[1];
+      nextCaptured[moverColor].push(capType);
+    }
+
+    const nextTurn = moverColor === "w" ? "b" : "w";
+    const san = buildMoveNotation(gs, move, nextBoard, nextTurn);
+    const nextMovesSan = [...gs.movesSan, san];
+
+    gs.board = nextBoard;
+    gs.castling = nextCastling;
+    gs.enPassant = nextEnPassant;
+    gs.captured = nextCaptured;
+    gs.turn = nextTurn;
+    gs.lastMove = { from: [fr, fc], to: [tr, tc] };
+    gs.movesSan = nextMovesSan;
+    if (recordUndo) {
+      gs.undoStack = [...gs.undoStack, prevSnapshot];
+    }
+
+    const inCheck = isKingInCheck(gs.board, gs.turn);
+    const legalReplies = getAllLegalMoves(gs, gs.turn);
+    const turnVi = gs.turn === "w" ? "Trắng" : "Đen";
+    const prevVi = moverColor === "w" ? "Trắng" : "Đen";
+
+    if (legalReplies.length === 0) {
+      if (inCheck) {
+        gs.status = "checkmate";
+        gs.winner = moverColor;
+        gs.statusText = `Chiếu hết! ${prevVi} thắng!`;
+      } else {
+        gs.status = "stalemate";
+        gs.winner = "draw";
+        gs.statusText = "Hòa cờ (Hết nước đi hợp lệ)!";
+      }
+    } else {
+      gs.status = "playing";
+      gs.winner = null;
+      gs.statusText = inCheck ? `Chiếu vua! Lượt của ${turnVi}` : `Lượt của ${turnVi}`;
+    }
+
+    return {
+      captured: Boolean(move.capture),
+      capturedColor: move.capture ? move.capture[0] : null,
+      to: [tr, tc],
+      inCheck,
+      isGameOver: gs.status !== "playing",
+      winner: gs.winner
+    };
+  }
+
+  function evaluateBoard(gs, aiColor) {
+    let score = 0;
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const p = gs.board[r][c];
+        if (!p) continue;
+        const color = p[0];
+        const type = p[1];
+        const base = PIECE_VALUES[type] || 0;
+        const pstRow = color === "w" ? r : 7 - r;
+        const posBonus = (PST[type] && PST[type][pstRow] && PST[type][pstRow][c]) || 0;
+        const val = base + posBonus;
+        score += color === aiColor ? val : -val;
+      }
+    }
+    return score;
+  }
+
+  function cloneSimState(gs) {
+    return {
+      board: cloneBoard(gs.board),
+      turn: gs.turn,
+      castling: { ...gs.castling },
+      enPassant: gs.enPassant ? [...gs.enPassant] : null,
+      lastMove: gs.lastMove,
+      captured: { w: [], b: [] },
+      movesSan: [],
+      status: gs.status,
+      winner: gs.winner,
+      statusText: "",
+      undoStack: []
+    };
+  }
+
+  function minimax(gs, depth, alpha, beta, maximizing, aiColor) {
+    if (depth === 0 || gs.status !== "playing") {
+      if (gs.status === "checkmate") {
+        return gs.winner === aiColor ? 100000 + depth * 500 : -100000 - depth * 500;
+      }
+      if (gs.status === "stalemate") return 0;
+      return evaluateBoard(gs, aiColor);
+    }
+
+    const legal = getAllLegalMoves(gs, gs.turn);
+    if (legal.length === 0) {
+      if (isKingInCheck(gs.board, gs.turn)) {
+        return gs.turn === aiColor ? -100000 - depth * 500 : 100000 + depth * 500;
+      }
+      return 0;
+    }
+
+    legal.sort((a, b) => (b.capture ? 1 : 0) - (a.capture ? 1 : 0));
+
+    if (maximizing) {
+      let maxEval = -Infinity;
+      for (const m of legal) {
+        const sim = cloneSimState(gs);
+        executeMove(sim, m, false);
+        const ev = minimax(sim, depth - 1, alpha, beta, false, aiColor);
+        if (ev > maxEval) maxEval = ev;
+        if (ev > alpha) alpha = ev;
+        if (beta <= alpha) break;
+      }
+      return maxEval;
+    } else {
+      let minEval = Infinity;
+      for (const m of legal) {
+        const sim = cloneSimState(gs);
+        executeMove(sim, m, false);
+        const ev = minimax(sim, depth - 1, alpha, beta, true, aiColor);
+        if (ev < minEval) minEval = ev;
+        if (ev < beta) beta = ev;
+        if (beta <= alpha) break;
+      }
+      return minEval;
+    }
+  }
+
+  function pickBestAiMove(gs, aiColor, depth) {
+    const legal = getAllLegalMoves(gs, aiColor);
+    if (!legal.length) return null;
+    legal.sort((a, b) => (b.capture ? 1 : 0) - (a.capture ? 1 : 0));
+
+    let bestMove = legal[0];
+    let bestScore = -Infinity;
+
+    for (const m of legal) {
+      const sim = cloneSimState(gs);
+      executeMove(sim, m, false);
+      const score = minimax(sim, Math.max(0, depth - 1), -Infinity, Infinity, false, aiColor) + (Math.random() - 0.5) * 8;
+      if (score > bestScore) {
+        bestScore = score;
+        bestMove = m;
+      }
+    }
+    return bestMove;
+  }
+
+  let mode = "online";
+  let flipped = false;
+  let gameState = createInitialGameState();
+  let selectedSquare = null;
+  let legalForSelected = [];
+  let pendingPromotionMove = null;
+  let aiTimer = null;
+
+  let roomCode = null;
+  let myColor = null;
+  let roomRef = null;
+  let roomListener = null;
+  let chatListener = null;
+  let clientId = localStorage.getItem("chess_client_id");
+  if (!clientId) {
+    clientId = "u_" + Math.random().toString(36).slice(2, 10);
+    localStorage.setItem("chess_client_id", clientId);
+  }
+
+  const boardColumnEl = document.getElementById("board-column");
+  const boardCodeChipEl = document.getElementById("board-code-chip");
+  const boardCodeValueEl = document.getElementById("board-code-value");
+  const boardEl = document.getElementById("board");
+  const statusBannerEl = document.getElementById("status-banner");
+  const movesBoxEl = document.getElementById("moves-box");
+  const moveCountBadgeEl = document.getElementById("move-count-badge");
+  const roomBannerEl = document.getElementById("room-banner");
+  const playerNameInput = document.getElementById("player-name-input");
+  const joinCodeInput = document.getElementById("join-code-input");
+  const chatMessagesEl = document.getElementById("chat-messages");
+  const chatInputEl = document.getElementById("chat-input");
+  const chatSendEl = document.getElementById("chat-send");
+  const promoModalEl = document.getElementById("promo-modal");
+  const promoChoicesEl = document.getElementById("promo-choices");
+
+  const savedName = localStorage.getItem("chess_player_name");
+  if (savedName) playerNameInput.value = savedName;
+
+  function scrollToBoardSmooth() {
+    requestAnimationFrame(() => {
+      boardColumnEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  function updateBoardCodeChip() {
+    if (mode === "online" && roomCode) {
+      boardCodeValueEl.textContent = roomCode;
+      boardCodeChipEl.classList.add("visible");
+    } else {
+      boardCodeValueEl.textContent = "------";
+      boardCodeChipEl.classList.remove("visible");
+    }
+  }
+
+  function getMyName() {
+    const val = playerNameInput.value.trim();
+    const finalName = val || (myColor === "b" ? "Người chơi Đen" : "Người chơi Trắng");
+    localStorage.setItem("chess_player_name", finalName);
+    return finalName;
+  }
+
+  function serializeGameForFirebase(gs) {
+    return {
+      board: gs.board.map(row => row.map(cell => cell || "")),
+      turn: gs.turn,
+      castling: gs.castling,
+      enPassant: gs.enPassant || null,
+      lastMove: gs.lastMove || null,
+      captured: {
+        w: gs.captured.w || [],
+        b: gs.captured.b || []
+      },
+      movesSan: gs.movesSan || [],
+      status: gs.status || "playing",
+      winner: gs.winner || null,
+      statusText: gs.statusText || "Lượt của Trắng",
+      updatedAt: Date.now()
+    };
+  }
+
+  function deserializeGameFromFirebase(raw) {
+    if (!raw || !Array.isArray(raw.board) || raw.board.length !== 8) return createInitialGameState();
+    return {
+      board: raw.board.map(row => Array.from({ length: 8 }, (_, c) => (row && row[c]) ? row[c] : null)),
+      turn: raw.turn === "b" ? "b" : "w",
+      castling: {
+        wK: Boolean(raw.castling && raw.castling.wK),
+        wQ: Boolean(raw.castling && raw.castling.wQ),
+        bK: Boolean(raw.castling && raw.castling.bK),
+        bQ: Boolean(raw.castling && raw.castling.bQ)
+      },
+      enPassant: Array.isArray(raw.enPassant) && raw.enPassant.length === 2 ? raw.enPassant : null,
+      lastMove: raw.lastMove && Array.isArray(raw.lastMove.from) && Array.isArray(raw.lastMove.to) ? raw.lastMove : null,
+      captured: {
+        w: Array.isArray(raw.captured && raw.captured.w) ? raw.captured.w : [],
+        b: Array.isArray(raw.captured && raw.captured.b) ? raw.captured.b : []
+      },
+      movesSan: Array.isArray(raw.movesSan) ? raw.movesSan : [],
+      status: raw.status || "playing",
+      winner: raw.winner || null,
+      statusText: raw.statusText || "Lượt của Trắng",
+      undoStack: []
+    };
+  }
+
+  function detachRoomListeners() {
+    if (roomRef && roomListener) {
+      roomRef.child("game").off("value", roomListener);
+    }
+    if (roomRef && chatListener) {
+      roomRef.child("chat").off("child_added", chatListener);
+    }
+    roomRef = null;
+    roomListener = null;
+    chatListener = null;
+    roomCode = null;
+    myColor = null;
+    chatInputEl.disabled = true;
+    chatSendEl.disabled = true;
+    updateBoardCodeChip();
+  }
+
+  function generate6DigitCode() {
+    return String(Math.floor(100000 + Math.random() * 900000));
+  }
+
+  async function createOnlineRoom() {
+    if (!onlineReady || !db) {
+      alert("Không thể kết nối Firebase Realtime Database. Vui lòng kiểm tra cấu hình hoặc mạng.");
       return;
     }
-    box.innerHTML = arr.map(function(it) {
-      const c = it.delta >= 0 ? "#4ade80" : "#fca5a5";
-      const s = it.delta >= 0 ? "+" : "";
-      return '<div class="history-row-item"><div><b>' + it.game + '</b> — ' + it.detail + ' <span style="color:#a1a1aa;">(' + it.time + ')</span></div><span style="font-family:\'JetBrains Mono\',monospace;font-weight:800;color:' + c + ';">' + s + formatNum(it.delta) + '</span></div>';
-    }).join("");
-  }
+    clearTimeout(aiTimer);
+    detachRoomListeners();
 
-  function xoaLichSu() {
-    const all = readJson(CONFIG.historyKey, {});
-    all[state.user] = [];
-    writeJson(CONFIG.historyKey, all);
-    renderLichSu();
-    hienToast("Đã xóa lịch sử", "ok");
-  }
+    const name = getMyName();
+    let code = generate6DigitCode();
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const snap = await db.ref(`chess_rooms/${code}/createdAt`).get();
+      if (!snap.exists()) break;
+      code = generate6DigitCode();
+    }
 
-  function nhanLocTienAo() {
-    congXuAo(50000);
-  }
-
-  function congXuAo(amount) {
-    if (!state.user) return;
-    const info = layTk(state.user);
-    luuTk(state.user, { ...info, soDu: info.soDu + amount });
-    capNhatHud();
-    playTone(900, "sine", 0.14);
-    hienToast("Đã cộng +" + formatNum(amount) + " Xu ảo!", "ok");
-  }
-
-  function muaVipAo() {
-    if (!state.user) return;
-    const info = layTk(state.user);
-    if (info.isVip) { hienToast("Bạn đã sở hữu VIP!", "ok"); return; }
-    if (info.soDu < 100000) { hienToast("Cần tối thiểu 100.000 Xu ảo!", "err"); return; }
-    luuTk(state.user, { ...info, soDu: info.soDu - 100000, isVip: true });
-    capNhatHud();
-    hienToast("Đã nâng cấp VIP thành công!", "ok");
-  }
-
-  function chonTabGame(tab) {
-    ["tab-all", "tab-tx", "tab-pg"].forEach(function(id) {
-      document.getElementById(id).classList.remove("active");
+    const freshGame = createInitialGameState();
+    const ref = db.ref(`chess_rooms/${code}`);
+    await ref.set({
+      code,
+      createdAt: Date.now(),
+      players: {
+        w: { uid: clientId, name, joinedAt: Date.now() },
+        b: null
+      },
+      game: serializeGameForFirebase(freshGame)
     });
-    document.getElementById("tab-" + tab).classList.add("active");
-    document.getElementById("card-tai-xiu").style.display = (tab === "all" || tab === "tx") ? "block" : "none";
-    document.getElementById("card-pg-slot").style.display = (tab === "all" || tab === "pg") ? "block" : "none";
-  }
 
-  function veHaiDongLuaChon() {
-    document.getElementById("hai-dong-lua-chon").style.display = "block";
-    document.getElementById("form-dang-nhap").style.display = "none";
-    document.getElementById("form-dang-ky").style.display = "none";
-  }
-
-  function hienFormDangNhap() {
-    document.getElementById("hai-dong-lua-chon").style.display = "none";
-    document.getElementById("form-dang-nhap").style.display = "block";
-    document.getElementById("loi-dang-nhap").innerText = "";
-  }
-
-  function hienFormDangKy() {
-    document.getElementById("hai-dong-lua-chon").style.display = "none";
-    document.getElementById("form-dang-ky").style.display = "block";
-    document.getElementById("loi-dang-ky").innerText = "";
-  }
-
-  function xuLyDangNhap() {
-    const tk = document.getElementById("taikhoan").value.trim();
-    const mk = document.getElementById("matkhau").value;
-    const info = layTk(tk);
-    if (!info || info.matKhau !== mk) {
-      document.getElementById("loi-dang-nhap").innerText = "Sai tài khoản hoặc mật khẩu!";
-      return false;
-    }
-    vaoSanhGame(tk);
-    return false;
-  }
-
-  function xuLyDangKy() {
-    const tk = document.getElementById("dk-taikhoan").value.trim();
-    const mk = document.getElementById("dk-matkhau").value;
-    const nl = document.getElementById("dk-nhaplaimk").value;
-    const err = document.getElementById("loi-dang-ky");
-    err.style.color = "#f87171";
-
-    if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z0-9]{6,15}$/.test(tk)) {
-      err.innerText = "Tên nhân vật 6–15 ký tự, gồm chữ hoa, chữ thường và số!";
-      return false;
-    }
-    if (!mk || mk.length < 4 || !/[^A-Za-z0-9\s]/.test(mk)) {
-      err.innerText = "Mật khẩu tối thiểu 4 ký tự và có ít nhất 1 ký tự đặc biệt!";
-      return false;
-    }
-    if (mk !== nl) { err.innerText = "Mật khẩu nhập lại không khớp!"; return false; }
-    if (tk === CONFIG.adminUsername || layTk(tk)) { err.innerText = "Tên nhân vật đã tồn tại!"; return false; }
-
-    luuTk(tk, { matKhau: mk, isVip: false, soDu: 100000 });
-    vaoSanhGame(tk);
-    hienToast("Tạo tài khoản thành công! +100.000 Xu", "ok");
-    return false;
-  }
-
-  function vaoSanhGame(tk) {
-    state.user = tk;
-    writeJson(CONFIG.sessionKey, { username: tk });
-    document.getElementById("khu-vuc-xac-thuc").style.display = "none";
-    document.getElementById("hud-tai-khoan").style.display = "flex";
-    document.getElementById("hud-username").innerText = tk;
-    document.getElementById("hud-avatar-icon").innerText = (tk === CONFIG.adminUsername) ? "👑" : "😎";
-    document.getElementById("menu-admin-gs").style.display = (tk === CONFIG.adminUsername) ? "block" : "none";
-
-    veXucXac("die-1", 6);
-    veXucXac("die-2", 5);
-    veXucXac("die-3", 6);
-    renderSoiCau();
-    luuJp(layJp());
-    renderPgGrid(Array.from({ length: 9 }, function(_, i) { return PG_ITEMS[i % PG_ITEMS.length]; }), false, false);
-    capNhatHud();
-    veSanhChinh();
-  }
-
-  function batTatMenuGame() {
-    const m = document.getElementById("dropdown-menu-game");
-    m.style.display = (m.style.display === "block") ? "none" : "block";
-  }
-
-  function anTatCaPanel() {
-    document.getElementById("dropdown-menu-game").style.display = "none";
-    ["panel-nap-ao", "panel-lich-su", "panel-admin"].forEach(function(id) {
-      document.getElementById(id).style.display = "none";
+    attachToRoom(code, "w");
+    scrollToBoardSmooth();
+    await ref.child("chat").push({
+      sender: "Hệ thống",
+      text: `${name} đã tạo phòng #${code} (cầm quân Trắng).`,
+      at: Date.now()
     });
   }
 
-  function veSanhChinh() {
-    if (!state.user) return;
-    anTatCaPanel();
-    document.getElementById("sanh-game-chinh").style.display = "block";
+  async function joinOnlineRoom() {
+    if (!onlineReady || !db) {
+      alert("Không thể kết nối Firebase Realtime Database.");
+      return;
+    }
+    const code = joinCodeInput.value.replace(/\D/g, "").slice(0, 6);
+    if (code.length !== 6) {
+      alert("Vui lòng nhập đủ mã phòng gồm 6 chữ số.");
+      return;
+    }
+
+    const name = getMyName();
+    const ref = db.ref(`chess_rooms/${code}`);
+    const snap = await ref.get();
+    if (!snap.exists()) {
+      alert(`Không tìm thấy phòng #${code}. Hãy kiểm tra lại mã 6 số.`);
+      return;
+    }
+
+    const data = snap.val() || {};
+    const players = data.players || {};
+    let assignedColor = null;
+
+    // Người tạo phòng mặc định là Trắng; người nhập code vào phòng mặc định điều khiển quân Đen
+    if (players.w && players.w.uid === clientId) {
+      assignedColor = "w";
+    } else if (players.b && players.b.uid === clientId) {
+      assignedColor = "b";
+    } else if (!players.b) {
+      assignedColor = "b";
+      await ref.child("players/b").set({ uid: clientId, name, joinedAt: Date.now() });
+    } else if (!players.w) {
+      assignedColor = "w";
+      await ref.child("players/w").set({ uid: clientId, name, joinedAt: Date.now() });
+    } else {
+      alert("Phòng này đã đủ 2 người chơi (Trắng và Đen).");
+      return;
+    }
+
+    clearTimeout(aiTimer);
+    detachRoomListeners();
+    attachToRoom(code, assignedColor);
+    scrollToBoardSmooth();
+
+    await ref.child("chat").push({
+      sender: "Hệ thống",
+      text: `${name} đã tham gia phòng với quân ${assignedColor === "w" ? "Trắng" : "Đen"}.`,
+      at: Date.now()
+    });
   }
 
-  function moPanelPhu(id) {
-    anTatCaPanel();
-    document.getElementById("sanh-game-chinh").style.display = "none";
-    document.getElementById(id).style.display = "block";
-    if (id === "panel-lich-su") renderLichSu();
-    if (id === "panel-admin") renderAdminTable();
-  }
+  function attachToRoom(code, color) {
+    roomCode = code;
+    myColor = color;
+    // Người cầm Đen sẽ thấy quân Đen ở dưới và quân Trắng ở trên
+    flipped = color === "b";
+    selectedSquare = null;
+    legalForSelected = [];
+    updateBoardCodeChip();
 
-  function renderAdminTable() {
-    const tbody = document.getElementById("tbody-admin-users");
-    const ds = layDsTk();
-    const names = Array.from(new Set([CONFIG.adminUsername, ...Object.keys(ds)]));
-    tbody.innerHTML = "";
-    names.forEach(function(name) {
-      const info = layTk(name);
-      const tr = document.createElement("tr");
-      tr.innerHTML = '<td>' + name + '</td><td>' + (info.isVip ? "👑 VIP" : "Thường") + '</td><td>' + formatNum(info.soDu) + '</td><td></td>';
-      if (name !== CONFIG.adminUsername) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "btn-hud-icon";
-        b.innerText = "+100K Xu";
-        b.onclick = function() {
-          const c = layTk(name);
-          luuTk(name, { ...c, soDu: c.soDu + 100000 });
-          renderAdminTable();
-          hienToast("Đã tặng +100K Xu cho " + name, "ok");
+    chatMessagesEl.innerHTML = "";
+    chatInputEl.disabled = false;
+    chatSendEl.disabled = false;
+
+    roomRef = db.ref(`chess_rooms/${code}`);
+
+    roomRef.child("players").on("value", pSnap => {
+      const pVal = pSnap.val() || {};
+      const wName = pVal.w && pVal.w.name ? pVal.w.name : "Đang chờ Trắng...";
+      const bName = pVal.b && pVal.b.name ? pVal.b.name : "Đang chờ Đen...";
+      roomBannerEl.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:11px;color:var(--muted)">MÃ PHÒNG 6 SỐ (Bạn: <b>${myColor === "w" ? "Trắng" : "Đen"}</b>)</div>
+            <div class="room-code-big">${code}</div>
+          </div>
+          <button id="btn-copy-code" class="btn" type="button">📋 Copy</button>
+        </div>
+        <div style="margin-top:6px;font-size:12px;color:var(--muted)">
+          ♔ Trắng: <b style="color:var(--text)">${escapeHtml(wName)}</b> • ♚ Đen: <b style="color:var(--text)">${escapeHtml(bName)}</b>
+        </div>
+      `;
+      const copyBtn = document.getElementById("btn-copy-code");
+      if (copyBtn) {
+        copyBtn.onclick = () => {
+          navigator.clipboard?.writeText(code).catch(() => {});
+          copyBtn.textContent = "✓ Đã copy";
+          setTimeout(() => { copyBtn.textContent = "📋 Copy"; }, 1400);
         };
-        tr.lastChild.appendChild(b);
       }
-      tbody.appendChild(tr);
+      renderPlayerStrips(wName, bName);
     });
+
+    roomListener = snap => {
+      if (!snap.exists()) return;
+      const incoming = deserializeGameFromFirebase(snap.val());
+      const prevCount = gameState.movesSan.length;
+      const prevLast = gameState.lastMove;
+      gameState = incoming;
+      selectedSquare = null;
+      legalForSelected = [];
+
+      if (gameState.movesSan.length > prevCount && gameState.lastMove) {
+        const [tr, tc] = gameState.lastMove.to;
+        const movedPiece = gameState.board[tr][tc];
+        const didCapture = gameState.captured.w.length + gameState.captured.b.length > 0 &&
+          (!prevLast || prevLast.to[0] !== tr || prevLast.to[1] !== tc);
+        if (didCapture && movedPiece) {
+          spawnCaptureEffect(tr, tc, movedPiece[0]);
+          sfxCapture();
+        } else {
+          sfxMove();
+        }
+        if (isKingInCheck(gameState.board, gameState.turn) && gameState.status === "playing") {
+          sfxCheck();
+        }
+      }
+      renderAll();
+    };
+    roomRef.child("game").on("value", roomListener);
+
+    chatListener = cSnap => {
+      const msg = cSnap.val();
+      if (!msg) return;
+      const div = document.createElement("div");
+      div.className = "chat-msg";
+      if (msg.sender === "Hệ thống") {
+        div.style.color = "var(--muted)";
+        div.style.fontStyle = "italic";
+        div.textContent = msg.text;
+      } else {
+        div.innerHTML = `<strong>${escapeHtml(msg.sender)}:</strong> ${escapeHtml(msg.text)}`;
+      }
+      chatMessagesEl.appendChild(div);
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+    };
+    roomRef.child("chat").limitToLast(40).on("child_added", chatListener);
   }
 
-  function dangXuat() {
-    anTatCaPanel();
-    state.user = "";
-    try { localStorage.removeItem(CONFIG.sessionKey); } catch (e) {}
-    document.getElementById("hud-tai-khoan").style.display = "none";
-    document.getElementById("sanh-game-chinh").style.display = "none";
-    document.getElementById("khu-vuc-xac-thuc").style.display = "block";
-    veHaiDongLuaChon();
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
 
-  window.addEventListener("DOMContentLoaded", function() {
-    const sess = readJson(CONFIG.sessionKey, null);
-    if (sess && sess.username && layTk(sess.username)) {
-      vaoSanhGame(sess.username);
+  async function pushOnlineGameState() {
+    if (mode === "online" && roomRef) {
+      await roomRef.child("game").set(serializeGameForFirebase(gameState));
     }
+  }
+
+  function canUserControlColor(color) {
+    if (gameState.status !== "playing") return false;
+    if (mode === "local") return gameState.turn === color;
+    if (mode === "ai") {
+      const humanColor = document.getElementById("ai-side-select").value;
+      return gameState.turn === humanColor && color === humanColor;
+    }
+    if (mode === "online") {
+      return Boolean(roomCode && myColor && gameState.turn === myColor && color === myColor);
+    }
+    return false;
+  }
+
+  function commitMove(move) {
+    const prevCapturedCount = gameState.captured.w.length + gameState.captured.b.length;
+    const info = executeMove(gameState, move, mode !== "online");
+    const nowCapturedCount = gameState.captured.w.length + gameState.captured.b.length;
+    const isRealCapture = nowCapturedCount > prevCapturedCount;
+
+    selectedSquare = null;
+    legalForSelected = [];
+
+    if (isRealCapture) {
+      const moverColor = gameState.turn === "w" ? "b" : "w";
+      spawnCaptureEffect(info.to[0], info.to[1], moverColor);
+      sfxCapture();
+    } else {
+      sfxMove();
+    }
+
+    if (info.isGameOver) {
+      if (mode === "ai") {
+        const humanColor = document.getElementById("ai-side-select").value;
+        sfxGameOver(info.winner === humanColor);
+      } else {
+        sfxGameOver(info.winner !== "draw");
+      }
+    } else if (info.inCheck) {
+      sfxCheck();
+    }
+
+    renderAll();
+    pushOnlineGameState();
+    scheduleAiIfNeeded();
+  }
+
+  function handleSquareClick(r, c) {
+    if (pendingPromotionMove) return;
+
+    if (selectedSquare) {
+      const chosen = legalForSelected.find(m => m.to[0] === r && m.to[1] === c);
+      if (chosen) {
+        if (chosen.promotion) {
+          openPromotionModal(chosen);
+        } else {
+          commitMove(chosen);
+        }
+        return;
+      }
+    }
+
+    const piece = gameState.board[r][c];
+    if (piece && canUserControlColor(piece[0])) {
+      if (selectedSquare && selectedSquare[0] === r && selectedSquare[1] === c) {
+        selectedSquare = null;
+        legalForSelected = [];
+      } else {
+        selectedSquare = [r, c];
+        legalForSelected = getLegalMovesForSquare(gameState, r, c);
+      }
+      renderBoard();
+    } else {
+      selectedSquare = null;
+      legalForSelected = [];
+      renderBoard();
+    }
+  }
+
+  function openPromotionModal(move) {
+    pendingPromotionMove = move;
+    const color = gameState.board[move.from[0]][move.from[1]][0];
+    promoChoicesEl.innerHTML = "";
+    for (const pType of ["q", "r", "b", "n"]) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "promo-btn";
+      btn.innerHTML = pieceSvgMarkup(color, pType);
+      btn.onclick = () => {
+        const finalMove = { ...pendingPromotionMove, promotion: pType };
+        pendingPromotionMove = null;
+        promoModalEl.classList.remove("open");
+        commitMove(finalMove);
+      };
+      promoChoicesEl.appendChild(btn);
+    }
+    promoModalEl.classList.add("open");
+  }
+
+  function scheduleAiIfNeeded() {
+    clearTimeout(aiTimer);
+    if (mode !== "ai" || gameState.status !== "playing") return;
+    const humanColor = document.getElementById("ai-side-select").value;
+    const aiColor = humanColor === "w" ? "b" : "w";
+    if (gameState.turn !== aiColor) return;
+
+    const depth = Number(document.getElementById("ai-depth-select").value) || 2;
+    aiTimer = setTimeout(() => {
+      if (mode !== "ai" || gameState.status !== "playing" || gameState.turn !== aiColor) return;
+      const aiMove = pickBestAiMove(gameState, aiColor, depth);
+      if (aiMove) commitMove(aiMove);
+    }, 240);
+  }
+
+  function startNewGame() {
+    clearTimeout(aiTimer);
+    pendingPromotionMove = null;
+    promoModalEl.classList.remove("open");
+    selectedSquare = null;
+    legalForSelected = [];
+    gameState = createInitialGameState();
+
+    if (mode === "ai") {
+      const humanColor = document.getElementById("ai-side-select").value;
+      flipped = humanColor === "b";
+    } else if (mode === "online" && myColor) {
+      flipped = myColor === "b";
+    }
+    renderAll();
+    if (mode === "online" && roomRef) {
+      pushOnlineGameState();
+      roomRef.child("chat").push({
+        sender: "Hệ thống",
+        text: `${getMyName()} đã bắt đầu ván cờ mới.`,
+        at: Date.now()
+      });
+    }
+    scheduleAiIfNeeded();
+  }
+
+  function undoLastMove() {
+    if (mode === "online") return;
+    clearTimeout(aiTimer);
+    if (mode === "ai") {
+      const humanColor = document.getElementById("ai-side-select").value;
+      const aiColor = humanColor === "w" ? "b" : "w";
+      let steps = 0;
+      while (gameState.undoStack.length > 0 && steps < 2) {
+        const snap = gameState.undoStack.pop();
+        Object.assign(gameState, snap);
+        steps++;
+        if (gameState.turn === humanColor && steps >= 1) break;
+      }
+      if (gameState.turn === aiColor && gameState.undoStack.length > 0) {
+        const snap = gameState.undoStack.pop();
+        Object.assign(gameState, snap);
+      }
+    } else if (gameState.undoStack.length > 0) {
+      const snap = gameState.undoStack.pop();
+      Object.assign(gameState, snap);
+    }
+    selectedSquare = null;
+    legalForSelected = [];
+    renderAll();
+    scheduleAiIfNeeded();
+  }
+
+  function resignGame() {
+    if (gameState.status !== "playing") return;
+    clearTimeout(aiTimer);
+    if (mode === "online") {
+      if (!myColor) return;
+      const winner = myColor === "w" ? "b" : "w";
+      gameState.status = "resigned";
+      gameState.winner = winner;
+      gameState.statusText = `${myColor === "w" ? "Trắng" : "Đen"} đã đầu hàng. ${winner === "w" ? "Trắng" : "Đen"} thắng!`;
+      sfxGameOver(false);
+      renderAll();
+      pushOnlineGameState();
+      roomRef?.child("chat").push({
+        sender: "Hệ thống",
+        text: `${getMyName()} (${myColor === "w" ? "Trắng" : "Đen"}) đã đầu hàng.`,
+        at: Date.now()
+      });
+      return;
+    }
+
+    const loser = gameState.turn;
+    const winner = loser === "w" ? "b" : "w";
+    gameState.status = "resigned";
+    gameState.winner = winner;
+    gameState.statusText = `${loser === "w" ? "Trắng" : "Đen"} đã đầu hàng. ${winner === "w" ? "Trắng" : "Đen"} thắng!`;
+    sfxGameOver(mode === "ai" ? winner === document.getElementById("ai-side-select").value : true);
+    renderAll();
+  }
+
+  function renderPlayerStrips(onlineWName = null, onlineBName = null) {
+    const topIsBlack = !flipped;
+    const topColor = topIsBlack ? "b" : "w";
+    const bottomColor = topIsBlack ? "w" : "b";
+
+    const getTitle = (col) => {
+      if (mode === "online") {
+        if (col === "w") return onlineWName || "Trắng";
+        return onlineBName || "Đen";
+      }
+      if (mode === "ai") {
+        const humanColor = document.getElementById("ai-side-select").value;
+        return col === humanColor ? `Bạn (${col === "w" ? "Trắng" : "Đen"})` : `Máy (${col === "w" ? "Trắng" : "Đen"})`;
+      }
+      return col === "w" ? "Người chơi Trắng" : "Người chơi Đen";
+    };
+
+    const formatCaptured = (byColor) => {
+      const victimColor = byColor === "w" ? "b" : "w";
+      return (gameState.captured[byColor] || []).map(t => CAPTURED_GLYPHS[victimColor][t] || "").join("");
+    };
+
+    document.getElementById("top-avatar").className = `avatar-chip ${topColor === "w" ? "avatar-white" : "avatar-black"}`;
+    document.getElementById("top-avatar").textContent = topColor === "w" ? "♔" : "♚";
+    document.getElementById("top-name").textContent = getTitle(topColor);
+    document.getElementById("top-captured").textContent = formatCaptured(topColor);
+    const topPill = document.getElementById("top-turn-pill");
+    topPill.textContent = `Lượt ${topColor === "w" ? "Trắng" : "Đen"}`;
+    topPill.classList.toggle("active", gameState.status === "playing" && gameState.turn === topColor);
+
+    document.getElementById("bottom-avatar").className = `avatar-chip ${bottomColor === "w" ? "avatar-white" : "avatar-black"}`;
+    document.getElementById("bottom-avatar").textContent = bottomColor === "w" ? "♔" : "♚";
+    document.getElementById("bottom-name").textContent = getTitle(bottomColor);
+    document.getElementById("bottom-captured").textContent = formatCaptured(bottomColor);
+    const botPill = document.getElementById("bottom-turn-pill");
+    botPill.textContent = `Lượt ${bottomColor === "w" ? "Trắng" : "Đen"}`;
+    botPill.classList.toggle("active", gameState.status === "playing" && gameState.turn === bottomColor);
+  }
+
+  function renderBoard() {
+    boardEl.innerHTML = "";
+    const checkPos = gameState.status === "playing" && isKingInCheck(gameState.board, gameState.turn)
+      ? findKing(gameState.board, gameState.turn)
+      : null;
+
+    for (let vr = 0; vr < 8; vr++) {
+      for (let vc = 0; vc < 8; vc++) {
+        const r = flipped ? 7 - vr : vr;
+        const c = flipped ? 7 - vc : vc;
+        const isLight = (r + c) % 2 === 0;
+
+        const sq = document.createElement("div");
+        sq.className = `square ${isLight ? "light" : "dark"}`;
+
+        if (gameState.lastMove) {
+          const [f1, f2] = gameState.lastMove.from;
+          const [t1, t2] = gameState.lastMove.to;
+          if ((f1 === r && f2 === c) || (t1 === r && t2 === c)) {
+            sq.classList.add("last-move");
+          }
+        }
+
+        if (selectedSquare && selectedSquare[0] === r && selectedSquare[1] === c) {
+          sq.classList.add("selected");
+        }
+
+        if (checkPos && checkPos[0] === r && checkPos[1] === c) {
+          sq.classList.add("in-check");
+        }
+
+        if (vc === 0) {
+          const rankLbl = document.createElement("span");
+          rankLbl.className = "coord-rank";
+          rankLbl.textContent = String(8 - r);
+          sq.appendChild(rankLbl);
+        }
+        if (vr === 7) {
+          const fileLbl = document.createElement("span");
+          fileLbl.className = "coord-file";
+          fileLbl.textContent = FILES[c];
+          sq.appendChild(fileLbl);
+        }
+
+        const legalHit = legalForSelected.find(m => m.to[0] === r && m.to[1] === c);
+        if (legalHit) {
+          const marker = document.createElement("span");
+          marker.className = legalHit.capture ? "legal-ring" : "legal-dot";
+          sq.appendChild(marker);
+        }
+
+        const piece = gameState.board[r][c];
+        if (piece) {
+          sq.innerHTML += pieceSvgMarkup(piece[0], piece[1]);
+        }
+
+        sq.addEventListener("click", () => handleSquareClick(r, c));
+        boardEl.appendChild(sq);
+      }
+    }
+    resizeFxCanvas();
+  }
+
+  function renderStatusAndMoves() {
+    statusBannerEl.textContent = gameState.statusText;
+    statusBannerEl.classList.remove("check", "gameover");
+    if (gameState.status !== "playing") {
+      statusBannerEl.classList.add("gameover");
+    } else if (isKingInCheck(gameState.board, gameState.turn)) {
+      statusBannerEl.classList.add("check");
+    }
+
+    const totalMoves = gameState.movesSan.length;
+    moveCountBadgeEl.textContent = `${totalMoves} nước`;
+
+    if (totalMoves === 0) {
+      movesBoxEl.textContent = "Chưa có nước đi nào.";
+    } else {
+      const pairs = [];
+      for (let i = 0; i < totalMoves; i += 2) {
+        const num = Math.floor(i / 2) + 1;
+        const wSan = gameState.movesSan[i] || "";
+        const bSan = gameState.movesSan[i + 1] || "";
+        pairs.push(`${num}. ${wSan}${bSan ? "  " + bSan : ""}`);
+      }
+      movesBoxEl.textContent = pairs.join("   ");
+      movesBoxEl.scrollTop = movesBoxEl.scrollHeight;
+    }
+
+    document.getElementById("btn-undo").disabled = mode === "online" || gameState.undoStack.length === 0;
+    document.getElementById("btn-resign").disabled = gameState.status !== "playing" || (mode === "online" && !myColor);
+  }
+
+  function renderAll() {
+    updateBoardCodeChip();
+    renderPlayerStrips();
+    renderBoard();
+    renderStatusAndMoves();
+  }
+
+  boardCodeChipEl.addEventListener("click", () => {
+    if (!roomCode) return;
+    navigator.clipboard?.writeText(roomCode).catch(() => {});
+    const prev = boardCodeChipEl.innerHTML;
+    boardCodeChipEl.innerHTML = `<span>✓ Đã copy</span> <code>${roomCode}</code>`;
+    setTimeout(() => { boardCodeChipEl.innerHTML = prev; }, 1300);
   });
+
+  document.querySelectorAll(".mode-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      const nextMode = tab.dataset.mode;
+      if (nextMode === mode) return;
+      mode = nextMode;
+      document.querySelectorAll(".mode-tab").forEach(t => t.classList.toggle("active", t.dataset.mode === mode));
+      document.getElementById("panel-online").style.display = mode === "online" ? "block" : "none";
+      document.getElementById("panel-ai").style.display = mode === "ai" ? "block" : "none";
+      document.getElementById("panel-local").style.display = mode === "local" ? "block" : "none";
+
+      clearTimeout(aiTimer);
+      if (mode !== "online") {
+        detachRoomListeners();
+        roomBannerEl.textContent = "Chưa vào phòng. Tạo mã 6 số hoặc nhập mã của bạn bè để chơi khác máy.";
+        gameState = createInitialGameState();
+        selectedSquare = null;
+        legalForSelected = [];
+        flipped = mode === "ai" && document.getElementById("ai-side-select").value === "b";
+        renderAll();
+        scheduleAiIfNeeded();
+      } else {
+        gameState = createInitialGameState();
+        selectedSquare = null;
+        legalForSelected = [];
+        flipped = false;
+        renderAll();
+      }
+    });
+  });
+
+  document.getElementById("btn-create-room").addEventListener("click", createOnlineRoom);
+  document.getElementById("btn-join-room").addEventListener("click", joinOnlineRoom);
+  joinCodeInput.addEventListener("keydown", e => {
+    if (e.key === "Enter") joinOnlineRoom();
+  });
+
+  document.getElementById("ai-side-select").addEventListener("change", () => {
+    if (mode === "ai") startNewGame();
+  });
+
+  document.getElementById("btn-new-game").addEventListener("click", startNewGame);
+  document.getElementById("btn-undo").addEventListener("click", undoLastMove);
+  document.getElementById("btn-resign").addEventListener("click", resignGame);
+
+  document.getElementById("btn-flip").addEventListener("click", () => {
+    flipped = !flipped;
+    renderAll();
+  });
+
+  const btnSnow = document.getElementById("btn-snow");
+  btnSnow.addEventListener("click", () => {
+    snowEnabled = !snowEnabled;
+    btnSnow.textContent = snowEnabled ? "❄️ Tuyết: Bật" : "❄️ Tuyết: Tắt";
+    btnSnow.classList.toggle("active", snowEnabled);
+  });
+
+  const btnSound = document.getElementById("btn-sound");
+  btnSound.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    btnSound.textContent = soundEnabled ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+    btnSound.classList.toggle("active", soundEnabled);
+    if (soundEnabled) sfxMove();
+  });
+
+  document.getElementById("chat-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!roomRef || !myColor) return;
+    const text = chatInputEl.value.trim();
+    if (!text) return;
+    chatInputEl.value = "";
+    await roomRef.child("chat").push({
+      sender: getMyName(),
+      text,
+      at: Date.now()
+    });
+  });
+
+  renderAll();
+})();
 </script>
 </body>
 </html>
