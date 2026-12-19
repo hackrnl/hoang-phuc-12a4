@@ -29,11 +29,7 @@
     --sq-check: rgba(235, 64, 52, 0.8);
   }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
     font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -43,699 +39,188 @@
     overflow-x: hidden;
   }
 
-  #snow-canvas {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2;
-  }
+  #snow-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
 
-  .app-shell {
-    position: relative;
-    z-index: 5;
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 16px;
-  }
+  .app-shell { position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; padding: 16px; }
 
   .topbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: var(--bg-panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 16px;
-    margin-bottom: 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
   }
 
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
+  .brand { display: flex; align-items: center; gap: 10px; }
   .brand-badge {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
+    width: 38px; height: 38px; border-radius: 10px;
     background: linear-gradient(135deg, #81b64c, #527a2b);
-    display: grid;
-    place-items: center;
-    font-size: 20px;
-    box-shadow: 0 4px 14px rgba(129, 182, 76, 0.28);
+    display: grid; place-items: center; font-size: 20px; box-shadow: 0 4px 14px rgba(129, 182, 76, 0.28);
   }
-
-  .brand h1 {
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
+  .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
   .admin-badge {
-    display: none;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #f59e0b, #ef4444);
-    color: #fff;
+    display: none; font-size: 10px; font-weight: 800; letter-spacing: 0.08em;
+    padding: 2px 7px; border-radius: 999px; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff;
   }
+  .admin-badge.active { display: inline-block; }
+  .brand span { display: block; font-size: 12px; color: var(--muted); }
 
-  .admin-badge.active {
-    display: inline-block;
-  }
-
-  .brand span {
-    display: block;
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .top-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-
-  button, input, select {
-    font-family: inherit;
-  }
+  .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  button, input, select { font-family: inherit; }
 
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 8px 13px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--bg-card);
-    color: var(--text);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg-card); color: var(--text); font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
   }
+  .btn:hover:not(:disabled) { background: var(--bg-hover); border-color: rgba(255, 255, 255, 0.2); }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #14180e; font-weight: 700; }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-danger { background: rgba(224, 83, 83, 0.16); border-color: rgba(224, 83, 83, 0.45); color: #ff9898; }
+  .btn-danger:hover:not(:disabled) { background: rgba(224, 83, 83, 0.28); }
+  .btn-hint { background: rgba(34, 211, 238, 0.14); border-color: rgba(34, 211, 238, 0.45); color: #67e8f9; }
+  .btn.active { background: rgba(129, 182, 76, 0.2); border-color: var(--accent); color: #b7e883; }
 
-  .btn:hover:not(:disabled) {
-    background: var(--bg-hover);
-    border-color: rgba(255, 255, 255, 0.2);
-  }
+  .main-grid { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 18px; align-items: start; }
+  @media (max-width: 980px) { .main-grid { grid-template-columns: 1fr; } }
 
-  .btn:active:not(:disabled) {
-    transform: scale(0.97);
-  }
+  /* Focus mode khi vào bàn đấu */
+  body.focus-mode .secondary-card,
+  body.focus-mode .mode-setup-block { display: none !important; }
+  body.focus-mode .main-grid { grid-template-columns: minmax(0, 1fr) 320px; }
+  @media (max-width: 980px) { body.focus-mode .main-grid { grid-template-columns: 1fr; } }
 
-  .btn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-
-  .btn-primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #14180e;
-    font-weight: 700;
-  }
-
-  .btn-primary:hover:not(:disabled) {
-    background: var(--accent-hover);
-    border-color: var(--accent-hover);
-  }
-
-  .btn-danger {
-    background: rgba(224, 83, 83, 0.16);
-    border-color: rgba(224, 83, 83, 0.45);
-    color: #ff9898;
-  }
-
-  .btn-danger:hover:not(:disabled) {
-    background: rgba(224, 83, 83, 0.28);
-  }
-
-  .btn-hint {
-    background: rgba(34, 211, 238, 0.14);
-    border-color: rgba(34, 211, 238, 0.45);
-    color: #67e8f9;
-  }
-
-  .btn.active {
-    background: rgba(129, 182, 76, 0.2);
-    border-color: var(--accent);
-    color: #b7e883;
-  }
-
-  .main-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 390px;
-    gap: 18px;
-    align-items: start;
-  }
-
-  @media (max-width: 980px) {
-    .main-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .board-column {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    scroll-margin-top: 14px;
-  }
+  .board-column { display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 14px; }
 
   .player-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    background: var(--bg-panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 9px 13px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 9px 13px;
   }
-
-  .player-info {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-
-  .avatar-chip {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    display: grid;
-    place-items: center;
-    font-size: 16px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-
-  .avatar-white {
-    background: #f3f1ed;
-    color: #1a1916;
-  }
-
-  .avatar-black {
-    background: #141311;
-    color: #f3f1ed;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-  }
-
-  .player-name-wrap {
-    min-width: 0;
-  }
-
-  .player-name {
-    font-size: 14px;
-    font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .captured-row {
-    font-size: 13px;
-    line-height: 1.2;
-    min-height: 16px;
-    color: var(--muted);
-    letter-spacing: 1px;
-  }
-
-  .top-strip-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
+  .player-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .avatar-chip { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 16px; font-weight: 700; flex-shrink: 0; }
+  .avatar-white { background: #f3f1ed; color: #1a1916; }
+  .avatar-black { background: #141311; color: #f3f1ed; border: 1px solid rgba(255, 255, 255, 0.22); }
+  .player-name-wrap { min-width: 0; }
+  .player-name { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .captured-row { font-size: 13px; line-height: 1.2; min-height: 16px; color: var(--muted); letter-spacing: 1px; }
+  .top-strip-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
   .board-code-chip {
-    display: none;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 8px;
-    background: rgba(129, 182, 76, 0.16);
-    border: 1px solid rgba(129, 182, 76, 0.5);
-    color: #c8f39a;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
+    display: none; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px;
+    background: rgba(129, 182, 76, 0.16); border: 1px solid rgba(129, 182, 76, 0.5);
+    color: #c8f39a; font-size: 12px; font-weight: 700; cursor: pointer;
   }
-
-  .board-code-chip.visible {
-    display: inline-flex;
-  }
-
-  .board-code-chip code {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 13.5px;
-    letter-spacing: 0.14em;
-    color: #ffffff;
-  }
+  .board-code-chip.visible { display: inline-flex; }
+  .board-code-chip code { font-family: "JetBrains Mono", monospace; font-size: 13.5px; letter-spacing: 0.14em; color: #ffffff; }
 
   .turn-pill {
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 9px;
-    border-radius: 999px;
-    background: var(--bg-card);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    white-space: nowrap;
+    font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: var(--bg-card); color: var(--muted); border: 1px solid var(--border); white-space: nowrap;
   }
-
-  .turn-pill.active {
-    background: rgba(129, 182, 76, 0.2);
-    color: #b8ea83;
-    border-color: rgba(129, 182, 76, 0.5);
-  }
+  .turn-pill.active { background: rgba(129, 182, 76, 0.2); color: #b8ea83; border-color: rgba(129, 182, 76, 0.5); }
 
   .board-frame {
-    position: relative;
-    width: 100%;
-    max-width: 580px;
-    aspect-ratio: 1 / 1;
-    margin: 0 auto;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-    border: 3px solid #35322d;
-    user-select: none;
+    position: relative; width: 100%; max-width: 580px; aspect-ratio: 1 / 1; margin: 0 auto;
+    border-radius: 8px; overflow: hidden; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    border: 3px solid #35322d; user-select: none;
   }
-
-  .board {
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    grid-template-rows: repeat(8, 1fr);
-    width: 100%;
-    height: 100%;
-  }
-
-  .square {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
-
+  .board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; height: 100%; }
+  .square { position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .square.light { background: var(--sq-light); color: var(--sq-dark); }
   .square.dark { background: var(--sq-dark); color: var(--sq-light); }
   .square.light.last-move { background: var(--sq-last-light); }
   .square.dark.last-move { background: var(--sq-last-dark); }
   .square.selected { box-shadow: inset 0 0 0 4px var(--sq-select); }
   .square.in-check { background: var(--sq-check) !important; }
-  .square.hint-from { box-shadow: inset 0 0 0 4px rgba(34, 211, 238, 0.85); background: rgba(34, 211, 238, 0.26) !important; }
-  .square.hint-to { box-shadow: inset 0 0 0 4px rgba(16, 185, 129, 0.92); background: rgba(16, 185, 129, 0.3) !important; }
+  .square.hint-from { box-shadow: inset 0 0 0 4px rgba(34, 211, 238, 0.9); background: rgba(34, 211, 238, 0.28) !important; }
+  .square.hint-to { box-shadow: inset 0 0 0 4px rgba(16, 185, 129, 0.95); background: rgba(16, 185, 129, 0.34) !important; }
 
-  .coord-rank, .coord-file {
-    position: absolute;
-    font-size: 10px;
-    font-weight: 700;
-    pointer-events: none;
-    line-height: 1;
-  }
-
+  .coord-rank, .coord-file { position: absolute; font-size: 10px; font-weight: 700; pointer-events: none; line-height: 1; }
   .coord-rank { top: 3px; left: 4px; }
   .coord-file { bottom: 3px; right: 4px; }
 
-  .legal-dot {
-    position: absolute;
-    width: 28%;
-    height: 28%;
-    border-radius: 50%;
-    background: rgba(20, 24, 14, 0.34);
-    pointer-events: none;
-    z-index: 2;
-  }
+  .legal-dot { position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(20, 24, 14, 0.34); pointer-events: none; z-index: 2; }
+  .legal-ring { position: absolute; width: 82%; height: 82%; border-radius: 50%; border: 4px solid rgba(20, 24, 14, 0.42); pointer-events: none; z-index: 2; }
 
-  .legal-ring {
-    position: absolute;
-    width: 82%;
-    height: 82%;
-    border-radius: 50%;
-    border: 4px solid rgba(20, 24, 14, 0.42);
-    pointer-events: none;
-    z-index: 2;
-  }
+  .piece-img { width: 88%; height: 88%; object-fit: contain; position: relative; z-index: 3; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35)); transition: transform 0.14s ease; pointer-events: none; }
+  .square:hover .piece-img { transform: scale(1.06); }
 
-  .piece-img {
-    width: 88%;
-    height: 88%;
-    object-fit: contain;
-    position: relative;
-    z-index: 3;
-    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
-    transition: transform 0.14s ease;
-    pointer-events: none;
-  }
-
-  .piece-img.ghost {
-    opacity: 0;
-  }
-
-  .square:hover .piece-img:not(.ghost) {
-    transform: scale(1.06);
-  }
-
-  #anim-layer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 8;
-  }
-
+  #anim-layer { position: absolute; inset: 0; pointer-events: none; z-index: 8; }
   .flying-piece {
-    position: absolute;
-    width: 12.5%;
-    height: 12.5%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transform: translate3d(0, 0, 0) scale(1.08);
-    transition: transform 210ms cubic-bezier(0.22, 1, 0.36, 1);
+    position: absolute; width: 12.5%; height: 12.5%; display: flex; align-items: center; justify-content: center;
+    transform: translate3d(0, 0, 0) scale(1.08); transition: transform 210ms cubic-bezier(0.22, 1, 0.36, 1);
     filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
   }
+  .flying-piece img { width: 88%; height: 88%; object-fit: contain; }
 
-  .flying-piece img {
-    width: 88%;
-    height: 88%;
-    object-fit: contain;
-  }
+  #hint-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9; }
+  #fx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
 
-  #hint-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 9;
+  /* Overlay chiếu hết */
+  .checkmate-overlay {
+    position: absolute; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center;
+    background: rgba(12, 11, 9, 0.72); backdrop-filter: blur(4px); padding: 16px;
   }
+  .checkmate-overlay.active { display: flex; }
+  .checkmate-card {
+    background: linear-gradient(180deg, #2d2a24, #1b1915); border: 2px solid var(--warn);
+    border-radius: 16px; padding: 22px 24px; text-align: center; max-width: 340px; width: 100%;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+  }
+  .checkmate-crown { font-size: 40px; line-height: 1; margin-bottom: 8px; }
+  .checkmate-title { font-size: 21px; font-weight: 800; color: #ffe08a; margin-bottom: 6px; }
+  .checkmate-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  .checkmate-actions { display: flex; gap: 8px; justify-content: center; }
 
-  #fx-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 10;
-  }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px; }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; max-width: 380px; width: 100%; }
+  .modal-box h3 { font-size: 16px; margin-bottom: 12px; text-align: center; }
+  .promo-choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .promo-btn { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 8px; cursor: pointer; display: grid; place-items: center; }
+  .promo-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
 
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.72);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 60;
-    padding: 16px;
-  }
+  .sidebar { display: flex; flex-direction: column; gap: 12px; }
+  .card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .card-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-  .modal-backdrop.open {
-    display: flex;
-  }
+  .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .mode-tab { padding: 8px 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .mode-tab.active { background: var(--accent); border-color: var(--accent); color: #14180e; }
 
-  .modal-box {
-    background: var(--bg-panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
-    max-width: 380px;
-    width: 100%;
-  }
+  .field-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .input { width: 100%; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text); font-size: 13.5px; }
+  .input.code-input { font-family: "JetBrains Mono", monospace; font-size: 15px; letter-spacing: 0.22em; text-align: center; font-weight: 700; }
 
-  .modal-box h3 {
-    font-size: 16px;
-    margin-bottom: 12px;
-    text-align: center;
-  }
+  .room-banner { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 13px; }
+  .room-code-big { font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; letter-spacing: 0.22em; color: #b7e883; }
 
-  .promo-choices {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-  }
+  .status-banner { padding: 10px 12px; border-radius: 10px; background: var(--bg-card); border-left: 4px solid var(--accent); font-size: 13.5px; font-weight: 700; }
+  .status-banner.check { border-left-color: var(--danger); background: rgba(224, 83, 83, 0.14); color: #ffb0b0; }
+  .status-banner.gameover { border-left-color: var(--warn); background: rgba(229, 169, 60, 0.18); color: #ffe08a; }
 
-  .promo-btn {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-  }
+  .admin-hint-box { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.35); font-size: 12.5px; }
+  .admin-hint-box.active { display: block; }
 
-  .promo-btn:hover {
-    border-color: var(--accent);
-    background: var(--bg-hover);
-  }
+  .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .moves-box { max-height: 145px; overflow-y: auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-family: "JetBrains Mono", monospace; font-size: 12px; line-height: 1.65; }
 
-  .sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+  .friend-list { display: flex; flex-direction: column; gap: 6px; max-height: 165px; overflow-y: auto; margin-bottom: 8px; }
+  .friend-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; }
+  .friend-meta { min-width: 0; }
+  .friend-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .friend-sub { font-size: 11px; color: var(--muted); }
+  .online-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #6b7280; margin-right: 5px; }
+  .online-dot.on { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
 
-  .card {
-    background: var(--bg-panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
-  }
-
-  .card-title {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .mode-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin-bottom: 12px;
-  }
-
-  .mode-tab {
-    padding: 8px 6px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--bg-card);
-    color: var(--muted);
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .mode-tab.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #14180e;
-  }
-
-  .field-row {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-
-  .input {
-    width: 100%;
-    padding: 8px 11px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--bg-card);
-    color: var(--text);
-    font-size: 13.5px;
-  }
-
-  .input.code-input {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 15px;
-    letter-spacing: 0.22em;
-    text-align: center;
-    font-weight: 700;
-  }
-
-  .room-banner {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-top: 8px;
-    font-size: 13px;
-  }
-
-  .room-code-big {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    color: #b7e883;
-  }
-
-  .status-banner {
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: var(--bg-card);
-    border-left: 4px solid var(--accent);
-    font-size: 13.5px;
-    font-weight: 600;
-  }
-
-  .status-banner.check {
-    border-left-color: var(--danger);
-    background: rgba(224, 83, 83, 0.14);
-    color: #ffb0b0;
-  }
-
-  .status-banner.gameover {
-    border-left-color: var(--warn);
-    background: rgba(229, 169, 60, 0.15);
-    color: #ffd88a;
-  }
-
-  .admin-hint-box {
-    display: none;
-    margin-top: 10px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: rgba(34, 211, 238, 0.08);
-    border: 1px solid rgba(34, 211, 238, 0.35);
-    font-size: 12.5px;
-  }
-
-  .admin-hint-box.active {
-    display: block;
-  }
-
-  .action-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 10px;
-  }
-
-  .moves-box {
-    max-height: 145px;
-    overflow-y: auto;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 12px;
-    line-height: 1.65;
-  }
-
-  .friend-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-height: 170px;
-    overflow-y: auto;
-    margin-bottom: 8px;
-  }
-
-  .friend-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 7px 10px;
-    font-size: 12.5px;
-  }
-
-  .friend-meta {
-    min-width: 0;
-  }
-
-  .friend-name {
-    font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .friend-sub {
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .online-dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #6b7280;
-    margin-right: 5px;
-  }
-
-  .online-dot.on {
-    background: #4ade80;
-    box-shadow: 0 0 6px #4ade80;
-  }
-
-  .chat-messages {
-    max-height: 135px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 10px;
-    margin-bottom: 8px;
-    font-size: 12.5px;
-  }
-
-  .chat-msg {
-    word-break: break-word;
-  }
-
-  .chat-msg strong {
-    color: #b7e883;
-  }
-
-  .hint-text {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 6px;
-  }
-
-  .btn-xs {
-    padding: 4px 8px;
-    font-size: 11.5px;
-    border-radius: 6px;
-  }
+  .chat-messages { max-height: 135px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 12.5px; }
+  .chat-msg { word-break: break-word; }
+  .chat-msg strong { color: #b7e883; }
+  .hint-text { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .btn-xs { padding: 4px 8px; font-size: 11.5px; border-radius: 6px; }
 </style>
 </head>
-<body>
+<body class="focus-mode">
 <canvas id="snow-canvas"></canvas>
 
 <div class="app-shell">
@@ -752,8 +237,9 @@
     </div>
 
     <div class="top-controls">
+      <button id="btn-focus" class="btn active" type="button">🎯 Tập trung: Bật</button>
       <button id="btn-auth-open" class="btn" type="button">🔐 Đăng nhập</button>
-      <button id="btn-snow" class="btn active" type="button">❄️ Tuyết: Bật</button>
+      <button id="btn-snow" class="btn secondary-ctrl active" type="button">❄️ Tuyết: Bật</button>
       <button id="btn-sound" class="btn active" type="button">🔊 Âm thanh: Bật</button>
       <button id="btn-flip" class="btn" type="button">🔄 Lật bàn</button>
     </div>
@@ -790,6 +276,18 @@
           <g id="hint-arrow-group"></g>
         </svg>
         <canvas id="fx-canvas"></canvas>
+
+        <div class="checkmate-overlay" id="checkmate-overlay">
+          <div class="checkmate-card">
+            <div class="checkmate-crown">👑</div>
+            <div class="checkmate-title" id="checkmate-title">Chiếu Hết Quân Trắng Thắng</div>
+            <div class="checkmate-sub" id="checkmate-sub">Ván đấu đã kết thúc.</div>
+            <div class="checkmate-actions">
+              <button id="btn-overlay-new" class="btn btn-primary" type="button">Ván mới</button>
+              <button id="btn-overlay-hide" class="btn" type="button">Xem bàn cờ</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="player-strip" id="bottom-player-strip">
@@ -806,46 +304,50 @@
 
     <aside class="sidebar">
       <div class="card">
-        <div class="card-title">Chế độ chơi</div>
-        <div class="mode-tabs">
-          <button class="mode-tab active" data-mode="online" type="button">🌐 Online 6 số</button>
-          <button class="mode-tab" data-mode="ai" type="button">🤖 Đấu máy</button>
-          <button class="mode-tab" data-mode="local" type="button">👥 2 người</button>
+        <div class="card-title">
+          <span>Bàn đấu &amp; Chế độ</span>
+          <button id="btn-toggle-setup" class="btn btn-xs" type="button">Sảnh / Phòng</button>
         </div>
+        <div class="mode-setup-block" id="mode-setup-block">
+          <div class="mode-tabs">
+            <button class="mode-tab active" data-mode="online" type="button">🌐 Online 6 số</button>
+            <button class="mode-tab" data-mode="ai" type="button">🤖 Đấu máy</button>
+            <button class="mode-tab" data-mode="local" type="button">👥 2 người</button>
+          </div>
 
-        <div id="panel-online">
-          <div class="field-row">
-            <input id="player-name-input" class="input" type="text" maxlength="20" placeholder="Tên của bạn (VD: Hoàng Phúc)" />
+          <div id="panel-online">
+            <div class="field-row">
+              <input id="player-name-input" class="input" type="text" maxlength="20" placeholder="Tên của bạn (VD: Hoàng Phúc)" />
+            </div>
+            <div class="field-row">
+              <button id="btn-create-room" class="btn btn-primary" style="flex:1" type="button">＋ Tạo phòng 6 số</button>
+            </div>
+            <div class="field-row">
+              <input id="join-code-input" class="input code-input" type="text" maxlength="6" inputmode="numeric" placeholder="000000" />
+              <button id="btn-join-room" class="btn" type="button">Vào phòng</button>
+            </div>
+            <div class="room-banner" id="room-banner">
+              Chưa vào phòng. Tạo mã 6 số hoặc nhập mã của bạn bè để chơi khác máy.
+            </div>
           </div>
-          <div class="field-row">
-            <button id="btn-create-room" class="btn btn-primary" style="flex:1" type="button">＋ Tạo phòng 6 số</button>
-          </div>
-          <div class="field-row">
-            <input id="join-code-input" class="input code-input" type="text" maxlength="6" inputmode="numeric" placeholder="000000" />
-            <button id="btn-join-room" class="btn" type="button">Vào phòng</button>
-          </div>
-          <div class="room-banner" id="room-banner">
-            Chưa vào phòng. Tạo mã 6 số hoặc nhập mã của bạn bè để chơi khác máy.
-          </div>
-        </div>
 
-        <div id="panel-ai" style="display:none">
-          <div class="field-row">
-            <select id="ai-side-select" class="input">
-              <option value="w">Bạn cầm Trắng (đi trước)</option>
-              <option value="b">Bạn cầm Đen (máy đi trước)</option>
-            </select>
-            <select id="ai-depth-select" class="input">
-              <option value="1">Máy: Dễ</option>
-              <option value="2" selected>Máy: Vừa</option>
-              <option value="3">Máy: Khó</option>
-            </select>
+          <div id="panel-ai" style="display:none">
+            <div class="field-row">
+              <select id="ai-side-select" class="input">
+                <option value="w">Bạn cầm Trắng (đi trước)</option>
+                <option value="b">Bạn cầm Đen (máy đi trước)</option>
+              </select>
+              <select id="ai-depth-select" class="input">
+                <option value="1">Máy: Dễ</option>
+                <option value="2" selected>Máy: Vừa</option>
+                <option value="3">Máy: Khó</option>
+              </select>
+            </div>
           </div>
-          <p class="hint-text">Hỗ trợ nhập thành, bắt tốt qua đường, phong cấp và phát hiện chiếu hết/hòa.</p>
-        </div>
 
-        <div id="panel-local" style="display:none">
-          <p class="hint-text">Chơi luân phiên Trắng — Đen ngay trên cùng một thiết bị.</p>
+          <div id="panel-local" style="display:none">
+            <p class="hint-text">Chơi luân phiên Trắng — Đen ngay trên cùng một thiết bị.</p>
+          </div>
         </div>
 
         <div class="action-bar">
@@ -856,7 +358,7 @@
 
         <div class="admin-hint-box" id="admin-hint-box">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-            <strong>⚡ Gợi ý nước cờ vô hạn (Admin)</strong>
+            <strong id="admin-hint-title">⚡ Gợi ý Admin</strong>
             <div style="display:flex;gap:6px">
               <button id="btn-auto-hint" class="btn btn-xs btn-hint active" type="button">Tự động: Bật</button>
               <button id="btn-apply-hint" class="btn btn-xs btn-primary" type="button">Đi gợi ý</button>
@@ -870,7 +372,7 @@
         <div class="status-banner" id="status-banner">Lượt của Trắng</div>
       </div>
 
-      <div class="card">
+      <div class="card secondary-card">
         <div class="card-title">
           <span>Lịch sử nước đi</span>
           <span id="move-count-badge">0 nước</span>
@@ -878,7 +380,7 @@
         <div class="moves-box" id="moves-box">Chưa có nước đi nào.</div>
       </div>
 
-      <div class="card" id="friends-card">
+      <div class="card secondary-card" id="friends-card">
         <div class="card-title">
           <span>Kết bạn &amp; Bạn bè</span>
           <span id="friend-count-badge" style="font-family:'JetBrains Mono',monospace">0</span>
@@ -893,7 +395,7 @@
         </div>
       </div>
 
-      <div class="card" id="chat-card">
+      <div class="card secondary-card" id="chat-card">
         <div class="card-title">Trò chuyện phòng</div>
         <div class="chat-messages" id="chat-messages">
           <div class="chat-msg" style="color:var(--muted)">Vào phòng 6 số để trò chuyện với đối thủ.</div>
@@ -949,23 +451,19 @@
     measurementId: "G-NR1KWBL11Z"
   };
 
-  let db = null;
-  let onlineReady = false;
+  let db = null, onlineReady = false;
   try {
     if (window.firebase && FIREBASE_CONFIG.databaseURL) {
       const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
       db = app.database();
       onlineReady = true;
     }
-  } catch (err) {
-    console.warn("Firebase init error:", err);
-  }
+  } catch (err) { console.warn("Firebase init error:", err); }
 
   const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
   const PIECE_VALUES = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
   const CAPTURED_GLYPHS = { w: { q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" }, b: { q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" } };
 
-  // Bộ quân cờ chuẩn Staunton / Cburnett giống Chess.com
   const CHESSCOM_URLS = {
     wp: "https://upload.wikimedia.org/wikipedia/commons/4/45/Chess_plt45.svg",
     wr: "https://upload.wikimedia.org/wikipedia/commons/7/72/Chess_rlt45.svg",
@@ -998,386 +496,149 @@
   }
 
   const PST = {
-    p: [
-      [0,  0,  0,  0,  0,  0,  0,  0],
-      [50, 50, 50, 50, 50, 50, 50, 50],
-      [10, 10, 20, 30, 30, 20, 10, 10],
-      [5,  5, 10, 25, 25, 10,  5,  5],
-      [0,  0,  0, 20, 20,  0,  0,  0],
-      [5, -5,-10,  0,  0,-10, -5,  5],
-      [5, 10, 10,-20,-20, 10, 10,  5],
-      [0,  0,  0,  0,  0,  0,  0,  0]
-    ],
-    n: [
-      [-50,-40,-30,-30,-30,-30,-40,-50],
-      [-40,-20,  0,  0,  0,  0,-20,-40],
-      [-30,  0, 10, 15, 15, 10,  0,-30],
-      [-30,  5, 15, 20, 20, 15,  5,-30],
-      [-30,  0, 15, 20, 20, 15,  0,-30],
-      [-30,  5, 10, 15, 15, 10,  5,-30],
-      [-40,-20,  0,  5,  5,  0,-20,-40],
-      [-50,-40,-30,-30,-30,-30,-40,-50]
-    ],
-    b: [
-      [-20,-10,-10,-10,-10,-10,-10,-20],
-      [-10,  0,  0,  0,  0,  0,  0,-10],
-      [-10,  0,  5, 10, 10,  5,  0,-10],
-      [-10,  5,  5, 10, 10,  5,  5,-10],
-      [-10,  0, 10, 10, 10, 10,  0,-10],
-      [-10, 10, 10, 10, 10, 10, 10,-10],
-      [-10,  5,  0,  0,  0,  0,  5,-10],
-      [-20,-10,-10,-10,-10,-10,-10,-20]
-    ],
-    r: [
-      [0,  0,  0,  0,  0,  0,  0,  0],
-      [5, 10, 10, 10, 10, 10, 10,  5],
-      [-5,  0,  0,  0,  0,  0,  0, -5],
-      [-5,  0,  0,  0,  0,  0,  0, -5],
-      [-5,  0,  0,  0,  0,  0,  0, -5],
-      [-5,  0,  0,  0,  0,  0,  0, -5],
-      [-5,  0,  0,  0,  0,  0,  0, -5],
-      [0,  0,  0,  5,  5,  0,  0,  0]
-    ],
-    q: [
-      [-20,-10,-10, -5, -5,-10,-10,-20],
-      [-10,  0,  0,  0,  0,  0,  0,-10],
-      [-10,  0,  5,  5,  5,  5,  0,-10],
-      [-5,   0,  5,  5,  5,  5,  0, -5],
-      [0,    0,  5,  5,  5,  5,  0, -5],
-      [-10,  5,  5,  5,  5,  5,  0,-10],
-      [-10,  0,  5,  0,  0,  0,  0,-10],
-      [-20,-10,-10, -5, -5,-10,-10,-20]
-    ],
-    k: [
-      [-30,-40,-40,-50,-50,-40,-40,-30],
-      [-30,-40,-40,-50,-50,-40,-40,-30],
-      [-30,-40,-40,-50,-50,-40,-40,-30],
-      [-30,-40,-40,-50,-50,-40,-40,-30],
-      [-20,-30,-30,-40,-40,-30,-30,-20],
-      [-10,-20,-20,-20,-20,-20,-20,-10],
-      [20, 20,  0,  0,  0,  0, 20, 20],
-      [20, 30, 10,  0,  0, 10, 30, 20]
-    ]
+    p: [[0,0,0,0,0,0,0,0],[50,50,50,50,50,50,50,50],[10,10,20,30,30,20,10,10],[5,5,10,25,25,10,5,5],[0,0,0,20,20,0,0,0],[5,-5,-10,0,0,-10,-5,5],[5,10,10,-20,-20,10,10,5],[0,0,0,0,0,0,0,0]],
+    n: [[-50,-40,-30,-30,-30,-30,-40,-50],[-40,-20,0,0,0,0,-20,-40],[-30,0,10,15,15,10,0,-30],[-30,5,15,20,20,15,5,-30],[-30,0,15,20,20,15,0,-30],[-30,5,10,15,15,10,5,-30],[-40,-20,0,5,5,0,-20,-40],[-50,-40,-30,-30,-30,-30,-40,-50]],
+    b: [[-20,-10,-10,-10,-10,-10,-10,-20],[-10,0,0,0,0,0,0,-10],[-10,0,5,10,10,5,0,-10],[-10,5,5,10,10,5,5,-10],[-10,0,10,10,10,10,0,-10],[-10,10,10,10,10,10,10,-10],[-10,5,0,0,0,0,5,-10],[-20,-10,-10,-10,-10,-10,-10,-20]],
+    r: [[0,0,0,0,0,0,0,0],[5,10,10,10,10,10,10,5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[0,0,0,5,5,0,0,0]],
+    q: [[-20,-10,-10,-5,-5,-10,-10,-20],[-10,0,0,0,0,0,0,-10],[-10,0,5,5,5,5,0,-10],[-5,0,5,5,5,5,0,-5],[0,0,5,5,5,5,0,-5],[-10,5,5,5,5,5,0,-10],[-10,0,5,0,0,0,0,-10],[-20,-10,-10,-5,-5,-10,-10,-20]],
+    k: [[-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],[-20,-30,-30,-40,-40,-30,-30,-20],[-10,-20,-20,-20,-20,-20,-20,-10],[20,20,0,0,0,0,20,20],[20,30,10,0,0,10,30,20]]
   };
 
-  let audioCtx = null;
-  let soundEnabled = true;
-
+  let audioCtx = null, soundEnabled = true;
   function ensureAudio() {
     if (!soundEnabled) return null;
-    if (!audioCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (Ctx) audioCtx = new Ctx();
-    }
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
-    }
+    if (!audioCtx) { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audioCtx = new Ctx(); }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
     return audioCtx;
   }
-
   function playTone(freq, duration = 0.09, type = "triangle", gainPeak = 0.14, delay = 0) {
-    const ctx = ensureAudio();
-    if (!ctx) return;
-    const t0 = ctx.currentTime + delay;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, t0);
-    gain.gain.setValueAtTime(0.0001, t0);
-    gain.gain.exponentialRampToValueAtTime(gainPeak, t0 + 0.012);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(t0);
-    osc.stop(t0 + duration + 0.02);
+    const ctx = ensureAudio(); if (!ctx) return;
+    const t0 = ctx.currentTime + delay, osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0.0001, t0); gain.gain.exponentialRampToValueAtTime(gainPeak, t0 + 0.012); gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+    osc.connect(gain); gain.connect(ctx.destination); osc.start(t0); osc.stop(t0 + duration + 0.02);
   }
-
   function sfxMove() { playTone(250, 0.07, "triangle", 0.14, 0); playTone(340, 0.05, "sine", 0.08, 0.03); }
   function sfxCapture() { playTone(170, 0.14, "sawtooth", 0.16, 0); playTone(460, 0.09, "square", 0.1, 0.03); playTone(620, 0.11, "triangle", 0.12, 0.06); }
   function sfxCheck() { playTone(580, 0.08, "sawtooth", 0.13, 0); playTone(780, 0.13, "sawtooth", 0.14, 0.08); }
   function sfxGameOver(win = true) {
-    if (win) {
-      playTone(523.25, 0.12, "triangle", 0.15, 0);
-      playTone(659.25, 0.12, "triangle", 0.15, 0.11);
-      playTone(783.99, 0.24, "triangle", 0.17, 0.22);
-    } else {
-      playTone(392, 0.15, "sine", 0.14, 0);
-      playTone(311.13, 0.24, "sine", 0.14, 0.14);
-    }
+    if (win) { playTone(523.25, 0.12, "triangle", 0.15, 0); playTone(659.25, 0.12, "triangle", 0.15, 0.11); playTone(783.99, 0.24, "triangle", 0.17, 0.22); }
+    else { playTone(392, 0.15, "sine", 0.14, 0); playTone(311.13, 0.24, "sine", 0.14, 0.14); }
   }
 
-  const fxCanvas = document.getElementById("fx-canvas");
-  const fxCtx = fxCanvas.getContext("2d");
-  const animLayerEl = document.getElementById("anim-layer");
-  const particles = [];
-  const shockwaves = [];
-
+  const fxCanvas = document.getElementById("fx-canvas"), fxCtx = fxCanvas.getContext("2d"), animLayerEl = document.getElementById("anim-layer");
+  const particles = [], shockwaves = [];
   function resizeFxCanvas() {
-    const rect = fxCanvas.parentElement.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-    fxCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
-    fxCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    const rect = fxCanvas.parentElement.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    fxCanvas.width = Math.max(1, Math.floor(rect.width * dpr)); fxCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
     fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-
-  function boardToViewCoord(r, c, flippedView) {
-    return {
-      vr: flippedView ? 7 - r : r,
-      vc: flippedView ? 7 - c : c
-    };
-  }
-
+  function boardToViewCoord(r, c, flippedView) { return { vr: flippedView ? 7 - r : r, vc: flippedView ? 7 - c : c }; }
   function spawnFlyingPiece(pieceCode, fromRC, toRC, flippedView, onDone) {
-    if (!pieceCode || !fromRC || !toRC) {
-      onDone?.();
-      return;
-    }
-    const f = boardToViewCoord(fromRC[0], fromRC[1], flippedView);
-    const t = boardToViewCoord(toRC[0], toRC[1], flippedView);
-    const el = document.createElement("div");
-    el.className = "flying-piece";
-    el.style.left = `${f.vc * 12.5}%`;
-    el.style.top = `${f.vr * 12.5}%`;
-    el.innerHTML = pieceImgMarkup(pieceCode[0], pieceCode[1]);
-    animLayerEl.appendChild(el);
-
-    const dx = (t.vc - f.vc) * 100;
-    const dy = (t.vr - f.vr) * 100;
-
-    requestAnimationFrame(() => {
-      el.style.transform = `translate3d(${dx}%, ${dy}%, 0) scale(1.04)`;
-    });
-
-    setTimeout(() => {
-      el.remove();
-      onDone?.();
-    }, 225);
+    if (!pieceCode || !fromRC || !toRC) { onDone?.(); return; }
+    const f = boardToViewCoord(fromRC[0], fromRC[1], flippedView), t = boardToViewCoord(toRC[0], toRC[1], flippedView);
+    const el = document.createElement("div"); el.className = "flying-piece";
+    el.style.left = `${f.vc * 12.5}%`; el.style.top = `${f.vr * 12.5}%`;
+    el.innerHTML = pieceImgMarkup(pieceCode[0], pieceCode[1]); animLayerEl.appendChild(el);
+    requestAnimationFrame(() => { el.style.transform = `translate3d(${(t.vc - f.vc) * 100}%, ${(t.vr - f.vr) * 100}%, 0) scale(1.04)`; });
+    setTimeout(() => { el.remove(); onDone?.(); }, 225);
   }
-
   function animateMoveVisual(move, moverPiece, flippedView) {
     spawnFlyingPiece(moverPiece, move.from, move.to, flippedView);
-    if (move.castle === "K") {
-      const row = move.from[0];
-      spawnFlyingPiece(moverPiece[0] + "r", [row, 7], [row, 5], flippedView);
-    } else if (move.castle === "Q") {
-      const row = move.from[0];
-      spawnFlyingPiece(moverPiece[0] + "r", [row, 0], [row, 3], flippedView);
-    }
+    if (move.castle === "K") spawnFlyingPiece(moverPiece[0] + "r", [move.from[0], 7], [move.from[0], 5], flippedView);
+    else if (move.castle === "Q") spawnFlyingPiece(moverPiece[0] + "r", [move.from[0], 0], [move.from[0], 3], flippedView);
   }
-
   function spawnCaptureEffect(r, c, color) {
     resizeFxCanvas();
-    const rect = fxCanvas.getBoundingClientRect();
-    const sqSize = rect.width / 8;
-    const x = (c + 0.5) * sqSize;
-    const y = (r + 0.5) * sqSize;
-
+    const rect = fxCanvas.getBoundingClientRect(), sqSize = rect.width / 8, x = (c + 0.5) * sqSize, y = (r + 0.5) * sqSize;
     shockwaves.push({ x, y, radius: sqSize * 0.15, maxRadius: sqSize * 0.95, alpha: 0.9, color: color === "w" ? "#ffe680" : "#ff8a80" });
-    const palette = color === "w" ? ["#fff3b0", "#ffd166", "#f4a261", "#ffffff"] : ["#ff6b6b", "#ffa94d", "#ffd43b", "#f8f9fa"];
-
+    const palette = color === "w" ? ["#fff3b0","#ffd166","#f4a261","#ffffff"] : ["#ff6b6b","#ffa94d","#ffd43b","#f8f9fa"];
     for (let i = 0; i < 24; i++) {
-      const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.35;
-      const speed = 1.6 + Math.random() * 4.2;
-      particles.push({
-        x, y,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 0.8,
-        size: 3 + Math.random() * 4.5,
-        alpha: 1,
-        decay: 0.024 + Math.random() * 0.02,
-        color: palette[i % palette.length],
-        rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.25
-      });
+      const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.35, speed = 1.6 + Math.random() * 4.2;
+      particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 0.8, size: 3 + Math.random() * 4.5, alpha: 1, decay: 0.024 + Math.random() * 0.02, color: palette[i % palette.length], rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.25 });
     }
   }
-
   function stepFxCanvas() {
-    const rect = fxCanvas.getBoundingClientRect();
-    fxCtx.clearRect(0, 0, rect.width, rect.height);
-
+    const rect = fxCanvas.getBoundingClientRect(); fxCtx.clearRect(0, 0, rect.width, rect.height);
     for (let i = shockwaves.length - 1; i >= 0; i--) {
-      const sw = shockwaves[i];
-      sw.radius += (sw.maxRadius - sw.radius) * 0.22;
-      sw.alpha -= 0.055;
+      const sw = shockwaves[i]; sw.radius += (sw.maxRadius - sw.radius) * 0.22; sw.alpha -= 0.055;
       if (sw.alpha <= 0) { shockwaves.splice(i, 1); continue; }
-      fxCtx.save();
-      fxCtx.globalAlpha = Math.max(0, sw.alpha);
-      fxCtx.strokeStyle = sw.color;
-      fxCtx.lineWidth = 3;
-      fxCtx.beginPath();
-      fxCtx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
-      fxCtx.stroke();
-      fxCtx.restore();
+      fxCtx.save(); fxCtx.globalAlpha = Math.max(0, sw.alpha); fxCtx.strokeStyle = sw.color; fxCtx.lineWidth = 3;
+      fxCtx.beginPath(); fxCtx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2); fxCtx.stroke(); fxCtx.restore();
     }
-
     for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-      p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.vx *= 0.98; p.rot += p.vRot; p.alpha -= p.decay;
+      const p = particles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.vx *= 0.98; p.rot += p.vRot; p.alpha -= p.decay;
       if (p.alpha <= 0) { particles.splice(i, 1); continue; }
-      fxCtx.save();
-      fxCtx.globalAlpha = Math.max(0, p.alpha);
-      fxCtx.translate(p.x, p.y);
-      fxCtx.rotate(p.rot);
-      fxCtx.fillStyle = p.color;
-      fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
-      fxCtx.restore();
+      fxCtx.save(); fxCtx.globalAlpha = Math.max(0, p.alpha); fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot); fxCtx.fillStyle = p.color;
+      fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size); fxCtx.restore();
     }
     requestAnimationFrame(stepFxCanvas);
   }
   requestAnimationFrame(stepFxCanvas);
 
-  const snowCanvas = document.getElementById("snow-canvas");
-  const snowCtx = snowCanvas.getContext("2d");
-  let snowEnabled = true;
-  let flakes = [];
-
+  const snowCanvas = document.getElementById("snow-canvas"), snowCtx = snowCanvas.getContext("2d");
+  let snowEnabled = true, flakes = [];
   function resizeSnow() { snowCanvas.width = window.innerWidth; snowCanvas.height = window.innerHeight; }
   function initSnow() {
     resizeSnow();
     const count = Math.min(90, Math.floor((window.innerWidth * window.innerHeight) / 16000));
-    flakes = Array.from({ length: Math.max(28, count) }, () => ({
-      x: Math.random() * snowCanvas.width,
-      y: Math.random() * snowCanvas.height,
-      r: 1.5 + Math.random() * 3.2,
-      vy: 0.7 + Math.random() * 1.6,
-      vx: -0.4 + Math.random() * 0.8,
-      drift: Math.random() * Math.PI * 2,
-      alpha: 0.35 + Math.random() * 0.55
-    }));
+    flakes = Array.from({ length: Math.max(28, count) }, () => ({ x: Math.random() * snowCanvas.width, y: Math.random() * snowCanvas.height, r: 1.5 + Math.random() * 3.2, vy: 0.7 + Math.random() * 1.6, vx: -0.4 + Math.random() * 0.8, drift: Math.random() * Math.PI * 2, alpha: 0.35 + Math.random() * 0.55 }));
   }
   function stepSnow() {
     snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
     if (snowEnabled) {
       for (const f of flakes) {
-        f.drift += 0.015;
-        f.x += f.vx + Math.sin(f.drift) * 0.45;
-        f.y += f.vy;
-        if (f.y > snowCanvas.height + 10) { f.y = -10; f.x = Math.random() * snowCanvas.width; }
+        f.drift += 0.015; f.x += f.vx + Math.sin(f.drift) * 0.45; f.y += f.vy;
+        if (f.y > snowCanvas.height + 10) f.y = -10;
         if (f.x < -10) f.x = snowCanvas.width + 10;
         if (f.x > snowCanvas.width + 10) f.x = -10;
-        snowCtx.beginPath();
-        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        snowCtx.fillStyle = `rgba(245, 248, 255, ${f.alpha})`;
-        snowCtx.fill();
+        snowCtx.beginPath(); snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); snowCtx.fillStyle = `rgba(245, 248, 255, ${f.alpha})`; snowCtx.fill();
       }
     }
     requestAnimationFrame(stepSnow);
   }
   window.addEventListener("resize", () => { resizeSnow(); resizeFxCanvas(); });
-  initSnow();
-  stepSnow();
+  initSnow(); stepSnow();
 
   function createInitialGameState() {
     return {
-      board: [
-        ["br","bn","bb","bq","bk","bb","bn","br"],
-        ["bp","bp","bp","bp","bp","bp","bp","bp"],
-        [null,null,null,null,null,null,null,null],
-        [null,null,null,null,null,null,null,null],
-        [null,null,null,null,null,null,null,null],
-        [null,null,null,null,null,null,null,null],
-        ["wp","wp","wp","wp","wp","wp","wp","wp"],
-        ["wr","wn","wb","wq","wk","wb","wn","wr"]
-      ],
-      turn: "w",
-      castling: { wK: true, wQ: true, bK: true, bQ: true },
-      enPassant: null,
-      lastMove: null,
-      captured: { w: [], b: [] },
-      movesSan: [],
-      status: "playing",
-      winner: null,
-      statusText: "Lượt của Trắng",
-      undoStack: []
+      board: [["br","bn","bb","bq","bk","bb","bn","br"],["bp","bp","bp","bp","bp","bp","bp","bp"],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],["wp","wp","wp","wp","wp","wp","wp","wp"],["wr","wn","wb","wq","wk","wb","wn","wr"]],
+      turn: "w", castling: { wK: true, wQ: true, bK: true, bQ: true }, enPassant: null, lastMove: null,
+      captured: { w: [], b: [] }, movesSan: [], status: "playing", winner: null, statusText: "Lượt của Trắng", undoStack: []
     };
   }
-
   function cloneBoard(b) { return b.map(row => row.slice()); }
   function cloneStateForUndo(gs) {
-    return {
-      board: cloneBoard(gs.board),
-      turn: gs.turn,
-      castling: { ...gs.castling },
-      enPassant: gs.enPassant ? [...gs.enPassant] : null,
-      lastMove: gs.lastMove ? { from: [...gs.lastMove.from], to: [...gs.lastMove.to] } : null,
-      captured: { w: [...gs.captured.w], b: [...gs.captured.b] },
-      movesSan: [...gs.movesSan],
-      status: gs.status,
-      winner: gs.winner,
-      statusText: gs.statusText
-    };
+    return { board: cloneBoard(gs.board), turn: gs.turn, castling: { ...gs.castling }, enPassant: gs.enPassant ? [...gs.enPassant] : null, lastMove: gs.lastMove ? { from: [...gs.lastMove.from], to: [...gs.lastMove.to] } : null, captured: { w: [...gs.captured.w], b: [...gs.captured.b] }, movesSan: [...gs.movesSan], status: gs.status, winner: gs.winner, statusText: gs.statusText };
   }
   function inBounds(r, c) { return r >= 0 && r < 8 && c >= 0 && c < 8; }
   function findKing(board, color) {
-    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-      const p = board[r][c];
-      if (p && p[0] === color && p[1] === "k") return [r, c];
-    }
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const p = board[r][c]; if (p && p[0] === color && p[1] === "k") return [r, c]; }
     return null;
   }
-
   function isSquareAttacked(board, targetR, targetC, byColor) {
-    const pawnDir = byColor === "w" ? -1 : 1;
-    const pr = targetR - pawnDir;
-    for (const dc of [-1, 1]) {
-      const pc = targetC + dc;
-      if (inBounds(pr, pc) && board[pr][pc] === byColor + "p") return true;
-    }
-    const knightJumps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
-    for (const [dr, dc] of knightJumps) {
-      const nr = targetR + dr, nc = targetC + dc;
-      if (inBounds(nr, nc) && board[nr][nc] === byColor + "n") return true;
-    }
-    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-      if (!dr && !dc) continue;
-      const kr = targetR + dr, kc = targetC + dc;
-      if (inBounds(kr, kc) && board[kr][kc] === byColor + "k") return true;
-    }
-    for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
-      let nr = targetR + dr, nc = targetC + dc;
-      while (inBounds(nr, nc)) {
-        const p = board[nr][nc];
-        if (p) { if (p[0] === byColor && (p[1] === "r" || p[1] === "q")) return true; break; }
-        nr += dr; nc += dc;
-      }
-    }
-    for (const [dr, dc] of [[-1,-1],[-1,1],[1,-1],[1,1]]) {
-      let nr = targetR + dr, nc = targetC + dc;
-      while (inBounds(nr, nc)) {
-        const p = board[nr][nc];
-        if (p) { if (p[0] === byColor && (p[1] === "b" || p[1] === "q")) return true; break; }
-        nr += dr; nc += dc;
-      }
-    }
+    const pawnDir = byColor === "w" ? -1 : 1, pr = targetR - pawnDir;
+    for (const dc of [-1, 1]) { const pc = targetC + dc; if (inBounds(pr, pc) && board[pr][pc] === byColor + "p") return true; }
+    for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) { const nr = targetR + dr, nc = targetC + dc; if (inBounds(nr, nc) && board[nr][nc] === byColor + "n") return true; }
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { if (!dr && !dc) continue; const kr = targetR + dr, kc = targetC + dc; if (inBounds(kr, kc) && board[kr][kc] === byColor + "k") return true; }
+    for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) { let nr = targetR + dr, nc = targetC + dc; while (inBounds(nr, nc)) { const p = board[nr][nc]; if (p) { if (p[0] === byColor && (p[1] === "r" || p[1] === "q")) return true; break; } nr += dr; nc += dc; } }
+    for (const [dr, dc] of [[-1,-1],[-1,1],[1,-1],[1,1]]) { let nr = targetR + dr, nc = targetC + dc; while (inBounds(nr, nc)) { const p = board[nr][nc]; if (p) { if (p[0] === byColor && (p[1] === "b" || p[1] === "q")) return true; break; } nr += dr; nc += dc; } }
     return false;
   }
-
-  function isKingInCheck(board, color) {
-    const kPos = findKing(board, color);
-    if (!kPos) return false;
-    return isSquareAttacked(board, kPos[0], kPos[1], color === "w" ? "b" : "w");
-  }
+  function isKingInCheck(board, color) { const kPos = findKing(board, color); return kPos ? isSquareAttacked(board, kPos[0], kPos[1], color === "w" ? "b" : "w") : false; }
 
   function generatePseudoMoves(gs, r, c) {
-    const piece = gs.board[r][c];
-    if (!piece) return [];
-    const color = piece[0], type = piece[1], enemy = color === "w" ? "b" : "w";
-    const moves = [];
-
+    const piece = gs.board[r][c]; if (!piece) return [];
+    const color = piece[0], type = piece[1], enemy = color === "w" ? "b" : "w", moves = [];
     if (type === "p") {
       const dir = color === "w" ? -1 : 1, startRow = color === "w" ? 6 : 1, promoRow = color === "w" ? 0 : 7;
       const addPawnMove = (tr, tc, opts = {}) => {
-        if (tr === promoRow) for (const promo of ["q", "r", "b", "n"]) moves.push({ from: [r, c], to: [tr, tc], promotion: promo, ...opts });
-        else moves.push({ from: [r, c], to: [tr, tc], ...opts });
+        if (tr === promoRow) for (const promo of ["q","r","b","n"]) moves.push({ from: [r,c], to: [tr,tc], promotion: promo, ...opts });
+        else moves.push({ from: [r,c], to: [tr,tc], ...opts });
       };
-      if (inBounds(r + dir, c) && !gs.board[r + dir][c]) {
-        addPawnMove(r + dir, c);
-        if (r === startRow && !gs.board[r + dir * 2][c]) addPawnMove(r + dir * 2, c, { doublePawn: true });
-      }
+      if (inBounds(r + dir, c) && !gs.board[r + dir][c]) { addPawnMove(r + dir, c); if (r === startRow && !gs.board[r + dir * 2][c]) addPawnMove(r + dir * 2, c, { doublePawn: true }); }
       for (const dc of [-1, 1]) {
-        const tr = r + dir, tc = c + dc;
-        if (!inBounds(tr, tc)) continue;
+        const tr = r + dir, tc = c + dc; if (!inBounds(tr, tc)) continue;
         const target = gs.board[tr][tc];
         if (target && target[0] === enemy) addPawnMove(tr, tc, { capture: target });
         else if (gs.enPassant && gs.enPassant[0] === tr && gs.enPassant[1] === tc) {
@@ -1387,11 +648,8 @@
       }
     } else if (type === "n") {
       for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
-        const tr = r + dr, tc = c + dc;
-        if (!inBounds(tr, tc)) continue;
-        const target = gs.board[tr][tc];
-        if (!target) moves.push({ from: [r, c], to: [tr, tc] });
-        else if (target[0] === enemy) moves.push({ from: [r, c], to: [tr, tc], capture: target });
+        const tr = r + dr, tc = c + dc; if (!inBounds(tr, tc)) continue;
+        const t = gs.board[tr][tc]; if (!t) moves.push({ from: [r,c], to: [tr,tc] }); else if (t[0] === enemy) moves.push({ from: [r,c], to: [tr,tc], capture: t });
       }
     } else if (type === "b" || type === "r" || type === "q") {
       const dirs = [];
@@ -1399,39 +657,24 @@
       if (type === "r" || type === "q") dirs.push([-1,0],[1,0],[0,-1],[0,1]);
       for (const [dr, dc] of dirs) {
         let tr = r + dr, tc = c + dc;
-        while (inBounds(tr, tc)) {
-          const target = gs.board[tr][tc];
-          if (!target) moves.push({ from: [r, c], to: [tr, tc] });
-          else { if (target[0] === enemy) moves.push({ from: [r, c], to: [tr, tc], capture: target }); break; }
-          tr += dr; tc += dc;
-        }
+        while (inBounds(tr, tc)) { const t = gs.board[tr][tc]; if (!t) moves.push({ from: [r,c], to: [tr,tc] }); else { if (t[0] === enemy) moves.push({ from: [r,c], to: [tr,tc], capture: t }); break; } tr += dr; tc += dc; }
       }
     } else if (type === "k") {
       for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-        if (!dr && !dc) continue;
-        const tr = r + dr, tc = c + dc;
-        if (!inBounds(tr, tc)) continue;
-        const target = gs.board[tr][tc];
-        if (!target) moves.push({ from: [r, c], to: [tr, tc] });
-        else if (target[0] === enemy) moves.push({ from: [r, c], to: [tr, tc], capture: target });
+        if (!dr && !dc) continue; const tr = r + dr, tc = c + dc; if (!inBounds(tr, tc)) continue;
+        const t = gs.board[tr][tc]; if (!t) moves.push({ from: [r,c], to: [tr,tc] }); else if (t[0] === enemy) moves.push({ from: [r,c], to: [tr,tc], capture: t });
       }
       const homeRow = color === "w" ? 7 : 0;
       if (r === homeRow && c === 4 && !isSquareAttacked(gs.board, homeRow, 4, enemy)) {
-        if ((color === "w" ? gs.castling.wK : gs.castling.bK) && !gs.board[homeRow][5] && !gs.board[homeRow][6] && gs.board[homeRow][7] === color + "r" && !isSquareAttacked(gs.board, homeRow, 5, enemy) && !isSquareAttacked(gs.board, homeRow, 6, enemy)) {
-          moves.push({ from: [homeRow, 4], to: [homeRow, 6], castle: "K" });
-        }
-        if ((color === "w" ? gs.castling.wQ : gs.castling.bQ) && !gs.board[homeRow][3] && !gs.board[homeRow][2] && !gs.board[homeRow][1] && gs.board[homeRow][0] === color + "r" && !isSquareAttacked(gs.board, homeRow, 3, enemy) && !isSquareAttacked(gs.board, homeRow, 2, enemy)) {
-          moves.push({ from: [homeRow, 4], to: [homeRow, 2], castle: "Q" });
-        }
+        if ((color === "w" ? gs.castling.wK : gs.castling.bK) && !gs.board[homeRow][5] && !gs.board[homeRow][6] && gs.board[homeRow][7] === color + "r" && !isSquareAttacked(gs.board, homeRow, 5, enemy) && !isSquareAttacked(gs.board, homeRow, 6, enemy)) moves.push({ from: [homeRow,4], to: [homeRow,6], castle: "K" });
+        if ((color === "w" ? gs.castling.wQ : gs.castling.bQ) && !gs.board[homeRow][3] && !gs.board[homeRow][2] && !gs.board[homeRow][1] && gs.board[homeRow][0] === color + "r" && !isSquareAttacked(gs.board, homeRow, 3, enemy) && !isSquareAttacked(gs.board, homeRow, 2, enemy)) moves.push({ from: [homeRow,4], to: [homeRow,2], castle: "Q" });
       }
     }
     return moves;
   }
 
   function applyMoveToBoardCopy(gs, move) {
-    const nextBoard = cloneBoard(gs.board);
-    const [fr, fc] = move.from, [tr, tc] = move.to;
-    const piece = nextBoard[fr][fc];
+    const nextBoard = cloneBoard(gs.board), [fr, fc] = move.from, [tr, tc] = move.to, piece = nextBoard[fr][fc];
     nextBoard[fr][fc] = null;
     if (move.enPassantCapture) nextBoard[move.enPassantCapture[0]][move.enPassantCapture[1]] = null;
     nextBoard[tr][tc] = move.promotion ? (piece[0] + move.promotion) : piece;
@@ -1441,37 +684,27 @@
   }
 
   function getLegalMovesForSquare(gs, r, c) {
-    const piece = gs.board[r][c];
-    if (!piece || piece[0] !== gs.turn || gs.status !== "playing") return [];
+    const piece = gs.board[r][c]; if (!piece || piece[0] !== gs.turn || gs.status !== "playing") return [];
     return generatePseudoMoves(gs, r, c).filter(m => !isKingInCheck(applyMoveToBoardCopy(gs, m), gs.turn));
   }
-
   function getAllLegalMoves(gs, color = gs.turn) {
     if (gs.status !== "playing") return [];
     const all = [];
     for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
       const p = gs.board[r][c];
-      if (p && p[0] === color) {
-        for (const m of generatePseudoMoves(gs, r, c)) {
-          if (!isKingInCheck(applyMoveToBoardCopy(gs, m), color)) all.push(m);
-        }
-      }
+      if (p && p[0] === color) for (const m of generatePseudoMoves(gs, r, c)) if (!isKingInCheck(applyMoveToBoardCopy(gs, m), color)) all.push(m);
     }
     return all;
   }
-
   function formatCoord(r, c) { return `${FILES[c]}${8 - r}`; }
 
   function buildMoveNotation(gsBefore, move, nextBoard, nextTurn) {
-    const [fr, fc] = move.from, [tr, tc] = move.to;
-    const piece = gsBefore.board[fr][fc], type = piece[1], toName = formatCoord(tr, tc), isCap = Boolean(move.capture);
+    const [fr, fc] = move.from, [tr, tc] = move.to, piece = gsBefore.board[fr][fc], type = piece[1], toName = formatCoord(tr, tc), isCap = Boolean(move.capture);
     let san = "";
     if (move.castle === "K") san = "O-O";
     else if (move.castle === "Q") san = "O-O-O";
-    else if (type === "p") {
-      san = isCap ? `${FILES[fc]}x${toName}` : toName;
-      if (move.promotion) san += `=${move.promotion.toUpperCase()}`;
-    } else {
+    else if (type === "p") { san = isCap ? `${FILES[fc]}x${toName}` : toName; if (move.promotion) san += `=${move.promotion.toUpperCase()}`; }
+    else {
       const peers = [];
       for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
         if ((r === fr && c === fc) || gsBefore.board[r][c] !== piece) continue;
@@ -1494,10 +727,8 @@
 
   function executeMove(gs, move, recordUndo = true) {
     const prevSnapshot = recordUndo ? cloneStateForUndo(gs) : null;
-    const [fr, fc] = move.from, [tr, tc] = move.to;
-    const mover = gs.board[fr][fc], moverColor = mover[0];
+    const [fr, fc] = move.from, [tr, tc] = move.to, mover = gs.board[fr][fc], moverColor = mover[0];
     const nextBoard = applyMoveToBoardCopy(gs, move);
-
     const nextCastling = { ...gs.castling };
     if (mover === "wk") { nextCastling.wK = false; nextCastling.wQ = false; }
     if (mover === "bk") { nextCastling.bK = false; nextCastling.bQ = false; }
@@ -1508,74 +739,54 @@
 
     const nextCaptured = { w: [...gs.captured.w], b: [...gs.captured.b] };
     if (move.capture) nextCaptured[moverColor].push(move.capture[1]);
-
     const nextTurn = moverColor === "w" ? "b" : "w";
     const san = buildMoveNotation(gs, move, nextBoard, nextTurn);
 
-    gs.board = nextBoard;
-    gs.castling = nextCastling;
-    gs.enPassant = move.doublePawn ? [(fr + tr) / 2, fc] : null;
-    gs.captured = nextCaptured;
-    gs.turn = nextTurn;
-    gs.lastMove = { from: [fr, fc], to: [tr, tc] };
-    gs.movesSan = [...gs.movesSan, san];
+    gs.board = nextBoard; gs.castling = nextCastling; gs.enPassant = move.doublePawn ? [(fr + tr) / 2, fc] : null;
+    gs.captured = nextCaptured; gs.turn = nextTurn; gs.lastMove = { from: [fr, fc], to: [tr, tc] }; gs.movesSan = [...gs.movesSan, san];
     if (recordUndo) gs.undoStack = [...gs.undoStack, prevSnapshot];
 
-    const inCheck = isKingInCheck(gs.board, gs.turn);
-    const legalReplies = getAllLegalMoves(gs, gs.turn);
-    const turnVi = gs.turn === "w" ? "Trắng" : "Đen";
-    const prevVi = moverColor === "w" ? "Trắng" : "Đen";
+    const inCheck = isKingInCheck(gs.board, gs.turn), legalReplies = getAllLegalMoves(gs, gs.turn);
+    const turnVi = gs.turn === "w" ? "Quân Trắng" : "Quân Đen", winnerVi = moverColor === "w" ? "Quân Trắng" : "Quân Đen";
 
     if (legalReplies.length === 0) {
-      if (inCheck) { gs.status = "checkmate"; gs.winner = moverColor; gs.statusText = `Chiếu hết! ${prevVi} thắng!`; }
+      if (inCheck) { gs.status = "checkmate"; gs.winner = moverColor; gs.statusText = `Chiếu Hết ${winnerVi} Thắng!`; }
       else { gs.status = "stalemate"; gs.winner = "draw"; gs.statusText = "Hòa cờ (Hết nước đi hợp lệ)!"; }
     } else {
       gs.status = "playing"; gs.winner = null;
       gs.statusText = inCheck ? `Chiếu vua! Lượt của ${turnVi}` : `Lượt của ${turnVi}`;
     }
-
     return { captured: Boolean(move.capture), to: [tr, tc], inCheck, isGameOver: gs.status !== "playing", winner: gs.winner };
   }
 
-  function evaluateBoard(gs, aiColor) {
+  function evaluateBoard(gs, color) {
     let score = 0;
     for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-      const p = gs.board[r][c];
-      if (!p) continue;
-      const color = p[0], type = p[1];
-      const pstRow = color === "w" ? r : 7 - r;
-      const val = (PIECE_VALUES[type] || 0) + ((PST[type] && PST[type][pstRow] && PST[type][pstRow][c]) || 0);
-      score += color === aiColor ? val : -val;
+      const p = gs.board[r][c]; if (!p) continue;
+      const pColor = p[0], type = p[1], pstRow = pColor === "w" ? r : 7 - r;
+      const val = (PIECE_VALUES[type] || 0) + ((PST[type]?.[pstRow]?.[c]) || 0);
+      score += pColor === color ? val : -val;
     }
     return score;
   }
 
-  function cloneSimState(gs) {
-    return {
-      board: cloneBoard(gs.board), turn: gs.turn, castling: { ...gs.castling },
-      enPassant: gs.enPassant ? [...gs.enPassant] : null, lastMove: gs.lastMove,
-      captured: { w: [], b: [] }, movesSan: [], status: gs.status, winner: gs.winner, statusText: "", undoStack: []
-    };
+  function cloneSimState(gs, overrideTurn = null) {
+    return { board: cloneBoard(gs.board), turn: overrideTurn || gs.turn, castling: { ...gs.castling }, enPassant: gs.enPassant ? [...gs.enPassant] : null, lastMove: gs.lastMove, captured: { w: [], b: [] }, movesSan: [], status: "playing", winner: null, statusText: "", undoStack: [] };
   }
 
   function minimax(gs, depth, alpha, beta, maximizing, aiColor) {
-    if (depth === 0 || gs.status !== "playing") {
-      if (gs.status === "checkmate") return gs.winner === aiColor ? 100000 + depth * 500 : -100000 - depth * 500;
-      if (gs.status === "stalemate") return 0;
-      return evaluateBoard(gs, aiColor);
-    }
+    if (depth === 0) return evaluateBoard(gs, aiColor);
     const legal = getAllLegalMoves(gs, gs.turn);
     if (legal.length === 0) {
-      if (isKingInCheck(gs.board, gs.turn)) return gs.turn === aiColor ? -100000 - depth * 500 : 100000 + depth * 500;
+      if (isKingInCheck(gs.board, gs.turn)) return gs.turn === aiColor ? -100000 - depth * 600 : 100000 + depth * 600;
       return 0;
     }
-    legal.sort((a, b) => (b.capture ? 1 : 0) - (a.capture ? 1 : 0));
+    legal.sort((a, b) => (b.promotion ? 3 : 0) + (b.capture ? 2 : 0) - ((a.promotion ? 3 : 0) + (a.capture ? 2 : 0)));
 
     if (maximizing) {
       let maxEval = -Infinity;
       for (const m of legal) {
-        const sim = cloneSimState(gs);
-        executeMove(sim, m, false);
+        const sim = cloneSimState(gs); executeMove(sim, m, false);
         const ev = minimax(sim, depth - 1, alpha, beta, false, aiColor);
         if (ev > maxEval) maxEval = ev;
         if (ev > alpha) alpha = ev;
@@ -1585,8 +796,7 @@
     } else {
       let minEval = Infinity;
       for (const m of legal) {
-        const sim = cloneSimState(gs);
-        executeMove(sim, m, false);
+        const sim = cloneSimState(gs); executeMove(sim, m, false);
         const ev = minimax(sim, depth - 1, alpha, beta, true, aiColor);
         if (ev < minEval) minEval = ev;
         if (ev < beta) beta = ev;
@@ -1596,91 +806,94 @@
     }
   }
 
-  function pickBestMoveWithScore(gs, color, depth = 3, randomize = false) {
-    const legal = getAllLegalMoves(gs, color);
+  // Gợi ý thông minh cho Admin: ưu tiên chiếu hết, tấn công, và chạy vua khi bị chiếu
+  function pickSmartHintForColor(gs, color, depth = 3, randomize = false) {
+    const simBase = cloneSimState(gs, color);
+    const legal = getAllLegalMoves(simBase, color);
     if (!legal.length) return null;
-    legal.sort((a, b) => (b.capture ? 1 : 0) - (a.capture ? 1 : 0));
-    let bestMove = legal[0];
-    let bestScore = -Infinity;
+
+    const enemy = color === "w" ? "b" : "w";
+    const wasInCheck = isKingInCheck(gs.board, color);
+    let bestMove = legal[0], bestScore = -Infinity, tag = "Tối ưu";
+
     for (const m of legal) {
-      const sim = cloneSimState(gs);
+      const sim = cloneSimState(simBase, color);
+      const moverPiece = sim.board[m.from[0]][m.from[1]];
       executeMove(sim, m, false);
-      const jitter = randomize ? (Math.random() - 0.5) * 8 : 0;
-      const score = minimax(sim, Math.max(0, depth - 1), -Infinity, Infinity, false, color) + jitter;
-      if (score > bestScore) { bestScore = score; bestMove = m; }
+
+      let score = minimax(sim, Math.max(0, depth - 1), -Infinity, Infinity, false, color);
+      let moveTag = "Tối ưu";
+
+      const enemyReplies = getAllLegalMoves(sim, enemy);
+      const enemyInCheck = isKingInCheck(sim.board, enemy);
+
+      if (enemyInCheck && enemyReplies.length === 0) {
+        score += 250000;
+        moveTag = "CHIẾU HẾT";
+      } else if (enemyInCheck) {
+        score += 420;
+        moveTag = "Chiếu vua";
+      }
+
+      if (wasInCheck && moverPiece?.[1] === "k") {
+        const kingSafeSquares = enemyReplies.filter(rm => rm.from[0] === m.to[0] && rm.from[1] === m.to[1]).length;
+        score += 650 - kingSafeSquares * 45;
+        moveTag = "Chạy vua thoát chiếu";
+      }
+
+      if (m.capture) score += (PIECE_VALUES[m.capture[1]] || 0) * 0.25;
+      if (randomize) score += (Math.random() - 0.5) * 8;
+
+      if (score > bestScore) { bestScore = score; bestMove = m; tag = moveTag; }
     }
-    return { move: bestMove, score: Math.round(bestScore) };
+    return { move: bestMove, score: Math.round(bestScore), tag };
   }
 
-  // Tài khoản & Admin
-  const ADMIN_USER = "admin";
-  const ADMIN_PASS = "phuc2009";
+  const ADMIN_USER = "admin", ADMIN_PASS = "phuc2009";
   let currentUser = JSON.parse(localStorage.getItem("chess_account") || "null");
-  let autoHintEnabled = true;
-  let currentHint = null;
+  let autoHintEnabled = true, currentHint = null, currentHintTag = "";
+  function isAdmin() { return Boolean(currentUser && currentUser.role === "admin"); }
 
-  function isAdmin() {
-    return Boolean(currentUser && currentUser.role === "admin");
-  }
-
-  let mode = "online";
-  let flipped = false;
-  let gameState = createInitialGameState();
-  let selectedSquare = null;
-  let legalForSelected = [];
-  let pendingPromotionMove = null;
-  let aiTimer = null;
-
-  let roomCode = null;
-  let myColor = null;
-  let roomRef = null;
-  let roomListener = null;
-  let chatListener = null;
-  let friendsRef = null;
-  let friendRequestsRef = null;
-  let usersPresenceRef = null;
-  let latestOnlineUsers = {};
-
+  let mode = "online", flipped = false, gameState = createInitialGameState();
+  let selectedSquare = null, legalForSelected = [], pendingPromotionMove = null, aiTimer = null;
+  let roomCode = null, myColor = null, roomRef = null, roomListener = null, chatListener = null;
+  let friendsRef = null, friendRequestsRef = null, usersPresenceRef = null, latestOnlineUsers = {};
   let clientId = localStorage.getItem("chess_client_id");
-  if (!clientId) {
-    clientId = "u_" + Math.random().toString(36).slice(2, 10);
-    localStorage.setItem("chess_client_id", clientId);
-  }
+  if (!clientId) { clientId = "u_" + Math.random().toString(36).slice(2, 10); localStorage.setItem("chess_client_id", clientId); }
 
-  const boardColumnEl = document.getElementById("board-column");
-  const boardCodeChipEl = document.getElementById("board-code-chip");
-  const boardCodeValueEl = document.getElementById("board-code-value");
-  const boardEl = document.getElementById("board");
-  const hintArrowGroupEl = document.getElementById("hint-arrow-group");
-  const statusBannerEl = document.getElementById("status-banner");
-  const movesBoxEl = document.getElementById("moves-box");
-  const moveCountBadgeEl = document.getElementById("move-count-badge");
-  const roomBannerEl = document.getElementById("room-banner");
-  const playerNameInput = document.getElementById("player-name-input");
-  const joinCodeInput = document.getElementById("join-code-input");
-  const chatMessagesEl = document.getElementById("chat-messages");
-  const chatInputEl = document.getElementById("chat-input");
-  const chatSendEl = document.getElementById("chat-send");
-  const promoModalEl = document.getElementById("promo-modal");
-  const promoChoicesEl = document.getElementById("promo-choices");
-  const authModalEl = document.getElementById("auth-modal");
-  const adminBadgeEl = document.getElementById("admin-badge");
-  const accountSubtitleEl = document.getElementById("account-subtitle");
-  const adminHintBoxEl = document.getElementById("admin-hint-box");
-  const hintReadoutEl = document.getElementById("hint-readout");
-  const friendListEl = document.getElementById("friend-list");
-  const friendRequestsEl = document.getElementById("friend-requests");
-  const friendCountBadgeEl = document.getElementById("friend-count-badge");
+  const boardColumnEl = document.getElementById("board-column"), boardCodeChipEl = document.getElementById("board-code-chip");
+  const boardCodeValueEl = document.getElementById("board-code-value"), boardEl = document.getElementById("board");
+  const hintArrowGroupEl = document.getElementById("hint-arrow-group"), statusBannerEl = document.getElementById("status-banner");
+  const movesBoxEl = document.getElementById("moves-box"), moveCountBadgeEl = document.getElementById("move-count-badge");
+  const roomBannerEl = document.getElementById("room-banner"), playerNameInput = document.getElementById("player-name-input");
+  const joinCodeInput = document.getElementById("join-code-input"), chatMessagesEl = document.getElementById("chat-messages");
+  const chatInputEl = document.getElementById("chat-input"), chatSendEl = document.getElementById("chat-send");
+  const promoModalEl = document.getElementById("promo-modal"), promoChoicesEl = document.getElementById("promo-choices");
+  const authModalEl = document.getElementById("auth-modal"), adminBadgeEl = document.getElementById("admin-badge");
+  const accountSubtitleEl = document.getElementById("account-subtitle"), adminHintBoxEl = document.getElementById("admin-hint-box");
+  const adminHintTitleEl = document.getElementById("admin-hint-title"), hintReadoutEl = document.getElementById("hint-readout");
+  const checkmateOverlayEl = document.getElementById("checkmate-overlay"), checkmateTitleEl = document.getElementById("checkmate-title");
+  const checkmateSubEl = document.getElementById("checkmate-sub"), friendListEl = document.getElementById("friend-list");
+  const friendRequestsEl = document.getElementById("friend-requests"), friendCountBadgeEl = document.getElementById("friend-count-badge");
 
   const savedName = localStorage.getItem("chess_player_name");
   if (savedName) playerNameInput.value = savedName;
 
-  function getAccountKey() {
-    return currentUser ? currentUser.key : clientId;
+  function getAccountKey() { return currentUser ? currentUser.key : clientId; }
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
+
+  function getAdminHintColor() {
+    if (mode === "online") return myColor;
+    if (mode === "ai") return document.getElementById("ai-side-select").value;
+    return gameState.turn;
   }
 
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  function setFocusMode(enabled) {
+    document.body.classList.toggle("focus-mode", enabled);
+    const btn = document.getElementById("btn-focus");
+    btn.textContent = enabled ? "🎯 Tập trung: Bật" : "🎯 Tập trung: Tắt";
+    btn.classList.toggle("active", enabled);
+    resizeFxCanvas();
   }
 
   function syncAccountUI() {
@@ -1703,25 +916,14 @@
 
   async function registerPresenceAndFriends() {
     if (!onlineReady || !db) return;
-    const key = getAccountKey();
-    const displayName = currentUser ? currentUser.username : (playerNameInput.value.trim() || "Khách");
-
+    const key = getAccountKey(), displayName = currentUser ? currentUser.username : (playerNameInput.value.trim() || "Khách");
     const userRef = db.ref(`chess_users/${key}`);
-    await userRef.update({
-      key,
-      username: displayName,
-      role: isAdmin() ? "admin" : "user",
-      online: true,
-      lastSeen: Date.now()
-    }).catch(() => {});
+    await userRef.update({ key, username: displayName, role: isAdmin() ? "admin" : "user", online: true, lastSeen: Date.now() }).catch(() => {});
     userRef.child("online").onDisconnect().set(false).catch(() => {});
 
     if (usersPresenceRef) usersPresenceRef.off();
     usersPresenceRef = db.ref("chess_users");
-    usersPresenceRef.on("value", snap => {
-      latestOnlineUsers = snap.val() || {};
-      renderFriendsUI();
-    });
+    usersPresenceRef.on("value", snap => { latestOnlineUsers = snap.val() || {}; renderFriendsUI(); });
 
     if (friendsRef) friendsRef.off();
     friendsRef = db.ref(`chess_friends/${key}`);
@@ -1730,206 +932,119 @@
     if (friendRequestsRef) friendRequestsRef.off();
     friendRequestsRef = db.ref(`chess_friend_requests/${key}`);
     friendRequestsRef.on("value", snap => {
-      const reqs = snap.val() || {};
-      const entries = Object.entries(reqs);
-      if (!entries.length) {
-        friendRequestsEl.style.display = "none";
-        friendRequestsEl.innerHTML = "";
-        return;
-      }
+      const entries = Object.entries(snap.val() || {});
+      if (!entries.length) { friendRequestsEl.style.display = "none"; friendRequestsEl.innerHTML = ""; return; }
       friendRequestsEl.style.display = "flex";
-      friendRequestsEl.innerHTML = entries.map(([fromKey, r]) => `
-        <div class="friend-item">
-          <div class="friend-meta">
-            <div class="friend-name">${escapeHtml(r.fromName || fromKey)}</div>
-            <div class="friend-sub">Lời mời kết bạn</div>
-          </div>
-          <div style="display:flex;gap:4px">
-            <button class="btn btn-xs btn-primary" data-accept="${escapeHtml(fromKey)}" type="button">✓</button>
-            <button class="btn btn-xs btn-danger" data-decline="${escapeHtml(fromKey)}" type="button">✕</button>
-          </div>
-        </div>
-      `).join("");
-
+      friendRequestsEl.innerHTML = entries.map(([fromKey, r]) => `<div class="friend-item"><div class="friend-meta"><div class="friend-name">${escapeHtml(r.fromName || fromKey)}</div><div class="friend-sub">Lời mời kết bạn</div></div><div style="display:flex;gap:4px"><button class="btn btn-xs btn-primary" data-accept="${escapeHtml(fromKey)}" type="button">✓</button><button class="btn btn-xs btn-danger" data-decline="${escapeHtml(fromKey)}" type="button">✕</button></div></div>`).join("");
       friendRequestsEl.querySelectorAll("[data-accept]").forEach(btn => {
         btn.onclick = async () => {
-          const fromKey = btn.dataset.accept;
-          const fromMeta = latestOnlineUsers[fromKey] || { username: fromKey };
+          const fromKey = btn.dataset.accept, fromMeta = latestOnlineUsers[fromKey] || { username: fromKey };
           await db.ref(`chess_friends/${key}/${fromKey}`).set({ username: fromMeta.username || fromKey, addedAt: Date.now() });
           await db.ref(`chess_friends/${fromKey}/${key}`).set({ username: displayName, addedAt: Date.now() });
           await db.ref(`chess_friend_requests/${key}/${fromKey}`).remove();
         };
       });
       friendRequestsEl.querySelectorAll("[data-decline]").forEach(btn => {
-        btn.onclick = async () => {
-          await db.ref(`chess_friend_requests/${key}/${btn.dataset.decline}`).remove();
-        };
+        btn.onclick = async () => { await db.ref(`chess_friend_requests/${key}/${btn.dataset.decline}`).remove(); };
       });
     });
   }
 
-  let latestFriendsMap = {};
   function renderFriendsUI() {
     if (!onlineReady || !db) return;
     const key = getAccountKey();
     db.ref(`chess_friends/${key}`).get().then(snap => {
-      latestFriendsMap = snap.val() || {};
-      const entries = Object.entries(latestFriendsMap);
+      const entries = Object.entries(snap.val() || {});
       friendCountBadgeEl.textContent = String(entries.length);
-      if (!entries.length) {
-        friendListEl.innerHTML = `<div class="hint-text" style="margin-top:0">ID của bạn: <b>${escapeHtml(key)}</b>. Nhập ID/tên bạn bè để kết bạn.</div>`;
-        return;
-      }
+      if (!entries.length) { friendListEl.innerHTML = `<div class="hint-text" style="margin-top:0">ID của bạn: <b>${escapeHtml(key)}</b>. Nhập ID/tên bạn bè để kết bạn.</div>`; return; }
       friendListEl.innerHTML = entries.map(([fKey, meta]) => {
-        const live = latestOnlineUsers[fKey] || {};
-        const isOn = Boolean(live.online);
-        const label = live.username || meta.username || fKey;
-        return `
-          <div class="friend-item">
-            <div class="friend-meta">
-              <div class="friend-name"><span class="online-dot ${isOn ? "on" : ""}"></span>${escapeHtml(label)}</div>
-              <div class="friend-sub">${isOn ? "Đang online" : "Ngoại tuyến"} • ${escapeHtml(fKey)}</div>
-            </div>
-            <button class="btn btn-xs" data-invite="${escapeHtml(fKey)}" type="button">Mời</button>
-          </div>
-        `;
+        const live = latestOnlineUsers[fKey] || {}, isOn = Boolean(live.online), label = live.username || meta.username || fKey;
+        return `<div class="friend-item"><div class="friend-meta"><div class="friend-name"><span class="online-dot ${isOn ? "on" : ""}"></span>${escapeHtml(label)}</div><div class="friend-sub">${isOn ? "Đang online" : "Ngoại tuyến"} • ${escapeHtml(fKey)}</div></div><button class="btn btn-xs" data-invite="${escapeHtml(fKey)}" type="button">Mời</button></div>`;
       }).join("");
-
       friendListEl.querySelectorAll("[data-invite]").forEach(btn => {
         btn.onclick = async () => {
-          const targetKey = btn.dataset.invite;
           const codeToShare = roomCode || joinCodeInput.value.trim();
-          if (!codeToShare) {
-            alert("Hãy tạo phòng 6 số trước để mời bạn bè.");
-            return;
-          }
-          await db.ref(`chess_chat_invites/${targetKey}`).push({
-            from: currentUser ? currentUser.username : (playerNameInput.value.trim() || "Người chơi"),
-            roomCode: codeToShare,
-            at: Date.now()
-          });
-          btn.textContent = "Đã mời";
-          setTimeout(() => { btn.textContent = "Mời"; }, 1400);
+          if (!codeToShare) { alert("Hãy tạo phòng 6 số trước để mời bạn bè."); return; }
+          await db.ref(`chess_chat_invites/${btn.dataset.invite}`).push({ from: currentUser ? currentUser.username : (playerNameInput.value.trim() || "Người chơi"), roomCode: codeToShare, at: Date.now() });
+          btn.textContent = "Đã mời"; setTimeout(() => { btn.textContent = "Mời"; }, 1400);
         };
       });
     }).catch(() => {});
   }
 
   function recomputeAdminHint() {
-    if (!isAdmin() || !autoHintEnabled || gameState.status !== "playing") {
-      currentHint = null;
-      hintArrowGroupEl.innerHTML = "";
-      if (isAdmin()) hintReadoutEl.textContent = gameState.status !== "playing" ? "Ván đấu đã kết thúc." : "Tự động gợi ý đang tắt.";
+    const adminColor = getAdminHintColor();
+    if (!isAdmin() || !autoHintEnabled || gameState.status !== "playing" || !adminColor) {
+      currentHint = null; currentHintTag = ""; hintArrowGroupEl.innerHTML = "";
+      if (isAdmin()) {
+        adminHintTitleEl.textContent = `⚡ Gợi ý Admin (${adminColor === "w" ? "Quân Trắng" : adminColor === "b" ? "Quân Đen" : "Chưa chọn phe"})`;
+        hintReadoutEl.textContent = gameState.status !== "playing" ? "Ván đấu đã kết thúc." : "Đang chờ tới lượt phe của bạn hoặc tự động gợi ý đang tắt.";
+      }
       return;
     }
-    const best = pickBestMoveWithScore(gameState, gameState.turn, 2, false);
-    if (!best || !best.move) {
-      currentHint = null;
-      hintArrowGroupEl.innerHTML = "";
+
+    adminHintTitleEl.textContent = `⚡ Gợi ý Admin • Chỉ ${adminColor === "w" ? "Quân Trắng" : "Quân Đen"}`;
+    if (gameState.turn !== adminColor) {
+      currentHint = null; hintArrowGroupEl.innerHTML = "";
+      hintReadoutEl.textContent = `Đang chờ lượt ${adminColor === "w" ? "Quân Trắng" : "Quân Đen"} (không gợi ý phe đối thủ).`;
       return;
     }
-    currentHint = best.move;
-    const san = buildMoveNotation(gameState, best.move, applyMoveToBoardCopy(gameState, best.move), gameState.turn === "w" ? "b" : "w");
-    hintReadoutEl.textContent = `Nước gợi ý: ${formatCoord(...best.move.from)} → ${formatCoord(...best.move.to)} (${san}) • Điểm: ${best.score}`;
+
+    const best = pickSmartHintForColor(gameState, adminColor, 3, false);
+    if (!best?.move) { currentHint = null; hintArrowGroupEl.innerHTML = ""; return; }
+    currentHint = best.move; currentHintTag = best.tag;
+    const san = buildMoveNotation(gameState, best.move, applyMoveToBoardCopy(gameState, best.move), adminColor === "w" ? "b" : "w");
+    hintReadoutEl.textContent = `[${best.tag}] ${formatCoord(...best.move.from)} → ${formatCoord(...best.move.to)} (${san}) • Điểm: ${best.score}`;
     renderHintArrow();
   }
 
   function renderHintArrow() {
     hintArrowGroupEl.innerHTML = "";
-    if (!isAdmin() || !currentHint || gameState.status !== "playing") return;
-    const f = boardToViewCoord(currentHint.from[0], currentHint.from[1], flipped);
-    const t = boardToViewCoord(currentHint.to[0], currentHint.to[1], flipped);
-    const x1 = (f.vc + 0.5) * 100;
-    const y1 = (f.vr + 0.5) * 100;
-    const x2 = (t.vc + 0.5) * 100;
-    const y2 = (t.vr + 0.5) * 100;
-
+    if (!isAdmin() || !currentHint || gameState.status !== "playing" || gameState.turn !== getAdminHintColor()) return;
+    const f = boardToViewCoord(currentHint.from[0], currentHint.from[1], flipped), t = boardToViewCoord(currentHint.to[0], currentHint.to[1], flipped);
     const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-    line.setAttribute("x1", x1);
-    line.setAttribute("y1", y1);
-    line.setAttribute("x2", x2);
-    line.setAttribute("y2", y2);
-    line.setAttribute("stroke", "rgba(34, 211, 238, 0.9)");
-    line.setAttribute("stroke-width", "12");
-    line.setAttribute("stroke-linecap", "round");
+    line.setAttribute("x1", (f.vc + 0.5) * 100); line.setAttribute("y1", (f.vr + 0.5) * 100);
+    line.setAttribute("x2", (t.vc + 0.5) * 100); line.setAttribute("y2", (t.vr + 0.5) * 100);
+    line.setAttribute("stroke", "rgba(34, 211, 238, 0.92)"); line.setAttribute("stroke-width", "12"); line.setAttribute("stroke-linecap", "round");
     line.setAttribute("marker-end", "url(#hint-arrow)");
     hintArrowGroupEl.appendChild(line);
   }
 
-  function scrollToBoardSmooth() {
-    requestAnimationFrame(() => boardColumnEl.scrollIntoView({ behavior: "smooth", block: "start" }));
-  }
-
+  function scrollToBoardSmooth() { requestAnimationFrame(() => boardColumnEl.scrollIntoView({ behavior: "smooth", block: "start" })); }
   function updateBoardCodeChip() {
-    if (mode === "online" && roomCode) {
-      boardCodeValueEl.textContent = roomCode;
-      boardCodeChipEl.classList.add("visible");
-    } else {
-      boardCodeValueEl.textContent = "------";
-      boardCodeChipEl.classList.remove("visible");
-    }
+    if (mode === "online" && roomCode) { boardCodeValueEl.textContent = roomCode; boardCodeChipEl.classList.add("visible"); }
+    else { boardCodeValueEl.textContent = "------"; boardCodeChipEl.classList.remove("visible"); }
   }
-
   function getMyName() {
     const val = playerNameInput.value.trim();
     const finalName = val || (currentUser ? currentUser.username : (myColor === "b" ? "Người chơi Đen" : "Người chơi Trắng"));
-    localStorage.setItem("chess_player_name", finalName);
-    return finalName;
+    localStorage.setItem("chess_player_name", finalName); return finalName;
   }
 
   function serializeGameForFirebase(gs) {
-    return {
-      board: gs.board.map(row => row.map(cell => cell || "")),
-      turn: gs.turn, castling: gs.castling, enPassant: gs.enPassant || null, lastMove: gs.lastMove || null,
-      captured: { w: gs.captured.w || [], b: gs.captured.b || [] },
-      movesSan: gs.movesSan || [], status: gs.status || "playing", winner: gs.winner || null,
-      statusText: gs.statusText || "Lượt của Trắng", updatedAt: Date.now()
-    };
+    return { board: gs.board.map(r => r.map(c => c || "")), turn: gs.turn, castling: gs.castling, enPassant: gs.enPassant || null, lastMove: gs.lastMove || null, captured: { w: gs.captured.w || [], b: gs.captured.b || [] }, movesSan: gs.movesSan || [], status: gs.status || "playing", winner: gs.winner || null, statusText: gs.statusText || "Lượt của Trắng", updatedAt: Date.now() };
   }
-
   function deserializeGameFromFirebase(raw) {
     if (!raw || !Array.isArray(raw.board) || raw.board.length !== 8) return createInitialGameState();
-    return {
-      board: raw.board.map(row => Array.from({ length: 8 }, (_, c) => (row && row[c]) ? row[c] : null)),
-      turn: raw.turn === "b" ? "b" : "w",
-      castling: { wK: Boolean(raw.castling?.wK), wQ: Boolean(raw.castling?.wQ), bK: Boolean(raw.castling?.bK), bQ: Boolean(raw.castling?.bQ) },
-      enPassant: Array.isArray(raw.enPassant) && raw.enPassant.length === 2 ? raw.enPassant : null,
-      lastMove: raw.lastMove && Array.isArray(raw.lastMove.from) && Array.isArray(raw.lastMove.to) ? raw.lastMove : null,
-      captured: { w: Array.isArray(raw.captured?.w) ? raw.captured.w : [], b: Array.isArray(raw.captured?.b) ? raw.captured.b : [] },
-      movesSan: Array.isArray(raw.movesSan) ? raw.movesSan : [],
-      status: raw.status || "playing", winner: raw.winner || null, statusText: raw.statusText || "Lượt của Trắng", undoStack: []
-    };
+    return { board: raw.board.map(r => Array.from({ length: 8 }, (_, c) => r?.[c] || null)), turn: raw.turn === "b" ? "b" : "w", castling: { wK: Boolean(raw.castling?.wK), wQ: Boolean(raw.castling?.wQ), bK: Boolean(raw.castling?.bK), bQ: Boolean(raw.castling?.bQ) }, enPassant: Array.isArray(raw.enPassant) && raw.enPassant.length === 2 ? raw.enPassant : null, lastMove: raw.lastMove && Array.isArray(raw.lastMove.from) && Array.isArray(raw.lastMove.to) ? raw.lastMove : null, captured: { w: Array.isArray(raw.captured?.w) ? raw.captured.w : [], b: Array.isArray(raw.captured?.b) ? raw.captured.b : [] }, movesSan: Array.isArray(raw.movesSan) ? raw.movesSan : [], status: raw.status || "playing", winner: raw.winner || null, statusText: raw.statusText || "Lượt của Trắng", undoStack: [] };
   }
 
   function detachRoomListeners() {
     if (roomRef && roomListener) roomRef.child("game").off("value", roomListener);
     if (roomRef && chatListener) roomRef.child("chat").off("child_added", chatListener);
     roomRef = null; roomListener = null; chatListener = null; roomCode = null; myColor = null;
-    chatInputEl.disabled = true; chatSendEl.disabled = true;
-    updateBoardCodeChip();
+    chatInputEl.disabled = true; chatSendEl.disabled = true; updateBoardCodeChip();
   }
-
   function generate6DigitCode() { return String(Math.floor(100000 + Math.random() * 900000)); }
 
   async function createOnlineRoom() {
     if (!onlineReady || !db) { alert("Không thể kết nối Firebase Realtime Database."); return; }
     clearTimeout(aiTimer); detachRoomListeners();
-    const name = getMyName();
-    let code = generate6DigitCode();
-    for (let i = 0; i < 5; i++) {
-      const snap = await db.ref(`chess_rooms/${code}/createdAt`).get();
-      if (!snap.exists()) break;
-      code = generate6DigitCode();
-    }
-    const freshGame = createInitialGameState();
+    const name = getMyName(); let code = generate6DigitCode();
+    for (let i = 0; i < 5; i++) { const snap = await db.ref(`chess_rooms/${code}/createdAt`).get(); if (!snap.exists()) break; code = generate6DigitCode(); }
     const ref = db.ref(`chess_rooms/${code}`);
-    await ref.set({
-      code, createdAt: Date.now(),
-      players: { w: { uid: getAccountKey(), name, joinedAt: Date.now() }, b: null },
-      game: serializeGameForFirebase(freshGame)
-    });
-    attachToRoom(code, "w");
-    scrollToBoardSmooth();
+    await ref.set({ code, createdAt: Date.now(), players: { w: { uid: getAccountKey(), name, joinedAt: Date.now() }, b: null }, game: serializeGameForFirebase(createInitialGameState()) });
+    attachToRoom(code, "w"); setFocusMode(true); scrollToBoardSmooth();
     await ref.child("chat").push({ sender: "Hệ thống", text: `${name} đã tạo phòng #${code} (cầm quân Trắng).`, at: Date.now() });
   }
 
@@ -1937,96 +1052,55 @@
     if (!onlineReady || !db) { alert("Không thể kết nối Firebase Realtime Database."); return; }
     const code = joinCodeInput.value.replace(/\D/g, "").slice(0, 6);
     if (code.length !== 6) { alert("Vui lòng nhập đủ mã phòng gồm 6 chữ số."); return; }
-    const name = getMyName();
-    const ref = db.ref(`chess_rooms/${code}`);
-    const snap = await ref.get();
+    const name = getMyName(), ref = db.ref(`chess_rooms/${code}`), snap = await ref.get();
     if (!snap.exists()) { alert(`Không tìm thấy phòng #${code}.`); return; }
-    const data = snap.val() || {}, players = data.players || {};
+    const players = (snap.val() || {}).players || {}, myKey = getAccountKey();
     let assignedColor = null;
-    const myKey = getAccountKey();
     if (players.w?.uid === myKey || players.w?.uid === clientId) assignedColor = "w";
     else if (players.b?.uid === myKey || players.b?.uid === clientId) assignedColor = "b";
     else if (!players.b) { assignedColor = "b"; await ref.child("players/b").set({ uid: myKey, name, joinedAt: Date.now() }); }
     else if (!players.w) { assignedColor = "w"; await ref.child("players/w").set({ uid: myKey, name, joinedAt: Date.now() }); }
     else { alert("Phòng này đã đủ 2 người chơi."); return; }
-
-    clearTimeout(aiTimer); detachRoomListeners();
-    attachToRoom(code, assignedColor);
-    scrollToBoardSmooth();
+    clearTimeout(aiTimer); detachRoomListeners(); attachToRoom(code, assignedColor); setFocusMode(true); scrollToBoardSmooth();
     await ref.child("chat").push({ sender: "Hệ thống", text: `${name} đã tham gia phòng với quân ${assignedColor === "w" ? "Trắng" : "Đen"}.`, at: Date.now() });
   }
 
   function attachToRoom(code, color) {
-    roomCode = code; myColor = color; flipped = color === "b";
-    selectedSquare = null; legalForSelected = [];
-    updateBoardCodeChip();
-    chatMessagesEl.innerHTML = ""; chatInputEl.disabled = false; chatSendEl.disabled = false;
+    roomCode = code; myColor = color; flipped = color === "b"; selectedSquare = null; legalForSelected = [];
+    updateBoardCodeChip(); chatMessagesEl.innerHTML = ""; chatInputEl.disabled = false; chatSendEl.disabled = false;
     roomRef = db.ref(`chess_rooms/${code}`);
-
     roomRef.child("players").on("value", pSnap => {
-      const pVal = pSnap.val() || {};
-      const wName = pVal.w?.name || "Đang chờ Trắng...";
-      const bName = pVal.b?.name || "Đang chờ Đen...";
-      roomBannerEl.innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-          <div>
-            <div style="font-size:11px;color:var(--muted)">MÃ PHÒNG 6 SỐ (Bạn: <b>${myColor === "w" ? "Trắng" : "Đen"}</b>)</div>
-            <div class="room-code-big">${code}</div>
-          </div>
-          <button id="btn-copy-code" class="btn" type="button">📋 Copy</button>
-        </div>
-        <div style="margin-top:6px;font-size:12px;color:var(--muted)">
-          ♔ Trắng: <b style="color:var(--text)">${escapeHtml(wName)}</b> • ♚ Đen: <b style="color:var(--text)">${escapeHtml(bName)}</b>
-        </div>
-      `;
+      const pVal = pSnap.val() || {}, wName = pVal.w?.name || "Đang chờ Trắng...", bName = pVal.b?.name || "Đang chờ Đen...";
+      roomBannerEl.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><div style="font-size:11px;color:var(--muted)">MÃ PHÒNG 6 SỐ (Bạn: <b>${myColor === "w" ? "Trắng" : "Đen"}</b>)</div><div class="room-code-big">${code}</div></div><button id="btn-copy-code" class="btn" type="button">📋 Copy</button></div><div style="margin-top:6px;font-size:12px;color:var(--muted)">♔ Trắng: <b style="color:var(--text)">${escapeHtml(wName)}</b> • ♚ Đen: <b style="color:var(--text)">${escapeHtml(bName)}</b></div>`;
       const copyBtn = document.getElementById("btn-copy-code");
-      if (copyBtn) copyBtn.onclick = () => {
-        navigator.clipboard?.writeText(code).catch(() => {});
-        copyBtn.textContent = "✓ Đã copy";
-        setTimeout(() => { copyBtn.textContent = "📋 Copy"; }, 1400);
-      };
+      if (copyBtn) copyBtn.onclick = () => { navigator.clipboard?.writeText(code).catch(() => {}); copyBtn.textContent = "✓ Đã copy"; setTimeout(() => { copyBtn.textContent = "📋 Copy"; }, 1400); };
       renderPlayerStrips(wName, bName);
     });
-
     roomListener = snap => {
       if (!snap.exists()) return;
-      const incoming = deserializeGameFromFirebase(snap.val());
-      const prevCount = gameState.movesSan.length;
-      const prevLast = gameState.lastMove;
-      const prevBoard = gameState.board;
-      gameState = incoming;
-      selectedSquare = null; legalForSelected = [];
-
+      const incoming = deserializeGameFromFirebase(snap.val()), prevCount = gameState.movesSan.length, prevLast = gameState.lastMove, prevBoard = gameState.board;
+      gameState = incoming; selectedSquare = null; legalForSelected = [];
       if (gameState.movesSan.length > prevCount && gameState.lastMove) {
-        const [fr, fc] = gameState.lastMove.from, [tr, tc] = gameState.lastMove.to;
-        const movedPiece = gameState.board[tr][tc] || prevBoard[fr][fc];
+        const [fr, fc] = gameState.lastMove.from, [tr, tc] = gameState.lastMove.to, movedPiece = gameState.board[tr][tc] || prevBoard[fr][fc];
         spawnFlyingPiece(movedPiece, [fr, fc], [tr, tc], flipped);
         const didCapture = (gameState.captured.w.length + gameState.captured.b.length) > 0 && (!prevLast || prevLast.to[0] !== tr || prevLast.to[1] !== tc);
-        if (didCapture && movedPiece) { spawnCaptureEffect(tr, tc, movedPiece[0]); sfxCapture(); }
-        else sfxMove();
+        if (didCapture && movedPiece) { spawnCaptureEffect(tr, tc, movedPiece[0]); sfxCapture(); } else sfxMove();
         if (isKingInCheck(gameState.board, gameState.turn) && gameState.status === "playing") sfxCheck();
       }
-      recomputeAdminHint();
-      renderAll();
+      recomputeAdminHint(); renderAll();
     };
     roomRef.child("game").on("value", roomListener);
-
     chatListener = cSnap => {
-      const msg = cSnap.val();
-      if (!msg) return;
-      const div = document.createElement("div");
-      div.className = "chat-msg";
+      const msg = cSnap.val(); if (!msg) return;
+      const div = document.createElement("div"); div.className = "chat-msg";
       if (msg.sender === "Hệ thống") { div.style.color = "var(--muted)"; div.style.fontStyle = "italic"; div.textContent = msg.text; }
       else div.innerHTML = `<strong>${escapeHtml(msg.sender)}:</strong> ${escapeHtml(msg.text)}`;
-      chatMessagesEl.appendChild(div);
-      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      chatMessagesEl.appendChild(div); chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
     };
     roomRef.child("chat").limitToLast(40).on("child_added", chatListener);
   }
 
-  async function pushOnlineGameState() {
-    if (mode === "online" && roomRef) await roomRef.child("game").set(serializeGameForFirebase(gameState));
-  }
+  async function pushOnlineGameState() { if (mode === "online" && roomRef) await roomRef.child("game").set(serializeGameForFirebase(gameState)); }
 
   function canUserControlColor(color) {
     if (gameState.status !== "playing") return false;
@@ -2037,65 +1111,38 @@
   }
 
   function commitMove(move) {
-    const moverPiece = gameState.board[move.from[0]][move.from[1]];
-    const prevCapturedCount = gameState.captured.w.length + gameState.captured.b.length;
+    const moverPiece = gameState.board[move.from[0]][move.from[1]], prevCap = gameState.captured.w.length + gameState.captured.b.length;
     const info = executeMove(gameState, move, mode !== "online");
-    const isRealCapture = (gameState.captured.w.length + gameState.captured.b.length) > prevCapturedCount;
-
-    selectedSquare = null;
-    legalForSelected = [];
-
+    const isRealCapture = (gameState.captured.w.length + gameState.captured.b.length) > prevCap;
+    selectedSquare = null; legalForSelected = [];
     animateMoveVisual(move, moverPiece, flipped);
-
-    if (isRealCapture) { spawnCaptureEffect(info.to[0], info.to[1], gameState.turn === "w" ? "b" : "w"); sfxCapture(); }
-    else sfxMove();
-
+    if (isRealCapture) { spawnCaptureEffect(info.to[0], info.to[1], gameState.turn === "w" ? "b" : "w"); sfxCapture(); } else sfxMove();
     if (info.isGameOver) {
       if (mode === "ai") sfxGameOver(info.winner === document.getElementById("ai-side-select").value);
       else sfxGameOver(info.winner !== "draw");
     } else if (info.inCheck) sfxCheck();
-
-    recomputeAdminHint();
-    renderAll();
-    pushOnlineGameState();
-    scheduleAiIfNeeded();
+    recomputeAdminHint(); renderAll(); pushOnlineGameState(); scheduleAiIfNeeded();
   }
 
   function handleSquareClick(r, c) {
-    if (pendingPromotionMove) return;
+    if (pendingPromotionMove || gameState.status !== "playing") return;
     if (selectedSquare) {
       const chosen = legalForSelected.find(m => m.to[0] === r && m.to[1] === c);
-      if (chosen) {
-        if (chosen.promotion) openPromotionModal(chosen);
-        else commitMove(chosen);
-        return;
-      }
+      if (chosen) { if (chosen.promotion) openPromotionModal(chosen); else commitMove(chosen); return; }
     }
     const piece = gameState.board[r][c];
     if (piece && canUserControlColor(piece[0])) {
       if (selectedSquare && selectedSquare[0] === r && selectedSquare[1] === c) { selectedSquare = null; legalForSelected = []; }
       else { selectedSquare = [r, c]; legalForSelected = getLegalMovesForSquare(gameState, r, c); }
       renderBoard();
-    } else {
-      selectedSquare = null; legalForSelected = [];
-      renderBoard();
-    }
+    } else { selectedSquare = null; legalForSelected = []; renderBoard(); }
   }
 
   function openPromotionModal(move) {
-    pendingPromotionMove = move;
-    const color = gameState.board[move.from[0]][move.from[1]][0];
-    promoChoicesEl.innerHTML = "";
-    for (const pType of ["q", "r", "b", "n"]) {
-      const btn = document.createElement("button");
-      btn.type = "button"; btn.className = "promo-btn";
-      btn.innerHTML = pieceImgMarkup(color, pType);
-      btn.onclick = () => {
-        const finalMove = { ...pendingPromotionMove, promotion: pType };
-        pendingPromotionMove = null;
-        promoModalEl.classList.remove("open");
-        commitMove(finalMove);
-      };
+    pendingPromotionMove = move; const color = gameState.board[move.from[0]][move.from[1]][0]; promoChoicesEl.innerHTML = "";
+    for (const pType of ["q","r","b","n"]) {
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "promo-btn"; btn.innerHTML = pieceImgMarkup(color, pType);
+      btn.onclick = () => { const finalMove = { ...pendingPromotionMove, promotion: pType }; pendingPromotionMove = null; promoModalEl.classList.remove("open"); commitMove(finalMove); };
       promoChoicesEl.appendChild(btn);
     }
     promoModalEl.classList.add("open");
@@ -2104,132 +1151,89 @@
   function scheduleAiIfNeeded() {
     clearTimeout(aiTimer);
     if (mode !== "ai" || gameState.status !== "playing") return;
-    const humanColor = document.getElementById("ai-side-select").value;
-    const aiColor = humanColor === "w" ? "b" : "w";
+    const humanColor = document.getElementById("ai-side-select").value, aiColor = humanColor === "w" ? "b" : "w";
     if (gameState.turn !== aiColor) return;
     const depth = Number(document.getElementById("ai-depth-select").value) || 2;
     aiTimer = setTimeout(() => {
       if (mode !== "ai" || gameState.status !== "playing" || gameState.turn !== aiColor) return;
-      const picked = pickBestMoveWithScore(gameState, aiColor, depth, true);
+      const picked = pickSmartHintForColor(gameState, aiColor, depth, true);
       if (picked?.move) commitMove(picked.move);
     }, 260);
   }
 
   function startNewGame() {
-    clearTimeout(aiTimer); pendingPromotionMove = null; promoModalEl.classList.remove("open");
+    clearTimeout(aiTimer); pendingPromotionMove = null; promoModalEl.classList.remove("open"); checkmateOverlayEl.classList.remove("active");
     selectedSquare = null; legalForSelected = []; gameState = createInitialGameState();
     if (mode === "ai") flipped = document.getElementById("ai-side-select").value === "b";
     else if (mode === "online" && myColor) flipped = myColor === "b";
-    recomputeAdminHint();
-    renderAll();
-    if (mode === "online" && roomRef) {
-      pushOnlineGameState();
-      roomRef.child("chat").push({ sender: "Hệ thống", text: `${getMyName()} đã bắt đầu ván cờ mới.`, at: Date.now() });
-    }
+    setFocusMode(true); recomputeAdminHint(); renderAll();
+    if (mode === "online" && roomRef) { pushOnlineGameState(); roomRef.child("chat").push({ sender: "Hệ thống", text: `${getMyName()} đã bắt đầu ván cờ mới.`, at: Date.now() }); }
     scheduleAiIfNeeded();
   }
 
   function undoLastMove() {
-    if (mode === "online") return;
-    clearTimeout(aiTimer);
+    if (mode === "online") return; clearTimeout(aiTimer); checkmateOverlayEl.classList.remove("active");
     if (mode === "ai") {
-      const humanColor = document.getElementById("ai-side-select").value;
-      const aiColor = humanColor === "w" ? "b" : "w";
+      const humanColor = document.getElementById("ai-side-select").value, aiColor = humanColor === "w" ? "b" : "w";
       let steps = 0;
-      while (gameState.undoStack.length > 0 && steps < 2) {
-        Object.assign(gameState, gameState.undoStack.pop());
-        steps++;
-        if (gameState.turn === humanColor && steps >= 1) break;
-      }
+      while (gameState.undoStack.length > 0 && steps < 2) { Object.assign(gameState, gameState.undoStack.pop()); steps++; if (gameState.turn === humanColor && steps >= 1) break; }
       if (gameState.turn === aiColor && gameState.undoStack.length > 0) Object.assign(gameState, gameState.undoStack.pop());
     } else if (gameState.undoStack.length > 0) Object.assign(gameState, gameState.undoStack.pop());
-    selectedSquare = null; legalForSelected = [];
-    recomputeAdminHint();
-    renderAll();
-    scheduleAiIfNeeded();
+    selectedSquare = null; legalForSelected = []; recomputeAdminHint(); renderAll(); scheduleAiIfNeeded();
   }
 
   function resignGame() {
-    if (gameState.status !== "playing") return;
-    clearTimeout(aiTimer);
-    const loser = mode === "online" ? myColor : gameState.turn;
-    if (!loser) return;
+    if (gameState.status !== "playing") return; clearTimeout(aiTimer);
+    const loser = mode === "online" ? myColor : gameState.turn; if (!loser) return;
     const winner = loser === "w" ? "b" : "w";
     gameState.status = "resigned"; gameState.winner = winner;
-    gameState.statusText = `${loser === "w" ? "Trắng" : "Đen"} đã đầu hàng. ${winner === "w" ? "Trắng" : "Đen"} thắng!`;
+    gameState.statusText = `${loser === "w" ? "Quân Trắng" : "Quân Đen"} đã đầu hàng. ${winner === "w" ? "Quân Trắng" : "Quân Đen"} thắng!`;
     sfxGameOver(mode === "ai" ? winner === document.getElementById("ai-side-select").value : true);
-    recomputeAdminHint();
-    renderAll();
-    if (mode === "online" && roomRef) {
-      pushOnlineGameState();
-      roomRef.child("chat").push({ sender: "Hệ thống", text: `${getMyName()} (${loser === "w" ? "Trắng" : "Đen"}) đã đầu hàng.`, at: Date.now() });
-    }
+    recomputeAdminHint(); renderAll();
+    if (mode === "online" && roomRef) { pushOnlineGameState(); roomRef.child("chat").push({ sender: "Hệ thống", text: `${getMyName()} (${loser === "w" ? "Trắng" : "Đen"}) đã đầu hàng.`, at: Date.now() }); }
   }
 
   function renderPlayerStrips(onlineWName = null, onlineBName = null) {
-    const topColor = !flipped ? "b" : "w";
-    const bottomColor = !flipped ? "w" : "b";
-    const getTitle = (col) => {
+    const topColor = !flipped ? "b" : "w", bottomColor = !flipped ? "w" : "b";
+    const getTitle = col => {
       if (mode === "online") return col === "w" ? (onlineWName || "Trắng") : (onlineBName || "Đen");
-      if (mode === "ai") {
-        const humanColor = document.getElementById("ai-side-select").value;
-        return col === humanColor ? `Bạn (${col === "w" ? "Trắng" : "Đen"})` : `Máy (${col === "w" ? "Trắng" : "Đen"})`;
-      }
+      if (mode === "ai") { const h = document.getElementById("ai-side-select").value; return col === h ? `Bạn (${col === "w" ? "Trắng" : "Đen"})` : `Máy (${col === "w" ? "Trắng" : "Đen"})`; }
       return col === "w" ? "Người chơi Trắng" : "Người chơi Đen";
     };
-    const formatCaptured = (byColor) => (gameState.captured[byColor] || []).map(t => CAPTURED_GLYPHS[byColor === "w" ? "b" : "w"][t] || "").join("");
+    const fmtCap = byCol => (gameState.captured[byCol] || []).map(t => CAPTURED_GLYPHS[byCol === "w" ? "b" : "w"][t] || "").join("");
 
     document.getElementById("top-avatar").className = `avatar-chip ${topColor === "w" ? "avatar-white" : "avatar-black"}`;
     document.getElementById("top-avatar").textContent = topColor === "w" ? "♔" : "♚";
-    document.getElementById("top-name").textContent = getTitle(topColor);
-    document.getElementById("top-captured").textContent = formatCaptured(topColor);
-    const topPill = document.getElementById("top-turn-pill");
-    topPill.textContent = `Lượt ${topColor === "w" ? "Trắng" : "Đen"}`;
-    topPill.classList.toggle("active", gameState.status === "playing" && gameState.turn === topColor);
+    document.getElementById("top-name").textContent = getTitle(topColor); document.getElementById("top-captured").textContent = fmtCap(topColor);
+    const topPill = document.getElementById("top-turn-pill"); topPill.textContent = `Lượt ${topColor === "w" ? "Trắng" : "Đen"}`; topPill.classList.toggle("active", gameState.status === "playing" && gameState.turn === topColor);
 
     document.getElementById("bottom-avatar").className = `avatar-chip ${bottomColor === "w" ? "avatar-white" : "avatar-black"}`;
     document.getElementById("bottom-avatar").textContent = bottomColor === "w" ? "♔" : "♚";
-    document.getElementById("bottom-name").textContent = getTitle(bottomColor);
-    document.getElementById("bottom-captured").textContent = formatCaptured(bottomColor);
-    const botPill = document.getElementById("bottom-turn-pill");
-    botPill.textContent = `Lượt ${bottomColor === "w" ? "Trắng" : "Đen"}`;
-    botPill.classList.toggle("active", gameState.status === "playing" && gameState.turn === bottomColor);
+    document.getElementById("bottom-name").textContent = getTitle(bottomColor); document.getElementById("bottom-captured").textContent = fmtCap(bottomColor);
+    const botPill = document.getElementById("bottom-turn-pill"); botPill.textContent = `Lượt ${bottomColor === "w" ? "Trắng" : "Đen"}`; botPill.classList.toggle("active", gameState.status === "playing" && gameState.turn === bottomColor);
   }
 
   function renderBoard() {
     boardEl.innerHTML = "";
     const checkPos = gameState.status === "playing" && isKingInCheck(gameState.board, gameState.turn) ? findKing(gameState.board, gameState.turn) : null;
+    const showHint = isAdmin() && currentHint && gameState.status === "playing" && gameState.turn === getAdminHintColor();
 
     for (let vr = 0; vr < 8; vr++) for (let vc = 0; vc < 8; vc++) {
-      const r = flipped ? 7 - vr : vr, c = flipped ? 7 - vc : vc;
-      const isLight = (r + c) % 2 === 0;
-      const sq = document.createElement("div");
-      sq.className = `square ${isLight ? "light" : "dark"}`;
-
-      if (gameState.lastMove) {
-        const [f1, f2] = gameState.lastMove.from, [t1, t2] = gameState.lastMove.to;
-        if ((f1 === r && f2 === c) || (t1 === r && t2 === c)) sq.classList.add("last-move");
-      }
+      const r = flipped ? 7 - vr : vr, c = flipped ? 7 - vc : vc, isLight = (r + c) % 2 === 0;
+      const sq = document.createElement("div"); sq.className = `square ${isLight ? "light" : "dark"}`;
+      if (gameState.lastMove) { const [f1, f2] = gameState.lastMove.from, [t1, t2] = gameState.lastMove.to; if ((f1 === r && f2 === c) || (t1 === r && t2 === c)) sq.classList.add("last-move"); }
       if (selectedSquare && selectedSquare[0] === r && selectedSquare[1] === c) sq.classList.add("selected");
       if (checkPos && checkPos[0] === r && checkPos[1] === c) sq.classList.add("in-check");
-      if (isAdmin() && currentHint && gameState.status === "playing") {
-        if (currentHint.from[0] === r && currentHint.from[1] === c) sq.classList.add("hint-from");
-        if (currentHint.to[0] === r && currentHint.to[1] === c) sq.classList.add("hint-to");
-      }
-
+      if (showHint) { if (currentHint.from[0] === r && currentHint.from[1] === c) sq.classList.add("hint-from"); if (currentHint.to[0] === r && currentHint.to[1] === c) sq.classList.add("hint-to"); }
       if (vc === 0) { const rankLbl = document.createElement("span"); rankLbl.className = "coord-rank"; rankLbl.textContent = String(8 - r); sq.appendChild(rankLbl); }
       if (vr === 7) { const fileLbl = document.createElement("span"); fileLbl.className = "coord-file"; fileLbl.textContent = FILES[c]; sq.appendChild(fileLbl); }
-
       const legalHit = legalForSelected.find(m => m.to[0] === r && m.to[1] === c);
       if (legalHit) { const marker = document.createElement("span"); marker.className = legalHit.capture ? "legal-ring" : "legal-dot"; sq.appendChild(marker); }
-
       const piece = gameState.board[r][c];
       if (piece) sq.innerHTML += pieceImgMarkup(piece[0], piece[1]);
-      sq.addEventListener("click", () => handleSquareClick(r, c));
-      boardEl.appendChild(sq);
+      sq.addEventListener("click", () => handleSquareClick(r, c)); boardEl.appendChild(sq);
     }
-    renderHintArrow();
-    resizeFxCanvas();
+    renderHintArrow(); resizeFxCanvas();
   }
 
   function renderStatusAndMoves() {
@@ -2238,128 +1242,95 @@
     if (gameState.status !== "playing") statusBannerEl.classList.add("gameover");
     else if (isKingInCheck(gameState.board, gameState.turn)) statusBannerEl.classList.add("check");
 
+    if (gameState.status === "checkmate") {
+      const winnerLabel = gameState.winner === "w" ? "Quân Trắng" : "Quân Đen";
+      checkmateTitleEl.textContent = `Chiếu Hết ${winnerLabel} Thắng`;
+      checkmateSubEl.textContent = `Hoàn tất sau ${gameState.movesSan.length} nước đi.`;
+      checkmateOverlayEl.classList.add("active");
+    } else {
+      checkmateOverlayEl.classList.remove("active");
+    }
+
     const totalMoves = gameState.movesSan.length;
     moveCountBadgeEl.textContent = `${totalMoves} nước`;
     if (totalMoves === 0) movesBoxEl.textContent = "Chưa có nước đi nào.";
     else {
       const pairs = [];
-      for (let i = 0; i < totalMoves; i += 2) {
-        pairs.push(`${Math.floor(i / 2) + 1}. ${gameState.movesSan[i] || ""}${gameState.movesSan[i + 1] ? "  " + gameState.movesSan[i + 1] : ""}`);
-      }
-      movesBoxEl.textContent = pairs.join("   ");
-      movesBoxEl.scrollTop = movesBoxEl.scrollHeight;
+      for (let i = 0; i < totalMoves; i += 2) pairs.push(`${Math.floor(i / 2) + 1}. ${gameState.movesSan[i] || ""}${gameState.movesSan[i + 1] ? "  " + gameState.movesSan[i + 1] : ""}`);
+      movesBoxEl.textContent = pairs.join("   "); movesBoxEl.scrollTop = movesBoxEl.scrollHeight;
     }
-
     document.getElementById("btn-undo").disabled = mode === "online" || gameState.undoStack.length === 0;
     document.getElementById("btn-resign").disabled = gameState.status !== "playing" || (mode === "online" && !myColor);
   }
 
-  function renderAll() {
-    updateBoardCodeChip();
-    renderPlayerStrips();
-    renderBoard();
-    renderStatusAndMoves();
-  }
+  function renderAll() { updateBoardCodeChip(); renderPlayerStrips(); renderBoard(); renderStatusAndMoves(); }
 
-  // Auth events
-  document.getElementById("btn-auth-open").addEventListener("click", () => {
-    document.getElementById("auth-username").value = currentUser?.username || "";
-    document.getElementById("auth-password").value = "";
-    authModalEl.classList.add("open");
+  document.getElementById("btn-focus").addEventListener("click", () => setFocusMode(!document.body.classList.contains("focus-mode")));
+  document.getElementById("btn-toggle-setup").addEventListener("click", () => {
+    setFocusMode(false);
+    document.getElementById("mode-setup-block").style.display = "block";
   });
+  document.getElementById("btn-overlay-new").addEventListener("click", startNewGame);
+  document.getElementById("btn-overlay-hide").addEventListener("click", () => checkmateOverlayEl.classList.remove("active"));
+
+  document.getElementById("btn-auth-open").addEventListener("click", () => { document.getElementById("auth-username").value = currentUser?.username || ""; document.getElementById("auth-password").value = ""; authModalEl.classList.add("open"); });
   document.getElementById("btn-auth-close").addEventListener("click", () => authModalEl.classList.remove("open"));
-  document.getElementById("btn-auth-logout").addEventListener("click", () => {
-    currentUser = null;
-    localStorage.removeItem("chess_account");
-    authModalEl.classList.remove("open");
-    syncAccountUI();
-  });
+  document.getElementById("btn-auth-logout").addEventListener("click", () => { currentUser = null; localStorage.removeItem("chess_account"); authModalEl.classList.remove("open"); syncAccountUI(); });
   document.getElementById("auth-form").addEventListener("submit", e => {
     e.preventDefault();
-    const user = document.getElementById("auth-username").value.trim();
-    const pass = document.getElementById("auth-password").value;
+    const user = document.getElementById("auth-username").value.trim(), pass = document.getElementById("auth-password").value;
     if (!user) return;
     if (user.toLowerCase() === ADMIN_USER) {
-      if (pass !== ADMIN_PASS) {
-        alert("Mật khẩu tài khoản admin không chính xác.");
-        return;
-      }
+      if (pass !== ADMIN_PASS) { alert("Mật khẩu tài khoản admin không chính xác."); return; }
       currentUser = { username: "admin", key: "admin", role: "admin" };
     } else {
-      const safeKey = user.toLowerCase().replace(/[^a-z0-9_-]/g, "_") || clientId;
-      currentUser = { username: user, key: safeKey, role: "user" };
+      currentUser = { username: user, key: user.toLowerCase().replace(/[^a-z0-9_-]/g, "_") || clientId, role: "user" };
     }
-    localStorage.setItem("chess_account", JSON.stringify(currentUser));
-    playerNameInput.value = currentUser.username;
-    authModalEl.classList.remove("open");
-    syncAccountUI();
+    localStorage.setItem("chess_account", JSON.stringify(currentUser)); playerNameInput.value = currentUser.username; authModalEl.classList.remove("open"); syncAccountUI();
   });
 
-  // Admin hint controls
   const btnAutoHint = document.getElementById("btn-auto-hint");
-  btnAutoHint.addEventListener("click", () => {
-    autoHintEnabled = !autoHintEnabled;
-    btnAutoHint.textContent = autoHintEnabled ? "Tự động: Bật" : "Tự động: Tắt";
-    btnAutoHint.classList.toggle("active", autoHintEnabled);
-    recomputeAdminHint();
-    renderBoard();
-  });
+  btnAutoHint.addEventListener("click", () => { autoHintEnabled = !autoHintEnabled; btnAutoHint.textContent = autoHintEnabled ? "Tự động: Bật" : "Tự động: Tắt"; btnAutoHint.classList.toggle("active", autoHintEnabled); recomputeAdminHint(); renderBoard(); });
   document.getElementById("btn-apply-hint").addEventListener("click", () => {
     if (!isAdmin() || gameState.status !== "playing") return;
-    const picked = currentHint ? { move: currentHint } : pickBestMoveWithScore(gameState, gameState.turn, 2, false);
+    const adminColor = getAdminHintColor();
+    if (!adminColor || gameState.turn !== adminColor) { alert("Chỉ gợi ý và áp dụng cho phe của bạn."); return; }
+    const picked = currentHint ? { move: currentHint } : pickSmartHintForColor(gameState, adminColor, 3, false);
     if (!picked?.move) return;
     const legal = getLegalMovesForSquare(gameState, picked.move.from[0], picked.move.from[1]);
     const exact = legal.find(m => m.to[0] === picked.move.to[0] && m.to[1] === picked.move.to[1] && (!picked.move.promotion || m.promotion === picked.move.promotion)) || picked.move;
-    if (!canUserControlColor(gameState.turn) && mode === "online") {
-      alert("Chưa tới lượt cầm quân của bạn trong phòng online.");
-      return;
-    }
     commitMove(exact);
   });
 
-  // Friend add
   document.getElementById("friend-add-form").addEventListener("submit", async e => {
-    e.preventDefault();
-    if (!onlineReady || !db) { alert("Cần kết nối Firebase để kết bạn."); return; }
-    const inputVal = document.getElementById("friend-code-input").value.trim();
-    if (!inputVal) return;
-    const myKey = getAccountKey();
-    const targetKey = latestOnlineUsers[inputVal] ? inputVal : inputVal.toLowerCase().replace(/[^a-z0-9_-]/g, "_");
+    e.preventDefault(); if (!onlineReady || !db) { alert("Cần kết nối Firebase để kết bạn."); return; }
+    const inputVal = document.getElementById("friend-code-input").value.trim(); if (!inputVal) return;
+    const myKey = getAccountKey(), targetKey = latestOnlineUsers[inputVal] ? inputVal : inputVal.toLowerCase().replace(/[^a-z0-9_-]/g, "_");
     if (!targetKey || targetKey === myKey) { alert("ID/tên bạn bè không hợp lệ."); return; }
-    const myName = currentUser ? currentUser.username : (playerNameInput.value.trim() || "Người chơi");
-    await db.ref(`chess_friend_requests/${targetKey}/${myKey}`).set({ fromKey: myKey, fromName: myName, at: Date.now() });
-    document.getElementById("friend-code-input").value = "";
-    alert(`Đã gửi lời mời kết bạn tới ${targetKey}.`);
+    await db.ref(`chess_friend_requests/${targetKey}/${myKey}`).set({ fromKey: myKey, fromName: currentUser ? currentUser.username : (playerNameInput.value.trim() || "Người chơi"), at: Date.now() });
+    document.getElementById("friend-code-input").value = ""; alert(`Đã gửi lời mời kết bạn tới ${targetKey}.`);
   });
 
   boardCodeChipEl.addEventListener("click", () => {
-    if (!roomCode) return;
-    navigator.clipboard?.writeText(roomCode).catch(() => {});
-    const prev = boardCodeChipEl.innerHTML;
-    boardCodeChipEl.innerHTML = `<span>✓ Đã copy</span> <code>${roomCode}</code>`;
+    if (!roomCode) return; navigator.clipboard?.writeText(roomCode).catch(() => {});
+    const prev = boardCodeChipEl.innerHTML; boardCodeChipEl.innerHTML = `<span>✓ Đã copy</span> <code>${roomCode}</code>`;
     setTimeout(() => { boardCodeChipEl.innerHTML = prev; }, 1300);
   });
 
   document.querySelectorAll(".mode-tab").forEach(tab => {
     tab.addEventListener("click", () => {
-      const nextMode = tab.dataset.mode;
-      if (nextMode === mode) return;
-      mode = nextMode;
+      const nextMode = tab.dataset.mode; if (nextMode === mode) return; mode = nextMode;
       document.querySelectorAll(".mode-tab").forEach(t => t.classList.toggle("active", t.dataset.mode === mode));
       document.getElementById("panel-online").style.display = mode === "online" ? "block" : "none";
       document.getElementById("panel-ai").style.display = mode === "ai" ? "block" : "none";
       document.getElementById("panel-local").style.display = mode === "local" ? "block" : "none";
-      clearTimeout(aiTimer);
+      clearTimeout(aiTimer); checkmateOverlayEl.classList.remove("active");
       if (mode !== "online") {
-        detachRoomListeners();
-        roomBannerEl.textContent = "Chưa vào phòng. Tạo mã 6 số hoặc nhập mã của bạn bè để chơi khác máy.";
+        detachRoomListeners(); roomBannerEl.textContent = "Chưa vào phòng. Tạo mã 6 số hoặc nhập mã của bạn bè để chơi khác máy.";
         gameState = createInitialGameState(); selectedSquare = null; legalForSelected = [];
         flipped = mode === "ai" && document.getElementById("ai-side-select").value === "b";
         recomputeAdminHint(); renderAll(); scheduleAiIfNeeded();
-      } else {
-        gameState = createInitialGameState(); selectedSquare = null; legalForSelected = []; flipped = false;
-        recomputeAdminHint(); renderAll();
-      }
+      } else { gameState = createInitialGameState(); selectedSquare = null; legalForSelected = []; flipped = false; recomputeAdminHint(); renderAll(); }
     });
   });
 
@@ -2373,26 +1344,13 @@
   document.getElementById("btn-flip").addEventListener("click", () => { flipped = !flipped; renderAll(); });
 
   const btnSnow = document.getElementById("btn-snow");
-  btnSnow.addEventListener("click", () => {
-    snowEnabled = !snowEnabled;
-    btnSnow.textContent = snowEnabled ? "❄️ Tuyết: Bật" : "❄️ Tuyết: Tắt";
-    btnSnow.classList.toggle("active", snowEnabled);
-  });
-
+  btnSnow.addEventListener("click", () => { snowEnabled = !snowEnabled; btnSnow.textContent = snowEnabled ? "❄️ Tuyết: Bật" : "❄️ Tuyết: Tắt"; btnSnow.classList.toggle("active", snowEnabled); });
   const btnSound = document.getElementById("btn-sound");
-  btnSound.addEventListener("click", () => {
-    soundEnabled = !soundEnabled;
-    btnSound.textContent = soundEnabled ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
-    btnSound.classList.toggle("active", soundEnabled);
-    if (soundEnabled) sfxMove();
-  });
+  btnSound.addEventListener("click", () => { soundEnabled = !soundEnabled; btnSound.textContent = soundEnabled ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt"; btnSound.classList.toggle("active", soundEnabled); if (soundEnabled) sfxMove(); });
 
   document.getElementById("chat-form").addEventListener("submit", async e => {
-    e.preventDefault();
-    if (!roomRef || !myColor) return;
-    const text = chatInputEl.value.trim();
-    if (!text) return;
-    chatInputEl.value = "";
+    e.preventDefault(); if (!roomRef || !myColor) return;
+    const text = chatInputEl.value.trim(); if (!text) return; chatInputEl.value = "";
     await roomRef.child("chat").push({ sender: getMyName(), text, at: Date.now() });
   });
 
