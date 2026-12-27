@@ -229,7 +229,7 @@
       flex-direction: column;
       max-width: 100vw;
       overflow-x: clip;
-      padding-bottom: calc(122px + env(safe-area-inset-bottom));
+      padding-bottom: calc(126px + env(safe-area-inset-bottom));
     }
     .workspace {
       width: 100%;
@@ -571,7 +571,8 @@
     }
   } catch (e) {}
 
-  const roomChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("hp_chess_rooms_v1") : null;
+  let roomChannel = null;
+  try { roomChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("hp_chess_rooms_v1") : null; } catch (e) {}
   const LOCAL_ROOMS_KEY = "hp_local_rooms_v1";
   const loadLocalRooms = () => { try { return JSON.parse(localStorage.getItem(LOCAL_ROOMS_KEY) || "{}"); } catch { return {}; } };
   const saveLocalRooms = (obj) => {
@@ -588,7 +589,7 @@
   async function ensureFirebaseAuth() {
     if (!auth) return false;
     if (auth.currentUser) return true;
-    try { await auth.signInAnonymously(); return true; } catch { return false; }
+    try { await Promise.race([auth.signInAnonymously(), new Promise((_, r) => setTimeout(() => r(new Error("AUTH_TIMEOUT")), 3500))]); return true; } catch { return false; }
   }
 
   function setRoomInfo(html) {
@@ -642,7 +643,7 @@
   const trails = [], rings = [];
   let flipped = false, game = initGame(), mode = null, sel = null, legals = [], pendingPromo = null, aiTimer = null, clockTimer = null;
   let dragState = null, dragGhost = null, hoverSq = null, currentUser = null, guestElo = BASE_ELO;
-  let roomCode = null, myColor = null, roomRef = null, roomL = null, chatL = null, drawL = null, localPollTimer = null;
+  let roomCode = null, myColor = null, roomRef = null, roomL = null, chatL = null, drawL = null, playersL = null, localPollTimer = null;
   const seenChatIds = new Set();
   let clientId = localStorage.getItem("hp_cid") || ("u_"+Math.random().toString(36).slice(2,9));
   localStorage.setItem("hp_cid", clientId);
@@ -948,12 +949,17 @@
 
   function detachRoom(){
     clearInterval(localPollTimer); localPollTimer = null;
-    if(roomRef&&roomL)roomRef.child("game").off("value",roomL);
-    if(roomRef&&chatL)roomRef.child("chat").off("child_added",chatL);
-    if(roomRef&&drawL)roomRef.child("drawOffer").off("value",drawL);
-    if(roomRef&&myColor&&!useLocalRoomFallback){roomRef.child(`players/${myColor}`).onDisconnect().cancel().catch(()=>{});}
-    roomRef=null;roomCode=null;myColor=null;window._roomPlayers=null;seenChatIds.clear();
+    if (roomRef) {
+      try { if (roomL) roomRef.child("game").off("value", roomL); } catch {}
+      try { if (chatL) roomRef.child("chat").off("child_added", chatL); } catch {}
+      try { if (drawL) roomRef.child("drawOffer").off("value", drawL); } catch {}
+      try { if (playersL) roomRef.child("players").off("value", playersL); } catch {}
+      try { if (myColor && !useLocalRoomFallback) roomRef.child(`players/${myColor}`).onDisconnect().cancel(); } catch {}
+    }
+    roomRef=null; roomL=null; chatL=null; drawL=null; playersL=null;
+    roomCode=null; myColor=null; window._roomPlayers=null; seenChatIds.clear();
     document.getElementById("board-code-chip").classList.remove("visible");
+    document.getElementById("chat-box").innerHTML = '<div style="color:var(--muted)">Vào phòng Online để trò chuyện.</div>';
     document.getElementById("chat-input").disabled=true; document.getElementById("chat-send").disabled=true;
   }
   function myName(){return currentUser?`${currentUser.displayName} (#${currentUser.id})`:(document.getElementById("guest-name-input").value.trim()||"Khách");}
@@ -1003,7 +1009,7 @@
       rooms[roomCode].game = serGame(g);
       delete rooms[roomCode].drawOffer;
       saveLocalRooms(rooms);
-      roomChannel?.postMessage({ type: "room_update", code: roomCode, room: rooms[roomCode] });
+      try { roomChannel?.postMessage({ type: "room_update", code: roomCode, room: rooms[roomCode] }); } catch {}
       return;
     }
     roomRef.child("drawOffer").remove().catch(()=>{});
@@ -1018,16 +1024,17 @@
       if (offerOrNull) rooms[roomCode].drawOffer = offerOrNull;
       else delete rooms[roomCode].drawOffer;
       saveLocalRooms(rooms);
-      roomChannel?.postMessage({ type: "room_update", code: roomCode, room: rooms[roomCode] });
+      try { roomChannel?.postMessage({ type: "room_update", code: roomCode, room: rooms[roomCode] }); } catch {}
       return;
     }
     if (offerOrNull) roomRef.child("drawOffer").set(offerOrNull).catch(()=>{});
     else roomRef.child("drawOffer").remove().catch(()=>{});
   }
 
-  function attachRoom(code, col, localFallback = false){
+  function attachRoom(code, col, localFallback = false, initialPlayers = null){
     detachRoom(); roomCode = code; myColor = col; useLocalRoomFallback = localFallback; flipped = col === "b";
     game = initGame(selectedMinutes); sel = null; legals = [];
+    window._roomPlayers = initialPlayers || { [col]: myPlayerPayload() };
     document.getElementById("board-code-val").textContent = code;
     document.getElementById("board-code-chip").classList.add("visible");
     setRoomInfo(`Mã phòng: <b style="font-family:JetBrains Mono;color:#ffb3a8;font-size:16px">${code}</b> (Bạn: <b>${col==="w"?"Trắng":"Đen"}</b>)${localFallback ? ' • <span style="color:var(--warn)">Chế độ 2 tab/máy cục bộ</span>' : ""}`);
@@ -1035,6 +1042,7 @@
     document.getElementById("chat-input").disabled = false;
     document.getElementById("chat-send").disabled = false;
     enterMatchBoard("online");
+    renderAll();
 
     if (localFallback || !db) {
       const rooms = loadLocalRooms();
@@ -1061,11 +1069,16 @@
       return;
     }
 
-    roomRef = db.ref(`hp_rooms/${code}`);
-    roomRef.child(`players/${col}`).onDisconnect().remove().catch(()=>{});
-    roomRef.child("players").on("value", s => { window._roomPlayers = s.val() || {}; updateBoardPlayersMeta(); });
-    roomL = roomRef.child("game").on("value", s => {
-      if (!s.exists()) return;
+    const activeRef = db.ref(`hp_rooms/${code}`);
+    roomRef = activeRef;
+    try { activeRef.child(`players/${col}`).onDisconnect().remove(); } catch {}
+    playersL = activeRef.child("players").on("value", s => {
+      if (roomRef !== activeRef) return;
+      window._roomPlayers = s.val() || window._roomPlayers || {};
+      updateBoardPlayersMeta();
+    });
+    roomL = activeRef.child("game").on("value", s => {
+      if (roomRef !== activeRef || !s.exists()) return;
       const next = deserGame(s.val()), prevMove = game.lastMove;
       if (next.lastMove && (!prevMove || prevMove.from[0]!==next.lastMove.from[0] || prevMove.from[1]!==next.lastMove.from[1] || prevMove.to[0]!==next.lastMove.to[0] || prevMove.to[1]!==next.lastMove.to[1])) {
         spawnMoveTrail(next.lastMove.from, next.lastMove.to);
@@ -1074,12 +1087,16 @@
       game = next; sel = null; legals = []; renderAll();
       if (game.status !== "playing" && game.winner) applyMatchElo(game.winner);
     });
-    drawL = roomRef.child("drawOffer").on("value", s => {
+    drawL = activeRef.child("drawOffer").on("value", s => {
+      if (roomRef !== activeRef) return;
       const d = s.val();
       const show = Boolean(d && d.from && d.from !== myColor && game.status === "playing");
       document.getElementById("draw-offer-box").style.display = show ? "block" : "none";
     });
-    chatL = roomRef.child("chat").limitToLast(40).on("child_added", s => appendChatLine(s.val(), s.key));
+    chatL = activeRef.child("chat").limitToLast(40).on("child_added", s => {
+      if (roomRef !== activeRef) return;
+      appendChatLine(s.val(), s.key);
+    });
   }
 
   const btnCreateRoom = document.getElementById("btn-create-room");
@@ -1088,19 +1105,40 @@
     setRoomInfo("Đang tạo phòng 6 số...");
     const code = gen6();
     const initialGame = serGame(initGame(selectedMinutes));
-    const payload = { code, createdAt: Date.now(), players: { w: myPlayerPayload(), b: null }, game: initialGame, chat: [] };
+    const playerPayload = myPlayerPayload();
+    const playersObj = { w: playerPayload, b: null };
+    const payload = { code, createdAt: Date.now(), players: playersObj, game: initialGame, chat: [] };
+
+    let wroteCloud = false;
     try {
-      if (!onlineReady || !db) throw new Error("Firebase chưa sẵn sàng");
-      await ensureFirebaseAuth();
-      await db.ref(`hp_rooms/${code}`).set({ code, createdAt: Date.now(), players: { w: myPlayerPayload(), b: null }, game: initialGame });
-      attachRoom(code, "w", false);
+      if (onlineReady && db) {
+        await ensureFirebaseAuth();
+        await Promise.race([
+          db.ref(`hp_rooms/${code}`).set({ code, createdAt: Date.now(), players: playersObj, game: initialGame }),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("TIMEOUT")), 4500))
+        ]);
+        wroteCloud = true;
+      }
     } catch (err) {
+      wroteCloud = false;
+    }
+
+    if (!wroteCloud) {
       const rooms = loadLocalRooms();
       rooms[code] = payload;
       saveLocalRooms(rooms);
-      roomChannel?.postMessage({ type: "room_update", code, room: payload });
-      attachRoom(code, "w", true);
-      setRoomInfo(`Mã phòng: <b style="font-family:JetBrains Mono;color:#ffb3a8;font-size:16px">${code}</b> (Trắng) • <span style="color:var(--warn)">Phòng cục bộ (kiểm tra Firebase Rules để chơi 2 máy).</span>`);
+      try { roomChannel?.postMessage({ type: "room_update", code, room: payload }); } catch {}
+    }
+
+    try {
+      attachRoom(code, "w", !wroteCloud, playersObj);
+      if (!wroteCloud) {
+        setRoomInfo(`Mã phòng: <b style="font-family:JetBrains Mono;color:#ffb3a8;font-size:16px">${code}</b> (Trắng) • <span style="color:var(--warn)">Phòng cục bộ (kiểm tra Firebase Rules để chơi 2 máy).</span>`);
+      }
+    } catch (err) {
+      mode = "online"; roomCode = code; myColor = "w"; flipped = false;
+      game = initGame(selectedMinutes); enterMatchBoard("online"); renderAll();
+      setRoomInfo(`Mã phòng: <b>${code}</b> (mở bàn dự phòng)`);
     } finally {
       btnCreateRoom.disabled = false;
     }
@@ -1115,13 +1153,16 @@
     try {
       if (!onlineReady || !db) throw new Error("NO_DB");
       await ensureFirebaseAuth();
-      const ref = db.ref(`hp_rooms/${code}`), snap = await ref.get();
+      const ref = db.ref(`hp_rooms/${code}`);
+      const snap = await Promise.race([ref.get(), new Promise((_, r) => setTimeout(() => r(new Error("TIMEOUT")), 4500))]);
       if (!snap.exists()) return setRoomInfo('<span style="color:var(--danger)">Không tìm thấy phòng 6 số này.</span>');
-      const p = snap.val().players || {};
+      const val = snap.val() || {};
+      const p = val.players || {};
       let col = p.w?.uid === actorUid() ? "w" : (p.b?.uid === actorUid() ? "b" : (!p.b ? "b" : (!p.w ? "w" : null)));
       if (!col) return setRoomInfo('<span style="color:var(--danger)">Phòng đã đủ 2 người.</span>');
-      await ref.child(`players/${col}`).set(myPlayerPayload());
-      attachRoom(code, col, false);
+      const nextPlayers = { ...p, [col]: myPlayerPayload() };
+      await ref.child(`players/${col}`).set(nextPlayers[col]);
+      attachRoom(code, col, false, nextPlayers);
     } catch (err) {
       const rooms = loadLocalRooms();
       const cur = rooms[code];
@@ -1133,8 +1174,8 @@
         if (!col) return setRoomInfo('<span style="color:var(--danger)">Phòng đã đủ 2 người.</span>');
         cur.players[col] = myPlayerPayload();
         saveLocalRooms(rooms);
-        roomChannel?.postMessage({ type: "room_update", code, room: cur });
-        attachRoom(code, col, true);
+        try { roomChannel?.postMessage({ type: "room_update", code, room: cur }); } catch {}
+        attachRoom(code, col, true, cur.players);
       }
     } finally {
       btnJoinRoom.disabled = false;
@@ -1154,7 +1195,7 @@
       if (!rooms[roomCode]) rooms[roomCode] = { code: roomCode, players: {}, chat: [] };
       rooms[roomCode].chat = [...(rooms[roomCode].chat || []), msg].slice(-40);
       saveLocalRooms(rooms);
-      roomChannel?.postMessage({ type: "chat", code: roomCode, chat: msg });
+      try { roomChannel?.postMessage({ type: "chat", code: roomCode, chat: msg }); } catch {}
       appendChatLine(msg, msgId);
       return;
     }
