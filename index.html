@@ -2,441 +2,508 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Cờ Vua Trực Tuyến — Mã Phòng 6 Số</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#262421" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>HP.com — Play Chess Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg-app: #161512;
+    --rail-bg: #262421;
+    --rail-hover: #32302c;
+    --bg-main: #302e2b;
     --bg-panel: #262421;
-    --bg-card: #2f2c28;
-    --bg-hover: #3a3732;
-    --border: rgba(255, 255, 255, 0.09);
-    --text: #f3f1ed;
-    --muted: #a6a096;
-    --accent: #81b64c;
-    --accent-hover: #92c85a;
+    --bg-card: #3b3834;
+    --bg-hover: #47443f;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #ffffff;
+    --text-soft: #c7c4bd;
+    --muted: #9b968e;
+    --accent: #b83a2d;
+    --accent-hover: #cf4b3c;
+    --accent-dark: #7d231a;
     --danger: #e05353;
-    --warn: #e5a93c;
-    --hint: #22d3ee;
-    --sq-light: #eeeed2;
-    --sq-dark: #769656;
-    --sq-last-light: #f6f669;
-    --sq-last-dark: #baca2b;
-    --sq-select: rgba(255, 245, 110, 0.72);
-    --sq-check: rgba(235, 64, 52, 0.8);
+    --warn: #f0b429;
+    --sq-light: #f0e4d7;
+    --sq-dark: #9e473a;
+    --sq-last-light: #f3c68f;
+    --sq-last-dark: #c96a48;
+    --sq-select: rgba(255, 224, 102, 0.78);
+    --sq-check: radial-gradient(circle, rgba(255,55,45,0.95) 0%, rgba(190,24,24,0.75) 55%, rgba(190,24,24,0) 76%);
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { min-height: 100%; font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg-main); color: var(--text); overflow-x: hidden; }
+  #snow-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  .app-layout { position: relative; z-index: 2; display: flex; min-height: 100vh; }
 
-  body {
-    font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--bg-app);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
+  .side-rail {
+    width: 184px; flex-shrink: 0; background: var(--rail-bg); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; padding: 12px 8px; position: sticky; top: 0; height: 100vh; z-index: 20;
+  }
+  .rail-logo { display: flex; align-items: center; gap: 10px; padding: 6px 8px 14px; cursor: pointer; }
+  .rail-logo svg { width: 32px; height: 32px; flex-shrink: 0; }
+  .rail-logo-text { font-size: 20px; font-weight: 900; letter-spacing: -0.04em; color: #fff; }
+  .rail-logo-text span { color: var(--accent-hover); }
+
+  .rail-nav { display: flex; flex-direction: column; gap: 2px; }
+  .rail-btn {
+    width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 6px;
+    border: none; background: transparent; color: var(--text-soft); font-size: 14.5px; font-weight: 700;
+    cursor: pointer; text-align: left; transition: background 0.12s ease, color 0.12s ease;
+  }
+  .rail-btn:hover { background: var(--rail-hover); color: #fff; }
+  .rail-btn.active { background: rgba(184, 58, 45, 0.2); color: #fff; box-shadow: inset 3px 0 0 var(--accent-hover); }
+  .rail-badge { margin-left: auto; background: var(--danger); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 999px; display: none; }
+  .rail-badge.show { display: inline-block; }
+  .rail-spacer { flex: 1; }
+  .rail-account-box { border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 7px; }
+  .rail-user-card { display: flex; align-items: center; gap: 9px; padding: 8px; border-radius: 6px; background: #1e1c1a; cursor: pointer; }
+  .rail-avatar { width: 34px; height: 34px; border-radius: 5px; background: linear-gradient(135deg, var(--accent-hover), var(--accent-dark)); display: grid; place-items: center; font-weight: 900; font-size: 15px; color: #fff; flex-shrink: 0; }
+  .rail-user-meta { min-width: 0; flex: 1; }
+  .rail-user-name { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rail-user-id { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); }
+
+  /* Admin 7-color sparkle + blazing red flame effect */
+  .admin-name-fx {
+    position: relative;
+    display: inline-block;
+    padding-right: 16px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #ff2a2a, #ff9900, #ffee00, #22ff88, #00d2ff, #9d4edd, #ff2a85, #ff2a2a);
+    background-size: 280% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: adminRainbowShift 2.2s linear infinite, adminFlamePulse 1.1s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 6px rgba(255, 45, 20, 0.92)) drop-shadow(0 -4px 9px rgba(255, 20, 20, 0.78));
+    text-shadow: 0 0 10px rgba(255, 50, 20, 0.45);
+  }
+  .admin-name-fx::after {
+    content: "✦";
+    position: absolute;
+    right: 1px;
+    top: -4px;
+    font-size: 11px;
+    color: #fff6b3;
+    -webkit-text-fill-color: #fff6b3;
+    text-shadow: 0 0 8px #ff3b1f, 0 0 14px #ffae00;
+    animation: adminSparkle 0.9s ease-in-out infinite alternate;
+  }
+  body.low-fx .admin-name-fx {
+    filter: none;
+    text-shadow: 0 0 8px rgba(255, 40, 20, 0.85);
+  }
+  @keyframes adminRainbowShift {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 280% 50%; }
+  }
+  @keyframes adminFlamePulse {
+    0% { filter: drop-shadow(0 0 5px rgba(255, 30, 15, 0.85)) drop-shadow(0 -3px 7px rgba(220, 20, 20, 0.7)); }
+    100% { filter: drop-shadow(0 0 10px rgba(255, 70, 25, 1)) drop-shadow(0 -7px 14px rgba(255, 25, 0, 0.95)); }
+  }
+  @keyframes adminSparkle {
+    0% { transform: scale(0.75) rotate(0deg); opacity: 0.65; }
+    100% { transform: scale(1.25) rotate(35deg); opacity: 1; }
   }
 
-  #snow-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
-
-  .app-shell { position: relative; z-index: 5; max-width: 1240px; margin: 0 auto; padding: 16px; }
-
-  .topbar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+  .elo-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 800;
+    padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #ffd0c9;
+  }
+  .elo-pill.admin {
+    background: linear-gradient(90deg, rgba(255,35,20,0.28), rgba(255,140,0,0.22));
+    border: 1px solid rgba(255,85,50,0.65);
+    color: #fff2b2;
+    text-shadow: 0 0 8px rgba(255, 45, 15, 0.95);
   }
 
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand-badge {
-    width: 38px; height: 38px; border-radius: 10px;
-    background: linear-gradient(135deg, #81b64c, #527a2b);
-    display: grid; place-items: center; font-size: 20px; box-shadow: 0 4px 14px rgba(129, 182, 76, 0.28);
+  .mobile-topbar { display: none; align-items: center; justify-content: space-between; background: var(--rail-bg); border-bottom: 1px solid var(--border); padding: 10px 14px; position: sticky; top: 0; z-index: 25; }
+  .mobile-nav { display: none; }
+
+  @media (max-width: 860px) {
+    .side-rail { display: none; }
+    .mobile-topbar { display: flex; }
+    .app-layout { flex-direction: column; padding-bottom: 68px; }
+    .mobile-nav { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; bottom: 0; left: 0; right: 0; background: var(--rail-bg); border-top: 1px solid var(--border); z-index: 30; padding: 4px; }
+    .mobile-nav button { border: none; background: transparent; color: var(--text-soft); padding: 8px 4px; font-size: 11.5px; font-weight: 700; border-radius: 6px; cursor: pointer; }
+    .mobile-nav button.active { background: rgba(184, 58, 45, 0.24); color: #ffb3a8; }
   }
-  .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
-  .admin-badge {
-    display: none; font-size: 10px; font-weight: 800; letter-spacing: 0.08em;
-    padding: 2px 7px; border-radius: 999px; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff;
+
+  .workspace { flex: 1; padding: 18px 20px; max-width: 1240px; margin: 0 auto; width: 100%; }
+  .play-grid { display: grid; grid-template-columns: minmax(0, 1fr) 392px; gap: 22px; align-items: start; }
+  .play-grid.lobby-center { grid-template-columns: minmax(0, 540px); justify-content: center; }
+  @media (max-width: 1020px) { .play-grid { grid-template-columns: 1fr; } }
+
+  .board-wrap { display: none; flex-direction: column; gap: 7px; scroll-margin-top: 16px; }
+  .board-wrap.visible { display: flex; }
+
+  .player-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg-panel); border-radius: 6px; padding: 7px 12px; border: 1px solid var(--border); }
+  .player-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .p-avatar { width: 34px; height: 34px; border-radius: 5px; display: grid; place-items: center; font-size: 18px; font-weight: 800; flex-shrink: 0; }
+  .p-avatar.w { background: #f4f2ec; color: #191815; }
+  .p-avatar.b { background: #141311; color: #f4f2ec; border: 1px solid rgba(255,255,255,0.2); }
+  .p-name { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-caps { font-size: 12px; color: var(--muted); min-height: 15px; letter-spacing: 1px; }
+  .player-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+  .code-badge { display: none; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 5px; background: rgba(184, 58, 45, 0.22); border: 1px solid rgba(207, 75, 60, 0.65); color: #ffd0c9; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .code-badge.visible { display: inline-flex; }
+  .code-badge code { font-family: "JetBrains Mono", monospace; font-size: 13.5px; letter-spacing: 0.14em; color: #fff; }
+
+  .clock-pill { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 800; padding: 5px 10px; border-radius: 5px; background: #191816; color: var(--muted); border: 1px solid var(--border); min-width: 74px; text-align: center; }
+  .clock-pill.active { background: #ffffff; color: #161512; }
+
+  .board-box {
+    position: relative; width: 100%; max-width: 600px; aspect-ratio: 1 / 1; margin: 0 auto;
+    border-radius: 4px; overflow: hidden; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
+    user-select: none; touch-action: none;
   }
-  .admin-badge.active { display: inline-block; }
-  .brand span { display: block; font-size: 12px; color: var(--muted); }
 
-  .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  button, input, select { font-family: inherit; }
+  .board-grid { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; height: 100%; }
+  .sq { position: relative; display: flex; align-items: center; justify-content: center; cursor: grab; }
+  .sq:active { cursor: grabbing; }
+  .sq.light { background: var(--sq-light); color: var(--sq-dark); }
+  .sq.dark { background: var(--sq-dark); color: var(--sq-light); }
+  .sq.light.last { background: var(--sq-last-light); }
+  .sq.dark.last { background: var(--sq-last-dark); }
+  .sq.sel { box-shadow: inset 0 0 0 4px var(--sq-select); }
+  .sq.drag-hover { box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.92); }
+  .sq.chk::after { content: ""; position: absolute; inset: 0; background: var(--sq-check); pointer-events: none; z-index: 1; }
 
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
-    background: var(--bg-card); color: var(--text); font-size: 13px; font-weight: 600;
-    cursor: pointer; transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  .sq-r, .sq-f { position: absolute; font-size: 10.5px; font-weight: 800; pointer-events: none; line-height: 1; z-index: 2; }
+  .sq-r { top: 3px; left: 4px; }
+  .sq-f { bottom: 3px; right: 4px; }
+
+  .dot-move { position: absolute; width: 31%; height: 31%; border-radius: 50%; background: rgba(20, 24, 14, 0.28); pointer-events: none; z-index: 2; }
+  .ring-cap { position: absolute; width: 86%; height: 86%; border-radius: 50%; border: 6px solid rgba(20, 24, 14, 0.30); pointer-events: none; z-index: 2; }
+  .piece-svg { width: 92%; height: 92%; position: relative; z-index: 3; filter: drop-shadow(0 2px 1.2px rgba(0,0,0,0.28)); pointer-events: none; }
+  .piece-dragging { opacity: 0.18; }
+
+  .drag-ghost {
+    position: fixed; width: 82px; height: 82px; z-index: 90; pointer-events: none;
+    transform: translate(-50%, -58%) scale(1.16);
+    filter: drop-shadow(0 14px 20px rgba(0,0,0,0.58));
   }
-  .btn:hover:not(:disabled) { background: var(--bg-hover); border-color: rgba(255, 255, 255, 0.2); }
-  .btn:active:not(:disabled) { transform: scale(0.97); }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-primary { background: var(--accent); border-color: var(--accent); color: #14180e; font-weight: 700; }
-  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
-  .btn-danger { background: rgba(224, 83, 83, 0.16); border-color: rgba(224, 83, 83, 0.45); color: #ff9898; }
-  .btn-danger:hover:not(:disabled) { background: rgba(224, 83, 83, 0.28); }
-  .btn-hint { background: rgba(34, 211, 238, 0.14); border-color: rgba(34, 211, 238, 0.45); color: #67e8f9; }
-  .btn.active { background: rgba(129, 182, 76, 0.2); border-color: var(--accent); color: #b7e883; }
 
-  .main-grid { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 18px; align-items: start; }
-  @media (max-width: 980px) { .main-grid { grid-template-columns: 1fr; } }
-
-  /* Focus mode khi vào bàn đấu */
-  body.focus-mode .secondary-card,
-  body.focus-mode .mode-setup-block { display: none !important; }
-  body.focus-mode .main-grid { grid-template-columns: minmax(0, 1fr) 320px; }
-  @media (max-width: 980px) { body.focus-mode .main-grid { grid-template-columns: 1fr; } }
-
-  .board-column { display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 14px; }
-
-  .player-strip {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 9px 13px;
-  }
-  .player-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .avatar-chip { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 16px; font-weight: 700; flex-shrink: 0; }
-  .avatar-white { background: #f3f1ed; color: #1a1916; }
-  .avatar-black { background: #141311; color: #f3f1ed; border: 1px solid rgba(255, 255, 255, 0.22); }
-  .player-name-wrap { min-width: 0; }
-  .player-name { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .captured-row { font-size: 13px; line-height: 1.2; min-height: 16px; color: var(--muted); letter-spacing: 1px; }
-  .top-strip-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-
-  .board-code-chip {
-    display: none; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px;
-    background: rgba(129, 182, 76, 0.16); border: 1px solid rgba(129, 182, 76, 0.5);
-    color: #c8f39a; font-size: 12px; font-weight: 700; cursor: pointer;
-  }
-  .board-code-chip.visible { display: inline-flex; }
-  .board-code-chip code { font-family: "JetBrains Mono", monospace; font-size: 13.5px; letter-spacing: 0.14em; color: #ffffff; }
-
-  .turn-pill {
-    font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
-    background: var(--bg-card); color: var(--muted); border: 1px solid var(--border); white-space: nowrap;
-  }
-  .turn-pill.active { background: rgba(129, 182, 76, 0.2); color: #b8ea83; border-color: rgba(129, 182, 76, 0.5); }
-
-  .board-frame {
-    position: relative; width: 100%; max-width: 580px; aspect-ratio: 1 / 1; margin: 0 auto;
-    border-radius: 8px; overflow: hidden; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-    border: 3px solid #35322d; user-select: none;
-  }
-  .board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; height: 100%; }
-  .square { position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-  .square.light { background: var(--sq-light); color: var(--sq-dark); }
-  .square.dark { background: var(--sq-dark); color: var(--sq-light); }
-  .square.light.last-move { background: var(--sq-last-light); }
-  .square.dark.last-move { background: var(--sq-last-dark); }
-  .square.selected { box-shadow: inset 0 0 0 4px var(--sq-select); }
-  .square.in-check { background: var(--sq-check) !important; }
-  .square.hint-from { box-shadow: inset 0 0 0 4px rgba(34, 211, 238, 0.9); background: rgba(34, 211, 238, 0.28) !important; }
-  .square.hint-to { box-shadow: inset 0 0 0 4px rgba(16, 185, 129, 0.95); background: rgba(16, 185, 129, 0.34) !important; }
-
-  .coord-rank, .coord-file { position: absolute; font-size: 10px; font-weight: 700; pointer-events: none; line-height: 1; }
-  .coord-rank { top: 3px; left: 4px; }
-  .coord-file { bottom: 3px; right: 4px; }
-
-  .legal-dot { position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(20, 24, 14, 0.34); pointer-events: none; z-index: 2; }
-  .legal-ring { position: absolute; width: 82%; height: 82%; border-radius: 50%; border: 4px solid rgba(20, 24, 14, 0.42); pointer-events: none; z-index: 2; }
-
-  .piece-img { width: 88%; height: 88%; object-fit: contain; position: relative; z-index: 3; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35)); transition: transform 0.14s ease; pointer-events: none; }
-  .square:hover .piece-img { transform: scale(1.06); }
-
-  #anim-layer { position: absolute; inset: 0; pointer-events: none; z-index: 8; }
   .flying-piece {
-    position: absolute; width: 12.5%; height: 12.5%; display: flex; align-items: center; justify-content: center;
-    transform: translate3d(0, 0, 0) scale(1.08); transition: transform 210ms cubic-bezier(0.22, 1, 0.36, 1);
-    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
+    position: absolute; width: 12.5%; height: 12.5%; z-index: 12; pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+    transform: translate3d(var(--tx0, 0px), var(--ty0, 0px), 0) scale(1.06);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.44));
   }
-  .flying-piece img { width: 88%; height: 88%; object-fit: contain; }
+  .flying-piece.go { transform: translate3d(var(--tx1, 0px), var(--ty1, 0px), 0) scale(1); }
 
-  #hint-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9; }
   #fx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
 
-  /* Overlay chiếu hết */
-  .checkmate-overlay {
-    position: absolute; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center;
-    background: rgba(12, 11, 9, 0.72); backdrop-filter: blur(4px); padding: 16px;
-  }
-  .checkmate-overlay.active { display: flex; }
-  .checkmate-card {
-    background: linear-gradient(180deg, #2d2a24, #1b1915); border: 2px solid var(--warn);
-    border-radius: 16px; padding: 22px 24px; text-align: center; max-width: 340px; width: 100%;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
-  }
-  .checkmate-crown { font-size: 40px; line-height: 1; margin-bottom: 8px; }
-  .checkmate-title { font-size: 21px; font-weight: 800; color: #ffe08a; margin-bottom: 6px; }
-  .checkmate-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-  .checkmate-actions { display: flex; gap: 8px; justify-content: center; }
+  .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 12px; }
+  .panel-title { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .panel-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 
-  .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px; }
-  .modal-backdrop.open { display: flex; }
-  .modal-box { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; max-width: 380px; width: 100%; }
-  .modal-box h3 { font-size: 16px; margin-bottom: 12px; text-align: center; }
-  .promo-choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .promo-btn { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 8px; cursor: pointer; display: grid; place-items: center; }
-  .promo-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
+  .time-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .time-pill { padding: 8px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-soft); font-size: 12px; font-weight: 800; cursor: pointer; }
+  .time-pill.active { background: var(--accent); border-color: var(--accent-hover); color: #fff; }
 
-  .sidebar { display: flex; flex-direction: column; gap: 12px; }
-  .card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-  .card-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mode-cards { display: flex; flex-direction: column; gap: 9px; }
+  .mode-card { display: flex; align-items: center; gap: 14px; padding: 13px 14px; border-radius: 6px; background: var(--bg-card); border: 2px solid transparent; cursor: pointer; text-align: left; color: #fff; }
+  .mode-card:hover { background: var(--bg-hover); border-color: rgba(255,255,255,0.16); }
+  .mode-card.active { border-color: var(--accent-hover); background: rgba(184, 58, 45, 0.18); }
+  .mode-ico { font-size: 24px; width: 42px; height: 42px; border-radius: 6px; background: var(--bg-panel); display: grid; place-items: center; flex-shrink: 0; }
+  .mode-card h3 { font-size: 15.5px; font-weight: 800; }
+  .mode-card p { font-size: 12.5px; color: var(--text-soft); margin-top: 2px; }
 
-  .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
-  .mode-tab { padding: 8px 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; }
-  .mode-tab.active { background: var(--accent); border-color: var(--accent); color: #14180e; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-card); color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .btn:hover:not(:disabled) { background: var(--bg-hover); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-sm { padding: 6px 10px; font-size: 12px; }
+  .btn-accent { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 800; box-shadow: 0 4px 0 var(--accent-dark); }
+  .btn-accent:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn-accent:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--accent-dark); }
+  .btn-red { background: rgba(224, 83, 83, 0.18); border-color: rgba(224, 83, 83, 0.5); color: #ff9d9d; }
+  .btn-google { background: #ffffff; border-color: #dadce0; color: #1f1f1f; font-weight: 800; }
+  .btn-google:hover:not(:disabled) { background: #f1f3f4; }
 
-  .field-row { display: flex; gap: 8px; margin-bottom: 8px; }
-  .input { width: 100%; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text); font-size: 13.5px; }
-  .input.code-input { font-family: "JetBrains Mono", monospace; font-size: 15px; letter-spacing: 0.22em; text-align: center; font-weight: 700; }
+  .input, .select { width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border); background: #1b1a17; color: #fff; font-size: 13.5px; }
+  .input.code { font-family: "JetBrains Mono", monospace; font-size: 16px; letter-spacing: 0.24em; text-align: center; font-weight: 700; }
+  .row { display: flex; gap: 8px; margin-bottom: 9px; flex-wrap: wrap; }
 
-  .room-banner { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 13px; }
-  .room-code-big { font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; letter-spacing: 0.22em; color: #b7e883; }
+  .auth-divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; margin: 12px 0; }
+  .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
-  .status-banner { padding: 10px 12px; border-radius: 10px; background: var(--bg-card); border-left: 4px solid var(--accent); font-size: 13.5px; font-weight: 700; }
-  .status-banner.check { border-left-color: var(--danger); background: rgba(224, 83, 83, 0.14); color: #ffb0b0; }
-  .status-banner.gameover { border-left-color: var(--warn); background: rgba(229, 169, 60, 0.18); color: #ffe08a; }
+  .moves-list { max-height: 155px; overflow-y: auto; background: #1b1a17; border-radius: 6px; padding: 9px 11px; font-family: "JetBrains Mono", monospace; font-size: 12px; line-height: 1.75; color: var(--text-soft); }
+  .chat-box { max-height: 145px; overflow-y: auto; background: #1b1a17; border-radius: 6px; padding: 9px 11px; margin-bottom: 8px; font-size: 12.5px; display: flex; flex-direction: column; gap: 6px; }
 
-  .admin-hint-box { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.35); font-size: 12.5px; }
-  .admin-hint-box.active { display: block; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px; }
+  .modal-bg.open { display: flex; }
+  .modal-card { width: 100%; max-width: 400px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+  .modal-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+  .modal-tab { padding: 9px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-soft); font-weight: 800; cursor: pointer; }
+  .modal-tab.active { background: var(--accent); border-color: var(--accent-hover); color: #fff; }
 
-  .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .moves-box { max-height: 145px; overflow-y: auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-family: "JetBrains Mono", monospace; font-size: 12px; line-height: 1.65; }
-
-  .friend-list { display: flex; flex-direction: column; gap: 6px; max-height: 165px; overflow-y: auto; margin-bottom: 8px; }
-  .friend-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; }
-  .friend-meta { min-width: 0; }
-  .friend-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .friend-sub { font-size: 11px; color: var(--muted); }
-  .online-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #6b7280; margin-right: 5px; }
-  .online-dot.on { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
-
-  .chat-messages { max-height: 135px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 12.5px; }
-  .chat-msg { word-break: break-word; }
-  .chat-msg strong { color: #b7e883; }
-  .hint-text { font-size: 12px; color: var(--muted); margin-top: 6px; }
-  .btn-xs { padding: 4px 8px; font-size: 11.5px; border-radius: 6px; }
+  .promo-choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .promo-btn { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 8px; cursor: pointer; }
+  .promo-btn:hover { border-color: var(--accent-hover); }
+  .view-section { display: none; }
+  .view-section.active { display: block; }
 </style>
 </head>
-<body class="focus-mode">
+<body>
 <canvas id="snow-canvas"></canvas>
 
-<div class="app-shell">
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge">♛</div>
-      <div>
-        <h1>
-          Cờ Vua Trực Tuyến
-          <span id="admin-badge" class="admin-badge">ADMIN • GỢI Ý VÔ HẠN</span>
-        </h1>
-        <span id="account-subtitle">Firebase Realtime • Mã phòng 6 chữ số • Chưa đăng nhập</span>
-      </div>
+<header class="mobile-topbar">
+  <div class="rail-logo" style="padding:0" data-view="play">
+    <svg viewBox="0 0 36 36"><rect width="36" height="36" rx="7" fill="#b83a2d"/><path d="M18 7l3 5-2 2 5 6-2 4h-12l-2-4 5-6-2-2 3-5z" fill="#fff"/></svg>
+    <div class="rail-logo-text">HP<span>.com</span></div>
+  </div>
+  <div style="display:flex;gap:6px;align-items:center">
+    <span class="elo-pill" id="m-elo">300 Elo</span>
+    <button class="btn btn-sm" id="m-snow" type="button">❄️</button>
+    <button class="btn btn-sm" id="m-sound" type="button">🔊</button>
+    <button class="btn btn-sm btn-accent" id="m-auth" type="button">Đăng nhập</button>
+  </div>
+</header>
+
+<div class="app-layout">
+  <aside class="side-rail">
+    <div class="rail-logo" data-view="play">
+      <svg viewBox="0 0 36 36"><rect width="36" height="36" rx="7" fill="#b83a2d"/><path d="M18 7l3 5-2 2 5 6-2 4h-12l-2-4 5-6-2-2 3-5z" fill="#fff"/></svg>
+      <div class="rail-logo-text">HP<span>.com</span></div>
     </div>
 
-    <div class="top-controls">
-      <button id="btn-focus" class="btn active" type="button">🎯 Tập trung: Bật</button>
-      <button id="btn-auth-open" class="btn" type="button">🔐 Đăng nhập</button>
-      <button id="btn-snow" class="btn secondary-ctrl active" type="button">❄️ Tuyết: Bật</button>
-      <button id="btn-sound" class="btn active" type="button">🔊 Âm thanh: Bật</button>
-      <button id="btn-flip" class="btn" type="button">🔄 Lật bàn</button>
-    </div>
-  </header>
+    <nav class="rail-nav">
+      <button class="rail-btn active" type="button" data-view="play">♟️ Chơi</button>
+      <button class="rail-btn" type="button" data-view="friends">👥 Bạn bè <span class="rail-badge" id="badge-friends">0</span></button>
+      <button class="rail-btn" type="button" data-view="chat">💬 Trò chuyện</button>
+      <button class="rail-btn" type="button" data-view="profile">👤 Hồ sơ</button>
+    </nav>
 
-  <main class="main-grid">
-    <section class="board-column" id="board-column">
-      <div class="player-strip" id="top-player-strip">
-        <div class="player-info">
-          <div class="avatar-chip avatar-black" id="top-avatar">♚</div>
-          <div class="player-name-wrap">
-            <div class="player-name" id="top-name">Đen</div>
-            <div class="captured-row" id="top-captured"></div>
-          </div>
-        </div>
-        <div class="top-strip-right">
-          <button id="board-code-chip" class="board-code-chip" type="button" title="Nhấn để sao chép mã phòng">
-            <span>Phòng</span>
-            <code id="board-code-value">------</code>
-          </button>
-          <span class="turn-pill" id="top-turn-pill">Lượt Đen</span>
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:6px">
+      <button class="btn btn-sm" id="btn-snow" type="button">❄️ Tuyết: Bật</button>
+      <button class="btn btn-sm" id="btn-sound" type="button">🔊 Âm thanh: Bật</button>
+    </div>
+
+    <div class="rail-spacer"></div>
+
+    <div class="rail-account-box">
+      <div class="rail-user-card" id="rail-user-card">
+        <div class="rail-avatar" id="rail-avatar">?</div>
+        <div class="rail-user-meta">
+          <div class="rail-user-name" id="rail-user-name">Khách</div>
+          <div class="rail-user-id" id="rail-user-id">300 Elo • Đăng nhập</div>
         </div>
       </div>
+      <button class="btn btn-sm btn-accent" id="btn-open-auth" type="button">Đăng nhập / Tạo tài khoản</button>
+      <button class="btn btn-sm btn-red" id="btn-logout" type="button" style="display:none">Đăng xuất</button>
+    </div>
+  </aside>
 
-      <div class="board-frame">
-        <div class="board" id="board"></div>
-        <div id="anim-layer"></div>
-        <svg id="hint-svg" viewBox="0 0 800 800" aria-hidden="true">
-          <defs>
-            <marker id="hint-arrow" markerWidth="6" markerHeight="6" refX="4.2" refY="3" orient="auto">
-              <path d="M0,0 L6,3 L0,6 Z" fill="rgba(34, 211, 238, 0.95)" />
-            </marker>
-          </defs>
-          <g id="hint-arrow-group"></g>
-        </svg>
-        <canvas id="fx-canvas"></canvas>
-
-        <div class="checkmate-overlay" id="checkmate-overlay">
-          <div class="checkmate-card">
-            <div class="checkmate-crown">👑</div>
-            <div class="checkmate-title" id="checkmate-title">Chiếu Hết Quân Trắng Thắng</div>
-            <div class="checkmate-sub" id="checkmate-sub">Ván đấu đã kết thúc.</div>
-            <div class="checkmate-actions">
-              <button id="btn-overlay-new" class="btn btn-primary" type="button">Ván mới</button>
-              <button id="btn-overlay-hide" class="btn" type="button">Xem bàn cờ</button>
+  <main class="workspace">
+    <section class="view-section active" id="view-play">
+      <div class="play-grid lobby-center" id="play-grid">
+        <div class="board-wrap" id="board-wrap">
+          <div class="player-bar">
+            <div class="player-left">
+              <div class="p-avatar b" id="top-avatar">♚</div>
+              <div>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <div class="p-name" id="top-name">Đen</div>
+                  <span class="elo-pill" id="top-elo">300</span>
+                </div>
+                <div class="p-caps" id="top-caps"></div>
+              </div>
+            </div>
+            <div class="player-right">
+              <button class="code-badge" id="board-code-chip" type="button" title="Copy mã phòng">
+                <span>Phòng</span><code id="board-code-val">------</code>
+              </button>
+              <button class="btn btn-sm" id="btn-flip" type="button">🔄</button>
+              <span class="clock-pill" id="top-clock">∞</span>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div class="player-strip" id="bottom-player-strip">
-        <div class="player-info">
-          <div class="avatar-chip avatar-white" id="bottom-avatar">♔</div>
-          <div class="player-name-wrap">
-            <div class="player-name" id="bottom-name">Trắng</div>
-            <div class="captured-row" id="bottom-captured"></div>
+          <div class="board-box" id="board-box">
+            <div class="board-grid" id="board"></div>
+            <canvas id="fx-canvas"></canvas>
+          </div>
+
+          <div class="player-bar">
+            <div class="player-left">
+              <div class="p-avatar w" id="bot-avatar">♔</div>
+              <div>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <div class="p-name" id="bot-name">Trắng</div>
+                  <span class="elo-pill" id="bot-elo">300</span>
+                </div>
+                <div class="p-caps" id="bot-caps"></div>
+              </div>
+            </div>
+            <span class="clock-pill active" id="bot-clock">∞</span>
           </div>
         </div>
-        <span class="turn-pill active" id="bottom-turn-pill">Lượt Trắng</span>
+
+        <div>
+          <div class="panel">
+            <div class="panel-title" id="play-panel-title">Tạo bàn cờ — HP.com</div>
+            <div class="panel-sub" id="play-panel-sub">Chọn thời gian suy nghĩ và chế độ để bắt đầu ván đấu.</div>
+
+            <div id="lobby-setup">
+              <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px">THỜI GIAN SUY NGHĨ</div>
+              <div class="time-pills" id="time-pills">
+                <button class="time-pill" type="button" data-min="5">5 phút</button>
+                <button class="time-pill active" type="button" data-min="10">10 phút</button>
+                <button class="time-pill" type="button" data-min="30">30 phút</button>
+                <button class="time-pill" type="button" data-min="0">Vô hạn</button>
+              </div>
+
+              <div class="mode-cards" id="mode-cards">
+                <button class="mode-card" type="button" data-mode="online">
+                  <div class="mode-ico">🌐</div>
+                  <div><h3>Chơi Online (Mã 6 số)</h3><p>Tạo mã 6 số, vào phòng bạn bè hoặc test 2 tab cục bộ.</p></div>
+                </button>
+                <button class="mode-card" type="button" data-mode="ai">
+                  <div class="mode-ico">🤖</div>
+                  <div><h3>Chơi với Máy</h3><p>Luyện tập với AI 3 mức độ, có cộng/trừ Elo theo ván.</p></div>
+                </button>
+                <button class="mode-card" type="button" data-mode="local">
+                  <div class="mode-ico">👥</div>
+                  <div><h3>Chơi 2 Người</h3><p>Chơi luân phiên Trắng — Đen trên cùng một thiết bị.</p></div>
+                </button>
+              </div>
+
+              <div id="sub-online" style="display:none;margin-top:14px">
+                <div class="row"><input class="input" id="guest-name-input" maxlength="20" placeholder="Tên hiển thị (nếu chưa đăng nhập)" /></div>
+                <div class="row"><button class="btn btn-accent" id="btn-create-room" type="button" style="flex:1">＋ Tạo phòng 6 số</button></div>
+                <div class="row">
+                  <input class="input code" id="join-code-input" maxlength="6" inputmode="numeric" placeholder="000000" />
+                  <button class="btn" id="btn-join-room" type="button">Vào phòng</button>
+                </div>
+                <div id="room-info" style="font-size:12.5px;color:var(--text-soft);background:#1b1a17;padding:10px;border-radius:6px">Chưa vào phòng nào.</div>
+              </div>
+
+              <div id="sub-ai" style="display:none;margin-top:14px">
+                <div class="row">
+                  <select class="select" id="ai-side"><option value="w">Bạn cầm Trắng</option><option value="b">Bạn cầm Đen</option></select>
+                  <select class="select" id="ai-depth"><option value="1">Máy: Dễ (400 Elo)</option><option value="2" selected>Máy: Vừa (800 Elo)</option><option value="3">Máy: Khó (1300 Elo)</option></select>
+                </div>
+                <button class="btn btn-accent" id="btn-start-ai" type="button" style="width:100%">▶ Vào bàn chơi với Máy</button>
+              </div>
+
+              <div id="sub-local" style="display:none;margin-top:14px">
+                <button class="btn btn-accent" id="btn-start-local" type="button" style="width:100%">▶ Vào bàn chơi 2 Người</button>
+              </div>
+            </div>
+
+            <div id="game-controls" style="display:none" class="row">
+              <button class="btn btn-accent" id="btn-new-game" type="button" style="flex:1">Ván mới</button>
+              <button class="btn" id="btn-undo" type="button">↩ Đi lại</button>
+              <button class="btn" id="btn-draw" type="button">½ Hòa</button>
+              <button class="btn btn-red" id="btn-resign" type="button">🏳 Đầu hàng</button>
+              <button class="btn" id="btn-exit-board" type="button">✕ Thoát</button>
+            </div>
+            <div id="draw-offer-box" style="display:none;margin-top:8px;padding:9px 11px;border-radius:6px;background:rgba(240,180,41,0.14);border:1px solid rgba(240,180,41,0.45);font-size:12.5px">
+              <div style="margin-bottom:6px">Đối thủ đề nghị hòa ván này.</div>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-sm btn-accent" id="btn-accept-draw" type="button">Đồng ý hòa</button>
+                <button class="btn btn-sm btn-red" id="btn-decline-draw" type="button">Từ chối</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="status-panel" style="display:none">
+            <div id="status-text" style="font-weight:800;font-size:14px;color:#ffb3a8">Lượt của Trắng</div>
+            <div id="elo-delta-text" style="margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#ffd0c9"></div>
+          </div>
+          <div class="panel" id="moves-panel" style="display:none">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:12.5px;font-weight:800;color:var(--muted)"><span>LỊCH SỬ NƯỚC ĐI</span><span id="moves-count">0 nước</span></div>
+            <div class="moves-list" id="moves-list">Chưa có nước đi.</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <aside class="sidebar">
-      <div class="card">
-        <div class="card-title">
-          <span>Bàn đấu &amp; Chế độ</span>
-          <button id="btn-toggle-setup" class="btn btn-xs" type="button">Sảnh / Phòng</button>
-        </div>
-        <div class="mode-setup-block" id="mode-setup-block">
-          <div class="mode-tabs">
-            <button class="mode-tab active" data-mode="online" type="button">🌐 Online 6 số</button>
-            <button class="mode-tab" data-mode="ai" type="button">🤖 Đấu máy</button>
-            <button class="mode-tab" data-mode="local" type="button">👥 2 người</button>
-          </div>
-
-          <div id="panel-online">
-            <div class="field-row">
-              <input id="player-name-input" class="input" type="text" maxlength="20" placeholder="Tên của bạn (VD: Hoàng Phúc)" />
-            </div>
-            <div class="field-row">
-              <button id="btn-create-room" class="btn btn-primary" style="flex:1" type="button">＋ Tạo phòng 6 số</button>
-            </div>
-            <div class="field-row">
-              <input id="join-code-input" class="input code-input" type="text" maxlength="6" inputmode="numeric" placeholder="000000" />
-              <button id="btn-join-room" class="btn" type="button">Vào phòng</button>
-            </div>
-            <div class="room-banner" id="room-banner">
-              Chưa vào phòng. Tạo mã 6 số hoặc nhập mã của bạn bè để chơi khác máy.
-            </div>
-          </div>
-
-          <div id="panel-ai" style="display:none">
-            <div class="field-row">
-              <select id="ai-side-select" class="input">
-                <option value="w">Bạn cầm Trắng (đi trước)</option>
-                <option value="b">Bạn cầm Đen (máy đi trước)</option>
-              </select>
-              <select id="ai-depth-select" class="input">
-                <option value="1">Máy: Dễ</option>
-                <option value="2" selected>Máy: Vừa</option>
-                <option value="3">Máy: Khó</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="panel-local" style="display:none">
-            <p class="hint-text">Chơi luân phiên Trắng — Đen ngay trên cùng một thiết bị.</p>
-          </div>
-        </div>
-
-        <div class="action-bar">
-          <button id="btn-new-game" class="btn btn-primary" style="flex:1" type="button">Ván mới</button>
-          <button id="btn-undo" class="btn" type="button">↩ Đi lại</button>
-          <button id="btn-resign" class="btn btn-danger" type="button">🏳 Đầu hàng</button>
-        </div>
-
-        <div class="admin-hint-box" id="admin-hint-box">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-            <strong id="admin-hint-title">⚡ Gợi ý Admin</strong>
-            <div style="display:flex;gap:6px">
-              <button id="btn-auto-hint" class="btn btn-xs btn-hint active" type="button">Tự động: Bật</button>
-              <button id="btn-apply-hint" class="btn btn-xs btn-primary" type="button">Đi gợi ý</button>
-            </div>
-          </div>
-          <div id="hint-readout" class="hint-text" style="color:#a5f3fc;margin-top:6px">Đang tính nước tối ưu...</div>
+    <section class="view-section" id="view-friends">
+      <div class="panel" style="max-width:680px;margin:0 auto">
+        <div class="panel-title">Bạn bè &amp; Mời Solo</div>
+        <div class="panel-sub">Tính năng đang được hoàn thiện cho bản cập nhật sau — hiện tại bạn có thể mời đối thủ bằng mã phòng 6 số.</div>
+        <div style="background:#1b1a17;padding:14px;border-radius:6px;font-size:13.5px;color:var(--text-soft)">
+          Mở tab <b>Chơi → Chơi Online (Mã 6 số)</b> để tạo mã phòng và chia sẻ trực tiếp cho bạn bè.
         </div>
       </div>
+    </section>
 
-      <div class="card">
-        <div class="status-banner" id="status-banner">Lượt của Trắng</div>
-      </div>
-
-      <div class="card secondary-card">
-        <div class="card-title">
-          <span>Lịch sử nước đi</span>
-          <span id="move-count-badge">0 nước</span>
-        </div>
-        <div class="moves-box" id="moves-box">Chưa có nước đi nào.</div>
-      </div>
-
-      <div class="card secondary-card" id="friends-card">
-        <div class="card-title">
-          <span>Kết bạn &amp; Bạn bè</span>
-          <span id="friend-count-badge" style="font-family:'JetBrains Mono',monospace">0</span>
-        </div>
-        <form class="field-row" id="friend-add-form">
-          <input id="friend-code-input" class="input" type="text" maxlength="20" placeholder="Nhập ID / tên tài khoản..." />
-          <button id="btn-add-friend" class="btn" type="submit">Kết bạn</button>
-        </form>
-        <div id="friend-requests" class="friend-list" style="max-height:95px;display:none"></div>
-        <div id="friend-list" class="friend-list">
-          <div class="hint-text" style="margin-top:0">Đăng nhập để đồng bộ lời mời và danh sách bạn bè.</div>
-        </div>
-      </div>
-
-      <div class="card secondary-card" id="chat-card">
-        <div class="card-title">Trò chuyện phòng</div>
-        <div class="chat-messages" id="chat-messages">
-          <div class="chat-msg" style="color:var(--muted)">Vào phòng 6 số để trò chuyện với đối thủ.</div>
-        </div>
-        <form class="field-row" id="chat-form" style="margin-bottom:0">
-          <input id="chat-input" class="input" type="text" maxlength="160" placeholder="Nhắn tin..." disabled />
-          <button id="chat-send" class="btn" type="submit" disabled>Gửi</button>
+    <section class="view-section" id="view-chat">
+      <div class="panel" style="max-width:680px;margin:0 auto">
+        <div class="panel-title">Trò chuyện phòng</div>
+        <div class="panel-sub">Nhắn tin trực tiếp với đối thủ trong phòng 6 số.</div>
+        <div class="chat-box" id="chat-box"><div style="color:var(--muted)">Vào phòng Online để trò chuyện.</div></div>
+        <form class="row" id="chat-form" style="margin-bottom:0">
+          <input class="input" id="chat-input" maxlength="160" placeholder="Nhập tin nhắn..." disabled />
+          <button class="btn btn-accent" id="chat-send" type="submit" disabled>Gửi</button>
         </form>
       </div>
-    </aside>
+    </section>
+
+    <section class="view-section" id="view-profile">
+      <div class="panel" style="max-width:540px;margin:0 auto">
+        <div class="panel-title">Hồ sơ người chơi</div>
+        <div class="panel-sub">Thông tin tài khoản, điểm Elo và ID 6 số.</div>
+        <div id="profile-detail" style="background:#1b1a17;padding:14px;border-radius:6px;font-size:13.5px;line-height:1.8">Bạn đang ở chế độ Khách (300 Elo). Hãy đăng nhập hoặc tạo tài khoản.</div>
+      </div>
+    </section>
   </main>
 </div>
 
-<div class="modal-backdrop" id="promo-modal">
-  <div class="modal-box">
-    <h3>Chọn quân phong cấp</h3>
+<nav class="mobile-nav">
+  <button class="active" type="button" data-view="play">♟️ Chơi</button>
+  <button type="button" data-view="friends">👥 Bạn bè</button>
+  <button type="button" data-view="chat">💬 Chat</button>
+  <button type="button" data-view="profile">👤 Hồ sơ</button>
+</nav>
+
+<div class="modal-bg" id="auth-modal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="font-size:18px;font-weight:900">Tài khoản HP.com</h3>
+      <button class="btn btn-sm" id="btn-close-auth" type="button">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tab-login" type="button">Đăng nhập</button>
+      <button class="modal-tab" id="tab-reg" type="button">Tạo tài khoản</button>
+    </div>
+    <form id="login-form">
+      <div class="row"><input class="input" id="login-user" required placeholder="Tên tài khoản hoặc ID 6 số" /></div>
+      <div class="row"><input class="input" type="password" id="login-pass" required placeholder="Mật khẩu" /></div>
+      <div class="row" id="admin-sec-row" style="display:none">
+        <input class="input code" id="login-sec" maxlength="6" inputmode="numeric" placeholder="Mã bảo mật Admin (6 số)" />
+      </div>
+      <button class="btn btn-accent" style="width:100%" type="submit">Đăng nhập</button>
+    </form>
+    <form id="reg-form" style="display:none">
+      <div class="row"><input class="input" id="reg-name" required placeholder="Tên hiển thị" /></div>
+      <div class="row"><input class="input" id="reg-user" required placeholder="Tên tài khoản (viết liền)" /></div>
+      <div class="row"><input class="input" type="password" id="reg-pass" required placeholder="Mật khẩu (>= 4 ký tự)" /></div>
+      <button class="btn btn-accent" style="width:100%" type="submit">Tạo tài khoản (300 Elo)</button>
+    </form>
+    <div class="auth-divider">hoặc</div>
+    <button class="btn btn-google" id="btn-google-login" type="button" style="width:100%"><span>Tiếp tục với Google</span></button>
+  </div>
+</div>
+
+<div class="modal-bg" id="promo-modal">
+  <div class="modal-card" style="text-align:center;max-width:340px">
+    <h3 style="font-size:16px;font-weight:800">Chọn quân phong cấp</h3>
     <div class="promo-choices" id="promo-choices"></div>
   </div>
 </div>
 
-<div class="modal-backdrop" id="auth-modal">
-  <div class="modal-box">
-    <h3>Đăng nhập tài khoản</h3>
-    <form id="auth-form">
-      <div class="field-row">
-        <input id="auth-username" class="input" type="text" maxlength="24" placeholder="Tên đăng nhập (VD: admin)" required />
-      </div>
-      <div class="field-row">
-        <input id="auth-password" class="input" type="password" maxlength="40" placeholder="Mật khẩu (tài khoản thường có thể để trống)" />
-      </div>
-      <div class="field-row" style="margin-top:12px">
-        <button class="btn btn-primary" style="flex:1" type="submit">Đăng nhập</button>
-        <button id="btn-auth-logout" class="btn btn-danger" type="button">Đăng xuất</button>
-        <button id="btn-auth-close" class="btn" type="button">Đóng</button>
-      </div>
-    </form>
-    <p class="hint-text">Tài khoản <b>admin</b> dùng mật khẩu riêng để mở gợi ý nước cờ vô hạn.</p>
-  </div>
-</div>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 (() => {
@@ -451,910 +518,830 @@
     measurementId: "G-NR1KWBL11Z"
   };
 
-  let db = null, onlineReady = false;
+  const ADMIN_CREDS = { username: "admin", pass: "Phuc2009.?", secCode: "200985" };
+  const BASE_ELO = 300;
+
+  // Tự giảm hiệu ứng nặng trên thiết bị cấu hình thấp / WebView cũ
+  if ((navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4)) {
+    document.body.classList.add("low-fx");
+  }
+
+  let db = null, auth = null, onlineReady = false, useLocalRoomFallback = false;
   try {
     if (window.firebase && FIREBASE_CONFIG.databaseURL) {
       const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
-      db = app.database();
-      onlineReady = true;
+      db = app.database(); auth = app.auth(); onlineReady = true;
     }
-  } catch (err) { console.warn("Firebase init error:", err); }
+  } catch (e) {}
 
-  const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
-  const PIECE_VALUES = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
-  const CAPTURED_GLYPHS = { w: { q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" }, b: { q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" } };
+  const roomChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("hp_chess_rooms_v1") : null;
+  const LOCAL_ROOMS_KEY = "hp_local_rooms_v1";
+  const loadLocalRooms = () => { try { return JSON.parse(localStorage.getItem(LOCAL_ROOMS_KEY) || "{}"); } catch { return {}; } };
+  const saveLocalRooms = (obj) => { try { localStorage.setItem(LOCAL_ROOMS_KEY, JSON.stringify(obj)); } catch {} };
 
-  const CHESSCOM_URLS = {
-    wp: "https://upload.wikimedia.org/wikipedia/commons/4/45/Chess_plt45.svg",
-    wr: "https://upload.wikimedia.org/wikipedia/commons/7/72/Chess_rlt45.svg",
-    wn: "https://upload.wikimedia.org/wikipedia/commons/7/70/Chess_nlt45.svg",
-    wb: "https://upload.wikimedia.org/wikipedia/commons/b/b1/Chess_blt45.svg",
-    wq: "https://upload.wikimedia.org/wikipedia/commons/1/15/Chess_qlt45.svg",
-    wk: "https://upload.wikimedia.org/wikipedia/commons/4/42/Chess_klt45.svg",
-    bp: "https://upload.wikimedia.org/wikipedia/commons/c/c7/Chess_pdt45.svg",
-    br: "https://upload.wikimedia.org/wikipedia/commons/f/ff/Chess_rdt45.svg",
-    bn: "https://upload.wikimedia.org/wikipedia/commons/e/ef/Chess_ndt45.svg",
-    bb: "https://upload.wikimedia.org/wikipedia/commons/9/98/Chess_bdt45.svg",
-    bq: "https://upload.wikimedia.org/wikipedia/commons/4/47/Chess_qdt45.svg",
-    bk: "https://upload.wikimedia.org/wikipedia/commons/f/f0/Chess_kdt45.svg"
-  };
-
-  function fallbackPieceDataUrl(color, type) {
-    const isWhite = color === "w";
-    const fill = isWhite ? "#fffdf7" : "#22201d";
-    const stroke = isWhite ? "#1c1a17" : "#f7f4ec";
-    const glyph = { p: "♟", r: "♜", n: "♞", b: "♝", q: "♛", k: "♚" }[type] || "♟";
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45"><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="34" fill="${fill}" stroke="${stroke}" stroke-width="1.2">${glyph}</text></svg>`;
-    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  async function ensureFirebaseAuth() {
+    if (!auth) return false;
+    if (auth.currentUser) return true;
+    try { await auth.signInAnonymously(); return true; } catch { return false; }
   }
 
-  function pieceImgMarkup(color, type, extraClass = "") {
-    const code = color + type;
-    const src = CHESSCOM_URLS[code] || fallbackPieceDataUrl(color, type);
-    const fb = fallbackPieceDataUrl(color, type).replace(/"/g, "&quot;");
-    return `<img class="piece-img ${extraClass}" src="${src}" alt="${code}" draggable="false" onerror="this.onerror=null;this.src='${fb}';" />`;
+  function setRoomInfo(html) {
+    const el = document.getElementById("room-info");
+    if (el) el.innerHTML = html;
   }
 
+  const FILES = ["a","b","c","d","e","f","g","h"];
+  const PIECE_VALUES = { p:100, n:320, b:330, r:500, q:900, k:20000 };
+  const CAP_GLYPHS = { w:{q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"}, b:{q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"} };
   const PST = {
-    p: [[0,0,0,0,0,0,0,0],[50,50,50,50,50,50,50,50],[10,10,20,30,30,20,10,10],[5,5,10,25,25,10,5,5],[0,0,0,20,20,0,0,0],[5,-5,-10,0,0,-10,-5,5],[5,10,10,-20,-20,10,10,5],[0,0,0,0,0,0,0,0]],
-    n: [[-50,-40,-30,-30,-30,-30,-40,-50],[-40,-20,0,0,0,0,-20,-40],[-30,0,10,15,15,10,0,-30],[-30,5,15,20,20,15,5,-30],[-30,0,15,20,20,15,0,-30],[-30,5,10,15,15,10,5,-30],[-40,-20,0,5,5,0,-20,-40],[-50,-40,-30,-30,-30,-30,-40,-50]],
-    b: [[-20,-10,-10,-10,-10,-10,-10,-20],[-10,0,0,0,0,0,0,-10],[-10,0,5,10,10,5,0,-10],[-10,5,5,10,10,5,5,-10],[-10,0,10,10,10,10,0,-10],[-10,10,10,10,10,10,10,-10],[-10,5,0,0,0,0,5,-10],[-20,-10,-10,-10,-10,-10,-10,-20]],
-    r: [[0,0,0,0,0,0,0,0],[5,10,10,10,10,10,10,5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[0,0,0,5,5,0,0,0]],
-    q: [[-20,-10,-10,-5,-5,-10,-10,-20],[-10,0,0,0,0,0,0,-10],[-10,0,5,5,5,5,0,-10],[-5,0,5,5,5,5,0,-5],[0,0,5,5,5,5,0,-5],[-10,5,5,5,5,5,0,-10],[-10,0,5,0,0,0,0,-10],[-20,-10,-10,-5,-5,-10,-10,-20]],
-    k: [[-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],[-20,-30,-30,-40,-40,-30,-30,-20],[-10,-20,-20,-20,-20,-20,-20,-10],[20,20,0,0,0,0,20,20],[20,30,10,0,0,10,30,20]]
+    p:[[0,0,0,0,0,0,0,0],[50,50,50,50,50,50,50,50],[10,10,20,30,30,20,10,10],[5,5,10,25,25,10,5,5],[0,0,0,20,20,0,0,0],[5,-5,-10,0,0,-10,-5,5],[5,10,10,-20,-20,10,10,5],[0,0,0,0,0,0,0,0]],
+    n:[[-50,-40,-30,-30,-30,-30,-40,-50],[-40,-20,0,0,0,0,-20,-40],[-30,0,10,15,15,10,0,-30],[-30,5,15,20,20,15,5,-30],[-30,0,15,20,20,15,0,-30],[-30,5,10,15,15,10,5,-30],[-40,-20,0,5,5,0,-20,-40],[-50,-40,-30,-30,-30,-30,-40,-50]],
+    b:[[-20,-10,-10,-10,-10,-10,-10,-20],[-10,0,0,0,0,0,0,-10],[-10,0,5,10,10,5,0,-10],[-10,5,5,10,10,5,5,-10],[-10,0,10,10,10,10,0,-10],[-10,10,10,10,10,10,10,-10],[-10,5,0,0,0,0,5,-10],[-20,-10,-10,-10,-10,-10,-10,-20]],
+    r:[[0,0,0,0,0,0,0,0],[5,10,10,10,10,10,10,5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[-5,0,0,0,0,0,0,-5],[0,0,0,5,5,0,0,0]],
+    q:[[-20,-10,-10,-5,-5,-10,-10,-20],[-10,0,0,0,0,0,0,-10],[-10,0,5,5,5,5,0,-10],[-5,0,5,5,5,5,0,-5],[0,0,5,5,5,5,0,-5],[-10,5,5,5,5,5,0,-10],[-10,0,5,0,0,0,0,-10],[-20,-10,-10,-5,-5,-10,-10,-20]],
+    k:[[-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],[-30,-40,-40,-50,-50,-40,-40,-30],[-20,-30,-30,-40,-40,-30,-30,-20],[-10,-20,-20,-20,-20,-20,-20,-10],[20,20,0,0,0,0,20,20],[20,30,10,0,0,10,30,20]]
   };
 
-  let audioCtx = null, soundEnabled = true;
-  function ensureAudio() {
-    if (!soundEnabled) return null;
-    if (!audioCtx) { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audioCtx = new Ctx(); }
-    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-    return audioCtx;
-  }
-  function playTone(freq, duration = 0.09, type = "triangle", gainPeak = 0.14, delay = 0) {
-    const ctx = ensureAudio(); if (!ctx) return;
-    const t0 = ctx.currentTime + delay, osc = ctx.createOscillator(), gain = ctx.createGain();
-    osc.type = type; osc.frequency.setValueAtTime(freq, t0);
-    gain.gain.setValueAtTime(0.0001, t0); gain.gain.exponentialRampToValueAtTime(gainPeak, t0 + 0.012); gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
-    osc.connect(gain); gain.connect(ctx.destination); osc.start(t0); osc.stop(t0 + duration + 0.02);
-  }
-  function sfxMove() { playTone(250, 0.07, "triangle", 0.14, 0); playTone(340, 0.05, "sine", 0.08, 0.03); }
-  function sfxCapture() { playTone(170, 0.14, "sawtooth", 0.16, 0); playTone(460, 0.09, "square", 0.1, 0.03); playTone(620, 0.11, "triangle", 0.12, 0.06); }
-  function sfxCheck() { playTone(580, 0.08, "sawtooth", 0.13, 0); playTone(780, 0.13, "sawtooth", 0.14, 0.08); }
-  function sfxGameOver(win = true) {
-    if (win) { playTone(523.25, 0.12, "triangle", 0.15, 0); playTone(659.25, 0.12, "triangle", 0.15, 0.11); playTone(783.99, 0.24, "triangle", 0.17, 0.22); }
-    else { playTone(392, 0.15, "sine", 0.14, 0); playTone(311.13, 0.24, "sine", 0.14, 0.14); }
+  function pieceSvg(color, type) {
+    const w = color === "w";
+    const fill = w ? "#fffef9" : "#2b2926";
+    const shade = w ? "#dcd7ca" : "#141311";
+    const hi = w ? "#ffffff" : "#44413c";
+    const stroke = w ? "#1a1815" : "#f6f3eb";
+    const g = {
+      p: `<path d="M22.5 8.6a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2z" fill="${fill}" stroke="${stroke}" stroke-width="2.1"/><path d="M18.2 19.8h8.6l1.4 3.4H16.8l1.4-3.4z" fill="${shade}" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/><path d="M16.5 23.2h12l3.1 11.4H13.4l3.1-11.4z" fill="${fill}" stroke="${stroke}" stroke-width="2.1" stroke-linejoin="round"/><path d="M17.4 24.4h3.2l-1.4 9.2h-3.6z" fill="${hi}" opacity="0.55"/><rect x="10.4" y="34.5" width="24.2" height="4.7" rx="2.3" fill="${shade}" stroke="${stroke}" stroke-width="2"/>`,
+      r: `<path d="M11.6 10.6h3.8v3.7h3v-3.7h8.2v3.7h3v-3.7h3.8v7.8l-2.8 2.9v13.2H14.4V21.3l-2.8-2.9v-7.8z" fill="${fill}" stroke="${stroke}" stroke-width="2.1" stroke-linejoin="round"/><rect x="13.2" y="20.6" width="18.6" height="2.8" fill="${shade}"/><path d="M15.6 23.8h3.4v9.6h-3.4z" fill="${hi}" opacity="0.45"/><rect x="10.2" y="34.4" width="24.6" height="4.8" rx="2.4" fill="${shade}" stroke="${stroke}" stroke-width="2"/>`,
+      n: `<path d="M13.5 34.6c.4-6.9 2.3-11.7 6.8-15l-2.7-2.4 2.2-3.6 3.7-3.1c1.3 1.4 1.8 2.9 1.8 2.9 5.1.7 9 5 9 11.3 0 5-1.4 8.6-2.5 10.6H13.5z" fill="${fill}" stroke="${stroke}" stroke-width="2.1" stroke-linejoin="round"/><path d="M25.6 13.8c3.4 1.6 5.9 5.2 6.3 9.7" fill="none" stroke="${shade}" stroke-width="2.6" stroke-linecap="round"/><circle cx="19.9" cy="15.8" r="1.65" fill="${stroke}"/><rect x="10.4" y="34.5" width="24.2" height="4.7" rx="2.3" fill="${shade}" stroke="${stroke}" stroke-width="2"/>`,
+      b: `<circle cx="22.5" cy="7.8" r="2.7" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="M22.5 11.6c-6 3.7-8.2 9.5-5.7 16.5l1.7 6.5h8.4l1.7-6.5c2.5-7 .3-12.8-5.7-16.5z" fill="${fill}" stroke="${stroke}" stroke-width="2.1" stroke-linejoin="round"/><path d="M22.5 16.5v7.8M19.3 20.4h6.4" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round"/><rect x="10.4" y="34.5" width="24.2" height="4.7" rx="2.3" fill="${shade}" stroke="${stroke}" stroke-width="2"/>`,
+      q: `<circle cx="9.2" cy="14.2" r="2.3" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><circle cx="15.5" cy="10.8" r="2.3" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><circle cx="22.5" cy="9.0" r="2.6" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><circle cx="29.5" cy="10.8" r="2.3" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><circle cx="35.8" cy="14.2" r="2.3" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><path d="M10.2 16.6l3.9 17.9h16.8l3.9-17.9-6 8.2-4.4-11.9h-5.8l-4.4 11.9-6-8.2z" fill="${fill}" stroke="${stroke}" stroke-width="2.1" stroke-linejoin="round"/><rect x="10.2" y="34.4" width="24.6" height="4.8" rx="2.4" fill="${shade}" stroke="${stroke}" stroke-width="2"/>`,
+      k: `<path d="M22.5 6.0v8.2M18.6 9.8h7.8" stroke="${stroke}" stroke-width="2.7" stroke-linecap="round"/><path d="M15.4 34.4l-2.0-9.8c-.9-4.7 2.4-9.0 7.1-9.8h4.0c4.7.8 8.0 5.1 7.1 9.8l-2.0 9.8H15.4z" fill="${fill}" stroke="${stroke}" stroke-width="2.1" stroke-linejoin="round"/><path d="M22.5 16.0v18.4" stroke="${shade}" stroke-width="2.4"/><rect x="10.2" y="34.4" width="24.6" height="4.8" rx="2.4" fill="${shade}" stroke="${stroke}" stroke-width="2"/>`
+    };
+    return `<svg class="piece-svg" viewBox="0 0 45 45">${g[type]||""}</svg>`;
   }
 
-  const fxCanvas = document.getElementById("fx-canvas"), fxCtx = fxCanvas.getContext("2d"), animLayerEl = document.getElementById("anim-layer");
-  const particles = [], shockwaves = [];
-  function resizeFxCanvas() {
-    const rect = fxCanvas.parentElement.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
-    fxCanvas.width = Math.max(1, Math.floor(rect.width * dpr)); fxCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
-    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  let soundEnabled = true, snowEnabled = true, selectedMinutes = 10, eloSettled = false;
+  function beep(freq, dur=0.07, type="triangle", gain=0.1) {
+    if (!soundEnabled) return;
+    try {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return;
+      const ctx = new C(), t0 = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(gain, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+      o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0+dur+0.02);
+    } catch (e) {}
   }
-  function boardToViewCoord(r, c, flippedView) { return { vr: flippedView ? 7 - r : r, vc: flippedView ? 7 - c : c }; }
-  function spawnFlyingPiece(pieceCode, fromRC, toRC, flippedView, onDone) {
-    if (!pieceCode || !fromRC || !toRC) { onDone?.(); return; }
-    const f = boardToViewCoord(fromRC[0], fromRC[1], flippedView), t = boardToViewCoord(toRC[0], toRC[1], flippedView);
+
+  const fxCanvas = document.getElementById("fx-canvas"), fxCtx = fxCanvas.getContext("2d");
+  const trails = [], rings = [];
+  let flipped = false, game = initGame(), mode = null, sel = null, legals = [], pendingPromo = null, aiTimer = null, clockTimer = null;
+  let dragState = null, dragGhost = null, hoverSq = null, currentUser = null, guestElo = BASE_ELO;
+  let roomCode = null, myColor = null, roomRef = null, roomL = null, chatL = null, drawL = null, localPollTimer = null;
+  const seenChatIds = new Set();
+  let clientId = localStorage.getItem("hp_cid") || ("u_"+Math.random().toString(36).slice(2,9));
+  localStorage.setItem("hp_cid", clientId);
+  const actorUid = () => currentUser ? `acc_${currentUser.id}` : clientId;
+  const normU = s => String(s||"").trim().toLowerCase().replace(/[^a-z0-9_]/g,"");
+  const gen6 = () => String(Math.floor(100000+Math.random()*900000));
+  const esc = s => String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+  const isAdminUser = u => Boolean(u && (u.isAdmin || normU(u.username) === "admin"));
+  const isAdmPlayer = p => Boolean(p && (p.isAdmin || normU(p.username) === "admin"));
+  const fmtElo = u => isAdminUser(u) ? "∞" : String(u?.elo ?? guestElo ?? BASE_ELO);
+
+  function renderNameHtml(name, isAdmin) {
+    return isAdmin ? `<span class="admin-name-fx">${esc(name)}</span>` : esc(name);
+  }
+
+  function calcEloDelta(myElo, oppElo, score) {
+    const K = 32;
+    const expected = 1 / (1 + Math.pow(10, (oppElo - myElo) / 400));
+    return Math.round(K * (score - expected));
+  }
+
+  function applyMatchElo(winner, oppElo = 800) {
+    if (eloSettled) return;
+    eloSettled = true;
+    const myCol = mode === "online" ? myColor : (mode === "ai" ? document.getElementById("ai-side").value : "w");
+    let score = 0.5;
+    if (winner === "draw") score = 0.5;
+    else if (winner === myCol) score = 1;
+    else score = 0;
+
+    if (currentUser && isAdminUser(currentUser)) {
+      document.getElementById("elo-delta-text").textContent = "Elo Admin: ∞ (Vô hạn)";
+      return;
+    }
+
+    const curElo = currentUser ? (currentUser.elo ?? BASE_ELO) : guestElo;
+    const delta = calcEloDelta(curElo, oppElo, score);
+    const nextElo = Math.max(0, curElo + delta);
+
+    if (currentUser) {
+      currentUser.elo = nextElo;
+      localStorage.setItem("hp_acc", JSON.stringify(currentUser));
+      const accounts = JSON.parse(localStorage.getItem("hp_accounts") || "{}");
+      if (accounts[currentUser.username]) {
+        accounts[currentUser.username].elo = nextElo;
+        localStorage.setItem("hp_accounts", JSON.stringify(accounts));
+      }
+      if (db && !useLocalRoomFallback) db.ref(`hp_users/${currentUser.id}/elo`).set(nextElo).catch(()=>{});
+      setUser(currentUser);
+    } else {
+      guestElo = nextElo;
+    }
+    const sign = delta > 0 ? `+${delta}` : `${delta}`;
+    document.getElementById("elo-delta-text").textContent = `Elo: ${curElo} → ${nextElo} (${sign})`;
+    updateBoardPlayersMeta();
+  }
+
+  function fmtClock(sec) {
+    if (sec === null || sec === undefined) return "∞";
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60), r = s % 60;
+    return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
+  }
+
+  function initGame(mins = selectedMinutes) {
+    const sec = mins > 0 ? mins * 60 : null;
+    return {
+      board:[["br","bn","bb","bq","bk","bb","bn","br"],["bp","bp","bp","bp","bp","bp","bp","bp"],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],["wp","wp","wp","wp","wp","wp","wp","wp"],["wr","wn","wb","wq","wk","wb","wn","wr"]],
+      turn:"w", castling:{wK:true,wQ:true,bK:true,bQ:true}, enPassant:null, lastMove:null, captured:{w:[],b:[]}, movesSan:[], status:"playing", winner:null, statusText:"Lượt của Trắng", undoStack:[],
+      timeLimitMin: mins, clocks:{w:sec, b:sec}, lastTickAt: Date.now()
+    };
+  }
+
+  const cloneB = b => b.map(r=>r.slice());
+  const inB = (r,c) => r>=0&&r<8&&c>=0&&c<8;
+  function findKing(b,col){for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(b[r][c]===col+"k")return[r,c];return null;}
+  function isAttacked(b,tr,tc,by){
+    const pd=by==="w"?-1:1;
+    for(const dc of[-1,1])if(inB(tr-pd,tc+dc)&&b[tr-pd][tc+dc]===by+"p")return true;
+    for(const[dr,dc]of[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])if(inB(tr+dr,tc+dc)&&b[tr+dr][tc+dc]===by+"n")return true;
+    for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if((dr||dc)&&inB(tr+dr,tc+dc)&&b[tr+dr][tc+dc]===by+"k")return true;
+    for(const[dr,dc]of[[-1,0],[1,0],[0,-1],[0,1]]){let r=tr+dr,c=tc+dc;while(inB(r,c)){const p=b[r][c];if(p){if(p[0]===by&&(p[1]==="r"||p[1]==="q"))return true;break;}r+=dr;c+=dc;}}
+    for(const[dr,dc]of[[-1,-1],[-1,1],[1,-1],[1,1]]){let r=tr+dr,c=tc+dc;while(inB(r,c)){const p=b[r][c];if(p){if(p[0]===by&&(p[1]==="b"||p[1]==="q"))return true;break;}r+=dr;c+=dc;}}
+    return false;
+  }
+  const inCheck = (b,col) => {const k=findKing(b,col);return k?isAttacked(b,k[0],k[1],col==="w"?"b":"w"):false;};
+  function pseudoMoves(gs,r,c){
+    const p=gs.board[r][c];if(!p)return[];const col=p[0],t=p[1],en=col==="w"?"b":"w",out=[];
+    if(t==="p"){const d=col==="w"?-1:1,sr=col==="w"?6:1,pr=col==="w"?0:7;
+      const push=(tr,tc,o={})=>{if(tr===pr)for(const q of["q","r","b","n"])out.push({from:[r,c],to:[tr,tc],promotion:q,...o});else out.push({from:[r,c],to:[tr,tc],...o});};
+      if(inB(r+d,c)&&!gs.board[r+d][c]){push(r+d,c);if(r===sr&&!gs.board[r+d*2][c])push(r+d*2,c,{doublePawn:true});}
+      for(const dc of[-1,1]){const tr=r+d,tc=c+dc;if(!inB(tr,tc))continue;const tg=gs.board[tr][tc];if(tg&&tg[0]===en)push(tr,tc,{capture:tg});else if(gs.enPassant&&gs.enPassant[0]===tr&&gs.enPassant[1]===tc&&gs.board[r][tc]===en+"p")push(tr,tc,{capture:en+"p",ep:[r,tc]});}
+    } else if(t==="n"){for(const[dr,dc]of[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]){const tr=r+dr,tc=c+dc;if(!inB(tr,tc))continue;const tg=gs.board[tr][tc];if(!tg)out.push({from:[r,c],to:[tr,tc]});else if(tg[0]===en)out.push({from:[r,c],to:[tr,tc],capture:tg});}}
+    else if("brq".includes(t)){const dirs=[];if("bq".includes(t))dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);if("rq".includes(t))dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+      for(const[dr,dc]of dirs){let tr=r+dr,tc=c+dc;while(inB(tr,tc)){const tg=gs.board[tr][tc];if(!tg)out.push({from:[r,c],to:[tr,tc]});else{if(tg[0]===en)out.push({from:[r,c],to:[tr,tc],capture:tg});break;}tr+=dr;tc+=dc;}}}
+    else if(t==="k"){for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc){const tr=r+dr,tc=c+dc;if(!inB(tr,tc))continue;const tg=gs.board[tr][tc];if(!tg)out.push({from:[r,c],to:[tr,tc]});else if(tg[0]===en)out.push({from:[r,c],to:[tr,tc],capture:tg});}
+      const hr=col==="w"?7:0;if(r===hr&&c===4&&!isAttacked(gs.board,hr,4,en)){
+        if((col==="w"?gs.castling.wK:gs.castling.bK)&&!gs.board[hr][5]&&!gs.board[hr][6]&&gs.board[hr][7]===col+"r"&&!isAttacked(gs.board,hr,5,en)&&!isAttacked(gs.board,hr,6,en))out.push({from:[hr,4],to:[hr,6],castle:"K"});
+        if((col==="w"?gs.castling.wQ:gs.castling.bQ)&&!gs.board[hr][3]&&!gs.board[hr][2]&&!gs.board[hr][1]&&gs.board[hr][0]===col+"r"&&!isAttacked(gs.board,hr,3,en)&&!isAttacked(gs.board,hr,2,en))out.push({from:[hr,4],to:[hr,2],castle:"Q"});
+      }
+    }
+    return out;
+  }
+  function applyCopy(gs,m){
+    const b=cloneB(gs.board);const[fr,fc]=m.from,[tr,tc]=m.to;const p=b[fr][fc];b[fr][fc]=null;
+    if(m.ep)b[m.ep[0]][m.ep[1]]=null;
+    b[tr][tc]=m.promotion?(p[0]+m.promotion):p;
+    if(m.castle==="K"){b[tr][5]=b[tr][7];b[tr][7]=null;}
+    if(m.castle==="Q"){b[tr][3]=b[tr][0];b[tr][0]=null;}
+    return b;
+  }
+  const legalSq = (gs,r,c) => {const p=gs.board[r][c];if(!p||p[0]!==gs.turn||gs.status!=="playing")return[];return pseudoMoves(gs,r,c).filter(m=>!inCheck(applyCopy(gs,m),gs.turn));};
+  function allLegal(gs,col=gs.turn){if(gs.status!=="playing")return[];const a=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(gs.board[r][c]?.[0]===col)for(const m of pseudoMoves(gs,r,c))if(!inCheck(applyCopy(gs,m),col))a.push(m);return a;}
+  function execMove(gs,m,rec=true){
+    if(rec)gs.undoStack.push({board:cloneB(gs.board),turn:gs.turn,castling:{...gs.castling},enPassant:gs.enPassant?[...gs.enPassant]:null,lastMove:gs.lastMove?{from:[...gs.lastMove.from],to:[...gs.lastMove.to]}:null,captured:{w:[...gs.captured.w],b:[...gs.captured.b]},movesSan:[...gs.movesSan],status:gs.status,winner:gs.winner,statusText:gs.statusText,clocks:{...gs.clocks}});
+    const[fr,fc]=m.from,[tr,tc]=m.to,mover=gs.board[fr][fc],col=mover[0];
+    gs.board=applyCopy(gs,m);
+    if(mover==="wk"){gs.castling.wK=false;gs.castling.wQ=false;}
+    if(mover==="bk"){gs.castling.bK=false;gs.castling.bQ=false;}
+    if(fr===7&&fc===7||tr===7&&tc===7)gs.castling.wK=false;
+    if(fr===7&&fc===0||tr===7&&tc===0)gs.castling.wQ=false;
+    if(fr===0&&fc===7||tr===0&&tc===7)gs.castling.bK=false;
+    if(fr===0&&fc===0||tr===0&&tc===0)gs.castling.bQ=false;
+    gs.enPassant=m.doublePawn?[(fr+tr)/2,fc]:null;
+    if(m.capture)gs.captured[col].push(m.capture[1]);
+    gs.turn=col==="w"?"b":"w";
+    gs.lastMove={from:[fr,fc],to:[tr,tc]};
+    gs.lastTickAt=Date.now();
+    let san=m.castle==="K"?"O-O":m.castle==="Q"?"O-O-O":`${mover[1]==="p"?"":mover[1].toUpperCase()}${m.capture?(mover[1]==="p"?FILES[fc]:"")+"x":""}${FILES[tc]}${8-tr}${m.promotion?"="+m.promotion.toUpperCase():""}`;
+    const chk=inCheck(gs.board,gs.turn), rep=allLegal(gs,gs.turn).length;
+    if(!rep){gs.status=chk?"checkmate":"stalemate";gs.winner=chk?col:"draw";gs.statusText=chk?`Chiếu hết! ${col==="w"?"Trắng":"Đen"} thắng!`:`Hòa cờ!`;san+=chk?"#":"";}
+    else{gs.status="playing";gs.winner=null;gs.statusText=(chk?"Chiếu vua! ":"")+`Lượt của ${gs.turn==="w"?"Trắng":"Đen"}`;if(chk)san+="+";}
+    gs.movesSan.push(san);
+  }
+  function pickAi(gs,aiCol,depth){
+    const moves=allLegal(gs,aiCol);if(!moves.length)return null;
+    moves.sort((a,b)=>(b.capture?1:0)-(a.capture?1:0));
+    let best=moves[0],bestS=-Infinity;
+    for(const m of moves){
+      const sim={board:applyCopy(gs,m),turn:aiCol==="w"?"b":"w",castling:{...gs.castling},enPassant:null,status:"playing"};
+      let sc=0;for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=sim.board[r][c];if(!p)continue;const v=(PIECE_VALUES[p[1]]||0)+(PST[p[1]]?.[p[0]==="w"?r:7-r]?.[c]||0);sc+=p[0]===aiCol?v:-v;}
+      if(depth>=2)sc+=(m.capture?180:0);
+      sc+=(Math.random()-0.5)*25;
+      if(sc>bestS){bestS=sc;best=m;}
+    }
+    return best;
+  }
+
+  function resizeFx() {
+    const parent = fxCanvas?.parentElement; if (!parent) return;
+    const r = parent.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    fxCanvas.width = Math.max(1, r.width*d); fxCanvas.height = Math.max(1, r.height*d);
+    fxCtx.setTransform(d,0,0,d,0,0);
+  }
+  function spawnMoveTrail(from, to) {
+    resizeFx(); const rect = fxCanvas.getBoundingClientRect(); if (!rect.width) return;
+    const s = rect.width/8;
+    const fvr=flipped?7-from[0]:from[0], fvc=flipped?7-from[1]:from[1], tvr=flipped?7-to[0]:to[0], tvc=flipped?7-to[1]:to[1];
+    trails.push({x0:(fvc+0.5)*s,y0:(fvr+0.5)*s,x1:(tvc+0.5)*s,y1:(tvr+0.5)*s,alpha:0.52,w:Math.max(3,s*0.13)});
+    rings.push({x:(tvc+0.5)*s,y:(tvr+0.5)*s,r:s*0.24,maxR:s*0.56,alpha:0.68});
+  }
+  function animateMovePiece(pieceStr, from, to) {
+    if (!pieceStr) return;
+    const box = document.getElementById("board-box"), rect = box.getBoundingClientRect(); if (!rect.width) return;
+    const cell = rect.width/8;
+    const fvr=flipped?7-from[0]:from[0], fvc=flipped?7-from[1]:from[1], tvr=flipped?7-to[0]:to[0], tvc=flipped?7-to[1]:to[1];
     const el = document.createElement("div"); el.className = "flying-piece";
-    el.style.left = `${f.vc * 12.5}%`; el.style.top = `${f.vr * 12.5}%`;
-    el.innerHTML = pieceImgMarkup(pieceCode[0], pieceCode[1]); animLayerEl.appendChild(el);
-    requestAnimationFrame(() => { el.style.transform = `translate3d(${(t.vc - f.vc) * 100}%, ${(t.vr - f.vr) * 100}%, 0) scale(1.04)`; });
-    setTimeout(() => { el.remove(); onDone?.(); }, 225);
+    el.style.setProperty("--tx0", `${fvc*cell}px`); el.style.setProperty("--ty0", `${fvr*cell}px`);
+    el.style.setProperty("--tx1", `${tvc*cell}px`); el.style.setProperty("--ty1", `${tvr*cell}px`);
+    el.innerHTML = pieceSvg(pieceStr[0], pieceStr[1]); box.appendChild(el);
+    requestAnimationFrame(() => el.classList.add("go")); setTimeout(() => el.remove(), 190);
   }
-  function animateMoveVisual(move, moverPiece, flippedView) {
-    spawnFlyingPiece(moverPiece, move.from, move.to, flippedView);
-    if (move.castle === "K") spawnFlyingPiece(moverPiece[0] + "r", [move.from[0], 7], [move.from[0], 5], flippedView);
-    else if (move.castle === "Q") spawnFlyingPiece(moverPiece[0] + "r", [move.from[0], 0], [move.from[0], 3], flippedView);
-  }
-  function spawnCaptureEffect(r, c, color) {
-    resizeFxCanvas();
-    const rect = fxCanvas.getBoundingClientRect(), sqSize = rect.width / 8, x = (c + 0.5) * sqSize, y = (r + 0.5) * sqSize;
-    shockwaves.push({ x, y, radius: sqSize * 0.15, maxRadius: sqSize * 0.95, alpha: 0.9, color: color === "w" ? "#ffe680" : "#ff8a80" });
-    const palette = color === "w" ? ["#fff3b0","#ffd166","#f4a261","#ffffff"] : ["#ff6b6b","#ffa94d","#ffd43b","#f8f9fa"];
-    for (let i = 0; i < 24; i++) {
-      const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.35, speed = 1.6 + Math.random() * 4.2;
-      particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 0.8, size: 3 + Math.random() * 4.5, alpha: 1, decay: 0.024 + Math.random() * 0.02, color: palette[i % palette.length], rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.25 });
+  (function loopFx(){
+    const rect = fxCanvas.getBoundingClientRect(); fxCtx.clearRect(0,0,rect.width,rect.height);
+    const lm = game?.lastMove;
+    if (lm && rect.width) {
+      const s = rect.width/8, fvr=flipped?7-lm.from[0]:lm.from[0], fvc=flipped?7-lm.from[1]:lm.from[1], tvr=flipped?7-lm.to[0]:lm.to[0], tvc=flipped?7-lm.to[1]:lm.to[1];
+      const x0=(fvc+0.5)*s, y0=(fvr+0.5)*s, x1=(tvc+0.5)*s, y1=(tvr+0.5)*s, ang=Math.atan2(y1-y0,x1-x0), head=s*0.32;
+      fxCtx.save(); fxCtx.globalAlpha=0.58; fxCtx.strokeStyle="#ffa928"; fxCtx.fillStyle="#ffa928"; fxCtx.lineWidth=Math.max(4,s*0.15); fxCtx.lineCap="round";
+      fxCtx.beginPath(); fxCtx.moveTo(x0,y0); fxCtx.lineTo(x1-Math.cos(ang)*head*0.6,y1-Math.sin(ang)*head*0.6); fxCtx.stroke();
+      fxCtx.beginPath(); fxCtx.moveTo(x1,y1); fxCtx.lineTo(x1-head*Math.cos(ang-0.5),y1-head*Math.sin(ang-0.5)); fxCtx.lineTo(x1-head*Math.cos(ang+0.5),y1-head*Math.sin(ang+0.5)); fxCtx.closePath(); fxCtx.fill(); fxCtx.restore();
     }
-  }
-  function stepFxCanvas() {
-    const rect = fxCanvas.getBoundingClientRect(); fxCtx.clearRect(0, 0, rect.width, rect.height);
-    for (let i = shockwaves.length - 1; i >= 0; i--) {
-      const sw = shockwaves[i]; sw.radius += (sw.maxRadius - sw.radius) * 0.22; sw.alpha -= 0.055;
-      if (sw.alpha <= 0) { shockwaves.splice(i, 1); continue; }
-      fxCtx.save(); fxCtx.globalAlpha = Math.max(0, sw.alpha); fxCtx.strokeStyle = sw.color; fxCtx.lineWidth = 3;
-      fxCtx.beginPath(); fxCtx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2); fxCtx.stroke(); fxCtx.restore();
-    }
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.vx *= 0.98; p.rot += p.vRot; p.alpha -= p.decay;
-      if (p.alpha <= 0) { particles.splice(i, 1); continue; }
-      fxCtx.save(); fxCtx.globalAlpha = Math.max(0, p.alpha); fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot); fxCtx.fillStyle = p.color;
-      fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size); fxCtx.restore();
-    }
-    requestAnimationFrame(stepFxCanvas);
-  }
-  requestAnimationFrame(stepFxCanvas);
+    for (let i=rings.length-1;i>=0;i--) { const rg=rings[i]; fxCtx.save(); fxCtx.globalAlpha=rg.alpha; fxCtx.strokeStyle="#f6f8a6"; fxCtx.lineWidth=2.5; fxCtx.beginPath(); fxCtx.arc(rg.x,rg.y,rg.r,0,Math.PI*2); fxCtx.stroke(); fxCtx.restore(); rg.r+=(rg.maxR-rg.r)*0.22; rg.alpha-=0.055; if(rg.alpha<=0)rings.splice(i,1); }
+    for (let i=trails.length-1;i>=0;i--) { const t=trails[i]; fxCtx.save(); fxCtx.globalAlpha=t.alpha; fxCtx.strokeStyle="#f7f9a8"; fxCtx.lineWidth=t.w; fxCtx.lineCap="round"; fxCtx.beginPath(); fxCtx.moveTo(t.x0,t.y0); fxCtx.lineTo(t.x1,t.y1); fxCtx.stroke(); fxCtx.restore(); t.alpha-=0.045; if(t.alpha<=0)trails.splice(i,1); }
+    requestAnimationFrame(loopFx);
+  })();
 
   const snowCanvas = document.getElementById("snow-canvas"), snowCtx = snowCanvas.getContext("2d");
-  let snowEnabled = true, flakes = [];
-  function resizeSnow() { snowCanvas.width = window.innerWidth; snowCanvas.height = window.innerHeight; }
+  let flakes = [];
   function initSnow() {
-    resizeSnow();
-    const count = Math.min(90, Math.floor((window.innerWidth * window.innerHeight) / 16000));
-    flakes = Array.from({ length: Math.max(28, count) }, () => ({ x: Math.random() * snowCanvas.width, y: Math.random() * snowCanvas.height, r: 1.5 + Math.random() * 3.2, vy: 0.7 + Math.random() * 1.6, vx: -0.4 + Math.random() * 0.8, drift: Math.random() * Math.PI * 2, alpha: 0.35 + Math.random() * 0.55 }));
+    snowCanvas.width=window.innerWidth; snowCanvas.height=window.innerHeight;
+    const count = document.body.classList.contains("low-fx") ? 18 : 42;
+    flakes=Array.from({length:count},()=>({x:Math.random()*snowCanvas.width,y:Math.random()*snowCanvas.height,r:1.5+Math.random()*2.5,vy:0.7+Math.random()*1.2,vx:-0.3+Math.random()*0.6,a:0.3+Math.random()*0.4}));
   }
-  function stepSnow() {
-    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-    if (snowEnabled) {
-      for (const f of flakes) {
-        f.drift += 0.015; f.x += f.vx + Math.sin(f.drift) * 0.45; f.y += f.vy;
-        if (f.y > snowCanvas.height + 10) f.y = -10;
-        if (f.x < -10) f.x = snowCanvas.width + 10;
-        if (f.x > snowCanvas.width + 10) f.x = -10;
-        snowCtx.beginPath(); snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); snowCtx.fillStyle = `rgba(245, 248, 255, ${f.alpha})`; snowCtx.fill();
+  initSnow(); window.addEventListener("resize", ()=>{initSnow();resizeFx();});
+  (function loopSnow(){ snowCtx.clearRect(0,0,snowCanvas.width,snowCanvas.height); if(snowEnabled)for(const f of flakes){f.x+=f.vx;f.y+=f.vy;if(f.y>snowCanvas.height)f.y=-5;snowCtx.beginPath();snowCtx.arc(f.x,f.y,f.r,0,Math.PI*2);snowCtx.fillStyle=`rgba(255,255,255,${f.a})`;snowCtx.fill();} requestAnimationFrame(loopSnow); })();
+
+  function switchView(v) {
+    if (!v) return;
+    document.querySelectorAll(".view-section").forEach(s=>s.classList.toggle("active",s.id==="view-"+v));
+    document.querySelectorAll(".rail-btn[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===v));
+    document.querySelectorAll(".mobile-nav button[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===v));
+    resizeFx();
+  }
+  document.addEventListener("click", e => { const nav = e.target.closest("[data-view]"); if (nav) switchView(nav.dataset.view); });
+
+  document.querySelectorAll(".time-pill").forEach(pill => pill.addEventListener("click", () => {
+    selectedMinutes = Number(pill.dataset.min) || 0;
+    document.querySelectorAll(".time-pill").forEach(p=>p.classList.toggle("active",p===pill));
+  }));
+
+  function startClock() {
+    clearInterval(clockTimer);
+    game.lastTickAt = Date.now();
+    clockTimer = setInterval(() => {
+      if (!mode || game.status !== "playing") return;
+      const cur = game.clocks?.[game.turn];
+      if (cur === null || cur === undefined) return;
+      const now = Date.now();
+      const elapsed = Math.max(1, Math.round((now - (game.lastTickAt || now)) / 1000));
+      game.lastTickAt = now;
+      game.clocks[game.turn] = Math.max(0, cur - elapsed);
+      if (game.clocks[game.turn] <= 0) {
+        const w = game.turn === "w" ? "b" : "w";
+        game.status = "timeout"; game.winner = w;
+        game.statusText = `Hết giờ! ${w === "w" ? "Trắng" : "Đen"} thắng!`;
+        applyMatchElo(w, 800);
+        syncRoomGame(game);
       }
+      renderClocksOnly();
+    }, 1000);
+  }
+
+  function enterMatchBoard(m) {
+    mode = m; eloSettled = false;
+    document.getElementById("elo-delta-text").textContent = "";
+    document.getElementById("play-grid").classList.remove("lobby-center");
+    document.getElementById("board-wrap").classList.add("visible");
+    document.getElementById("lobby-setup").style.display = "none";
+    document.getElementById("game-controls").style.display = "flex";
+    document.getElementById("status-panel").style.display = "block";
+    document.getElementById("moves-panel").style.display = "block";
+    document.getElementById("play-panel-title").textContent = m === "online" ? "Bàn cờ Online" : (m === "ai" ? "Bàn cờ với Máy" : "Bàn cờ 2 Người");
+    document.getElementById("play-panel-sub").textContent = selectedMinutes > 0 ? `Thời gian: ${selectedMinutes} phút/bên` : "Thời gian: Vô hạn";
+    startClock(); resizeFx();
+  }
+
+  function exitBoardToLobby() {
+    clearTimeout(aiTimer); clearInterval(clockTimer); clearDragVisual(); dragState = null; detachRoom();
+    mode = null; pendingPromo = null;
+    document.getElementById("draw-offer-box").style.display = "none";
+    document.getElementById("play-grid").classList.add("lobby-center");
+    document.getElementById("board-wrap").classList.remove("visible");
+    document.getElementById("lobby-setup").style.display = "block";
+    document.getElementById("game-controls").style.display = "none";
+    document.getElementById("status-panel").style.display = "none";
+    document.getElementById("moves-panel").style.display = "none";
+    document.getElementById("play-panel-title").textContent = "Tạo bàn cờ — HP.com";
+    document.getElementById("play-panel-sub").textContent = "Chọn thời gian suy nghĩ và chế độ để bắt đầu ván đấu.";
+    document.querySelectorAll(".mode-card").forEach(c=>c.classList.remove("active"));
+    document.getElementById("sub-online").style.display="none";
+    document.getElementById("sub-ai").style.display="none";
+    document.getElementById("sub-local").style.display="none";
+  }
+
+  document.querySelectorAll(".mode-card").forEach(card => card.addEventListener("click", () => {
+    const m = card.dataset.mode;
+    document.querySelectorAll(".mode-card").forEach(c=>c.classList.toggle("active",c===card));
+    document.getElementById("sub-online").style.display = m === "online" ? "block" : "none";
+    document.getElementById("sub-ai").style.display = m === "ai" ? "block" : "none";
+    document.getElementById("sub-local").style.display = m === "local" ? "block" : "none";
+  }));
+
+  document.getElementById("btn-start-ai").onclick = () => {
+    detachRoom(); game = initGame(selectedMinutes); sel = null; legals = [];
+    flipped = document.getElementById("ai-side").value === "b";
+    enterMatchBoard("ai"); renderAll(); schedAi();
+  };
+  document.getElementById("btn-start-local").onclick = () => {
+    detachRoom(); game = initGame(selectedMinutes); sel = null; legals = []; flipped = false;
+    enterMatchBoard("local"); renderAll();
+  };
+
+  function detachRoom(){
+    clearInterval(localPollTimer); localPollTimer = null;
+    if(roomRef&&roomL)roomRef.child("game").off("value",roomL);
+    if(roomRef&&chatL)roomRef.child("chat").off("child_added",chatL);
+    if(roomRef&&drawL)roomRef.child("drawOffer").off("value",drawL);
+    roomRef=null;roomCode=null;myColor=null;window._roomPlayers=null;seenChatIds.clear();
+    document.getElementById("board-code-chip").classList.remove("visible");
+    document.getElementById("chat-input").disabled=true; document.getElementById("chat-send").disabled=true;
+  }
+  function myName(){return currentUser?`${currentUser.displayName} (#${currentUser.id})`:(document.getElementById("guest-name-input").value.trim()||"Khách");}
+  function myPlayerPayload(){
+    const adm = isAdminUser(currentUser);
+    return { uid: actorUid(), name: myName(), username: currentUser?.username || "", elo: adm ? "∞" : (currentUser?.elo ?? guestElo), isAdmin: adm };
+  }
+  function serGame(g){return{board:g.board.map(r=>r.map(x=>x||"")),turn:g.turn,castling:g.castling,enPassant:g.enPassant,lastMove:g.lastMove,captured:g.captured,movesSan:g.movesSan,status:g.status,winner:g.winner,statusText:g.statusText,timeLimitMin:g.timeLimitMin,clocks:g.clocks,lastTickAt:g.lastTickAt||Date.now()};}
+  function deserGame(raw){if(!raw?.board)return initGame(selectedMinutes);return{board:raw.board.map(r=>Array.from({length:8},(_,c)=>r[c]||null)),turn:raw.turn||"w",castling:raw.castling||{wK:true,wQ:true,bK:true,bQ:true},enPassant:raw.enPassant||null,lastMove:raw.lastMove||null,captured:{w:raw.captured?.w||[],b:raw.captured?.b||[]},movesSan:raw.movesSan||[],status:raw.status||"playing",winner:raw.winner||null,statusText:raw.statusText||"Lượt của Trắng",undoStack:[],timeLimitMin:raw.timeLimitMin??selectedMinutes,clocks:raw.clocks||{w:null,b:null},lastTickAt:raw.lastTickAt||Date.now()};}
+
+  function applyRemoteRoomSnapshot(roomData) {
+    if (!roomData) return;
+    window._roomPlayers = roomData.players || {};
+    updateBoardPlayersMeta();
+    const d = roomData.drawOffer;
+    const show = Boolean(d && d.from && d.from !== myColor && game.status === "playing");
+    document.getElementById("draw-offer-box").style.display = show ? "block" : "none";
+    if (roomData.game) {
+      const next = deserGame(roomData.game), prevMove = game.lastMove;
+      if (next.lastMove && (!prevMove || prevMove.from[0]!==next.lastMove.from[0] || prevMove.from[1]!==next.lastMove.from[1] || prevMove.to[0]!==next.lastMove.to[0] || prevMove.to[1]!==next.lastMove.to[1])) {
+        spawnMoveTrail(next.lastMove.from, next.lastMove.to);
+        animateMovePiece(next.board[next.lastMove.to[0]]?.[next.lastMove.to[1]], next.lastMove.from, next.lastMove.to);
+      }
+      game = next; sel = null; legals = []; renderAll();
+      if (game.status !== "playing" && game.winner) applyMatchElo(game.winner, 800);
     }
-    requestAnimationFrame(stepSnow);
   }
-  window.addEventListener("resize", () => { resizeSnow(); resizeFxCanvas(); });
-  initSnow(); stepSnow();
 
-  function createInitialGameState() {
-    return {
-      board: [["br","bn","bb","bq","bk","bb","bn","br"],["bp","bp","bp","bp","bp","bp","bp","bp"],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],["wp","wp","wp","wp","wp","wp","wp","wp"],["wr","wn","wb","wq","wk","wb","wn","wr"]],
-      turn: "w", castling: { wK: true, wQ: true, bK: true, bQ: true }, enPassant: null, lastMove: null,
-      captured: { w: [], b: [] }, movesSan: [], status: "playing", winner: null, statusText: "Lượt của Trắng", undoStack: []
-    };
+  function appendChatLine(m, id = "") {
+    if (!m) return;
+    const msgId = id || m.id || `${m.at||0}_${m.sender||""}_${m.text||""}`;
+    if (seenChatIds.has(msgId)) return;
+    seenChatIds.add(msgId);
+    const box = document.getElementById("chat-box");
+    const d = document.createElement("div");
+    const adm = isAdmPlayer(m);
+    d.innerHTML = `<b style="color:#ffb3a8">${renderNameHtml(m.sender, adm)}:</b> ${esc(m.text)}`;
+    box.appendChild(d);
+    box.scrollTop = box.scrollHeight;
   }
-  function cloneBoard(b) { return b.map(row => row.slice()); }
-  function cloneStateForUndo(gs) {
-    return { board: cloneBoard(gs.board), turn: gs.turn, castling: { ...gs.castling }, enPassant: gs.enPassant ? [...gs.enPassant] : null, lastMove: gs.lastMove ? { from: [...gs.lastMove.from], to: [...gs.lastMove.to] } : null, captured: { w: [...gs.captured.w], b: [...gs.captured.b] }, movesSan: [...gs.movesSan], status: gs.status, winner: gs.winner, statusText: gs.statusText };
-  }
-  function inBounds(r, c) { return r >= 0 && r < 8 && c >= 0 && c < 8; }
-  function findKing(board, color) {
-    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const p = board[r][c]; if (p && p[0] === color && p[1] === "k") return [r, c]; }
-    return null;
-  }
-  function isSquareAttacked(board, targetR, targetC, byColor) {
-    const pawnDir = byColor === "w" ? -1 : 1, pr = targetR - pawnDir;
-    for (const dc of [-1, 1]) { const pc = targetC + dc; if (inBounds(pr, pc) && board[pr][pc] === byColor + "p") return true; }
-    for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) { const nr = targetR + dr, nc = targetC + dc; if (inBounds(nr, nc) && board[nr][nc] === byColor + "n") return true; }
-    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { if (!dr && !dc) continue; const kr = targetR + dr, kc = targetC + dc; if (inBounds(kr, kc) && board[kr][kc] === byColor + "k") return true; }
-    for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) { let nr = targetR + dr, nc = targetC + dc; while (inBounds(nr, nc)) { const p = board[nr][nc]; if (p) { if (p[0] === byColor && (p[1] === "r" || p[1] === "q")) return true; break; } nr += dr; nc += dc; } }
-    for (const [dr, dc] of [[-1,-1],[-1,1],[1,-1],[1,1]]) { let nr = targetR + dr, nc = targetC + dc; while (inBounds(nr, nc)) { const p = board[nr][nc]; if (p) { if (p[0] === byColor && (p[1] === "b" || p[1] === "q")) return true; break; } nr += dr; nc += dc; } }
-    return false;
-  }
-  function isKingInCheck(board, color) { const kPos = findKing(board, color); return kPos ? isSquareAttacked(board, kPos[0], kPos[1], color === "w" ? "b" : "w") : false; }
 
-  function generatePseudoMoves(gs, r, c) {
-    const piece = gs.board[r][c]; if (!piece) return [];
-    const color = piece[0], type = piece[1], enemy = color === "w" ? "b" : "w", moves = [];
-    if (type === "p") {
-      const dir = color === "w" ? -1 : 1, startRow = color === "w" ? 6 : 1, promoRow = color === "w" ? 0 : 7;
-      const addPawnMove = (tr, tc, opts = {}) => {
-        if (tr === promoRow) for (const promo of ["q","r","b","n"]) moves.push({ from: [r,c], to: [tr,tc], promotion: promo, ...opts });
-        else moves.push({ from: [r,c], to: [tr,tc], ...opts });
-      };
-      if (inBounds(r + dir, c) && !gs.board[r + dir][c]) { addPawnMove(r + dir, c); if (r === startRow && !gs.board[r + dir * 2][c]) addPawnMove(r + dir * 2, c, { doublePawn: true }); }
-      for (const dc of [-1, 1]) {
-        const tr = r + dir, tc = c + dc; if (!inBounds(tr, tc)) continue;
-        const target = gs.board[tr][tc];
-        if (target && target[0] === enemy) addPawnMove(tr, tc, { capture: target });
-        else if (gs.enPassant && gs.enPassant[0] === tr && gs.enPassant[1] === tc) {
-          const capPawn = gs.board[r][tc];
-          if (capPawn && capPawn[0] === enemy && capPawn[1] === "p") addPawnMove(tr, tc, { capture: capPawn, enPassantCapture: [r, tc] });
+  function syncRoomGame(g) {
+    if (mode !== "online" || !roomCode) return;
+    if (useLocalRoomFallback || !roomRef) {
+      const rooms = loadLocalRooms();
+      if (!rooms[roomCode]) rooms[roomCode] = { code: roomCode, players: { w: myPlayerPayload(), b: null }, chat: [] };
+      rooms[roomCode].game = serGame(g);
+      delete rooms[roomCode].drawOffer;
+      saveLocalRooms(rooms);
+      roomChannel?.postMessage({ type: "room_update", code: roomCode, room: rooms[roomCode] });
+      return;
+    }
+    roomRef.child("drawOffer").remove().catch(()=>{});
+    roomRef.child("game").set(serGame(g)).catch(()=>{});
+  }
+
+  function syncRoomDrawOffer(offerOrNull) {
+    if (mode !== "online" || !roomCode) return;
+    if (useLocalRoomFallback || !roomRef) {
+      const rooms = loadLocalRooms();
+      if (!rooms[roomCode]) return;
+      if (offerOrNull) rooms[roomCode].drawOffer = offerOrNull;
+      else delete rooms[roomCode].drawOffer;
+      saveLocalRooms(rooms);
+      roomChannel?.postMessage({ type: "room_update", code: roomCode, room: rooms[roomCode] });
+      return;
+    }
+    if (offerOrNull) roomRef.child("drawOffer").set(offerOrNull).catch(()=>{});
+    else roomRef.child("drawOffer").remove().catch(()=>{});
+  }
+
+  function attachRoom(code, col, localFallback = false){
+    detachRoom(); roomCode = code; myColor = col; useLocalRoomFallback = localFallback; flipped = col === "b";
+    game = initGame(selectedMinutes); sel = null; legals = [];
+    document.getElementById("board-code-val").textContent = code;
+    document.getElementById("board-code-chip").classList.add("visible");
+    setRoomInfo(`Mã phòng: <b style="font-family:JetBrains Mono;color:#ffb3a8;font-size:16px">${code}</b> (Bạn: <b>${col==="w"?"Trắng":"Đen"}</b>)${localFallback ? ' • <span style="color:var(--warn)">Chế độ 2 tab/máy cục bộ</span>' : ""}`);
+    document.getElementById("chat-box").innerHTML = "";
+    document.getElementById("chat-input").disabled = false;
+    document.getElementById("chat-send").disabled = false;
+    enterMatchBoard("online");
+
+    if (localFallback || !db) {
+      const rooms = loadLocalRooms();
+      const cur = rooms[code];
+      if (cur) {
+        applyRemoteRoomSnapshot(cur);
+        (cur.chat || []).slice(-40).forEach(m => appendChatLine(m, m.id));
+      }
+      if (roomChannel) {
+        roomChannel.onmessage = (ev) => {
+          const msg = ev.data;
+          if (!msg || msg.code !== roomCode) return;
+          if (msg.type === "room_update") applyRemoteRoomSnapshot(msg.room);
+          if (msg.type === "chat") appendChatLine(msg.chat, msg.chat?.id);
+        };
+      }
+      localPollTimer = setInterval(() => {
+        const latest = loadLocalRooms()[roomCode];
+        if (latest) {
+          applyRemoteRoomSnapshot(latest);
+          (latest.chat || []).slice(-40).forEach(m => appendChatLine(m, m.id));
+        }
+      }, 900);
+      return;
+    }
+
+    roomRef = db.ref(`hp_rooms/${code}`);
+    roomRef.child("players").on("value", s => { window._roomPlayers = s.val() || {}; updateBoardPlayersMeta(); });
+    roomL = roomRef.child("game").on("value", s => {
+      if (!s.exists()) return;
+      const next = deserGame(s.val()), prevMove = game.lastMove;
+      if (next.lastMove && (!prevMove || prevMove.from[0]!==next.lastMove.from[0] || prevMove.from[1]!==next.lastMove.from[1] || prevMove.to[0]!==next.lastMove.to[0] || prevMove.to[1]!==next.lastMove.to[1])) {
+        spawnMoveTrail(next.lastMove.from, next.lastMove.to);
+        animateMovePiece(next.board[next.lastMove.to[0]]?.[next.lastMove.to[1]], next.lastMove.from, next.lastMove.to);
+      }
+      game = next; sel = null; legals = []; renderAll();
+      if (game.status !== "playing" && game.winner) applyMatchElo(game.winner, 800);
+    });
+    drawL = roomRef.child("drawOffer").on("value", s => {
+      const d = s.val();
+      const show = Boolean(d && d.from && d.from !== myColor && game.status === "playing");
+      document.getElementById("draw-offer-box").style.display = show ? "block" : "none";
+    });
+    chatL = roomRef.child("chat").limitToLast(40).on("child_added", s => appendChatLine(s.val(), s.key));
+  }
+
+  const btnCreateRoom = document.getElementById("btn-create-room");
+  btnCreateRoom.onclick = async () => {
+    btnCreateRoom.disabled = true;
+    setRoomInfo("Đang tạo phòng 6 số...");
+    const code = gen6();
+    const initialGame = serGame(initGame(selectedMinutes));
+    const payload = { code, createdAt: Date.now(), players: { w: myPlayerPayload(), b: null }, game: initialGame, chat: [] };
+    try {
+      if (!onlineReady || !db) throw new Error("Firebase chưa sẵn sàng");
+      await ensureFirebaseAuth();
+      await db.ref(`hp_rooms/${code}`).set({ code, createdAt: Date.now(), players: { w: myPlayerPayload(), b: null }, game: initialGame });
+      attachRoom(code, "w", false);
+    } catch (err) {
+      const rooms = loadLocalRooms();
+      rooms[code] = payload;
+      saveLocalRooms(rooms);
+      roomChannel?.postMessage({ type: "room_update", code, room: payload });
+      attachRoom(code, "w", true);
+      setRoomInfo(`Mã phòng: <b style="font-family:JetBrains Mono;color:#ffb3a8;font-size:16px">${code}</b> (Trắng) • <span style="color:var(--warn)">Phòng cục bộ (kiểm tra Firebase Rules để chơi 2 máy).</span>`);
+    } finally {
+      btnCreateRoom.disabled = false;
+    }
+  };
+
+  const btnJoinRoom = document.getElementById("btn-join-room");
+  btnJoinRoom.onclick = async () => {
+    const code = document.getElementById("join-code-input").value.replace(/\D/g,"").slice(0,6);
+    if (code.length !== 6) return setRoomInfo('<span style="color:var(--danger)">Vui lòng nhập đủ 6 số.</span>');
+    btnJoinRoom.disabled = true;
+    setRoomInfo("Đang kiểm tra phòng...");
+    try {
+      if (!onlineReady || !db) throw new Error("NO_DB");
+      await ensureFirebaseAuth();
+      const ref = db.ref(`hp_rooms/${code}`), snap = await ref.get();
+      if (!snap.exists()) return setRoomInfo('<span style="color:var(--danger)">Không tìm thấy phòng 6 số này.</span>');
+      const p = snap.val().players || {};
+      let col = p.w?.uid === actorUid() ? "w" : (p.b?.uid === actorUid() ? "b" : (!p.b ? "b" : (!p.w ? "w" : null)));
+      if (!col) return setRoomInfo('<span style="color:var(--danger)">Phòng đã đủ 2 người.</span>');
+      await ref.child(`players/${col}`).set(myPlayerPayload());
+      attachRoom(code, col, false);
+    } catch (err) {
+      const rooms = loadLocalRooms();
+      const cur = rooms[code];
+      if (!cur) {
+        setRoomInfo(`<span style="color:var(--danger)">Không vào được phòng (${esc(err.code || err.message || "lỗi")}).</span>`);
+      } else {
+        const p = cur.players || {};
+        let col = p.w?.uid === actorUid() ? "w" : (p.b?.uid === actorUid() ? "b" : (!p.b ? "b" : (!p.w ? "w" : null)));
+        if (!col) return setRoomInfo('<span style="color:var(--danger)">Phòng đã đủ 2 người.</span>');
+        cur.players[col] = myPlayerPayload();
+        saveLocalRooms(rooms);
+        roomChannel?.postMessage({ type: "room_update", code, room: cur });
+        attachRoom(code, col, true);
+      }
+    } finally {
+      btnJoinRoom.disabled = false;
+    }
+  };
+
+  document.getElementById("chat-form").onsubmit = async e => {
+    e.preventDefault();
+    if (!roomCode || !myColor) return;
+    const t = document.getElementById("chat-input").value.trim();
+    if (!t) return;
+    document.getElementById("chat-input").value = "";
+    const msgId = `m_${Date.now()}_${Math.random().toString(36).slice(2,7)}`;
+    const msg = { id: msgId, sender: myName(), username: currentUser?.username || "", isAdmin: isAdminUser(currentUser), text: t, at: Date.now() };
+    if (useLocalRoomFallback || !roomRef) {
+      const rooms = loadLocalRooms();
+      if (!rooms[roomCode]) rooms[roomCode] = { code: roomCode, players: {}, chat: [] };
+      rooms[roomCode].chat = [...(rooms[roomCode].chat || []), msg].slice(-40);
+      saveLocalRooms(rooms);
+      roomChannel?.postMessage({ type: "chat", code: roomCode, chat: msg });
+      appendChatLine(msg, msgId);
+      return;
+    }
+    await roomRef.child("chat").push(msg).catch(()=>{});
+  };
+
+  function canCtrl(col){if(game.status!=="playing")return false;if(mode==="local")return game.turn===col;if(mode==="ai"){const h=document.getElementById("ai-side").value;return game.turn===h&&col===h;}if(mode==="online")return Boolean(roomCode&&myColor&&game.turn===myColor&&col===myColor);return false;}
+
+  function commit(m, skipSlide=false){
+    const movingPiece=game.board[m.from[0]]?.[m.from[1]], capBefore=game.captured.w.length+game.captured.b.length;
+    execMove(game,m,mode!=="online");
+    const isCap=(game.captured.w.length+game.captured.b.length)>capBefore;
+    sel=null;legals=[]; spawnMoveTrail(m.from,m.to);
+    if(!skipSlide) animateMovePiece(movingPiece,m.from,m.to);
+    beep(isCap?210:310, 0.08, isCap?"sawtooth":"triangle", 0.11);
+    renderAll();
+    if(game.status!=="playing"&&game.winner){
+      const depth=Number(document.getElementById("ai-depth").value)||2;
+      const aiElo = depth===1?400:(depth===3?1300:800);
+      applyMatchElo(game.winner, mode==="ai"?aiElo:800);
+    }
+    syncRoomGame(game);
+    schedAi();
+  }
+
+  function sqFromPoint(clientX, clientY) {
+    const rect = document.getElementById("board").getBoundingClientRect();
+    if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return null;
+    const vc = Math.min(7, Math.max(0, Math.floor(((clientX - rect.left) / rect.width) * 8)));
+    const vr = Math.min(7, Math.max(0, Math.floor(((clientY - rect.top) / rect.height) * 8)));
+    return [flipped ? 7 - vr : vr, flipped ? 7 - vc : vc];
+  }
+  function clearDragVisual() { if (dragGhost) { dragGhost.remove(); dragGhost = null; } document.querySelectorAll(".sq.drag-hover").forEach(el => el.classList.remove("drag-hover")); hoverSq = null; }
+  function updateDragHover(clientX, clientY) {
+    if (dragGhost) { dragGhost.style.left = `${clientX}px`; dragGhost.style.top = `${clientY}px`; }
+    const target = sqFromPoint(clientX, clientY), key = target ? `${target[0]},${target[1]}` : null;
+    if (key === hoverSq) return;
+    document.querySelectorAll(".sq.drag-hover").forEach(el => el.classList.remove("drag-hover"));
+    hoverSq = key;
+    if (target) { const sqEl = document.querySelector(`.sq[data-r="${target[0]}"][data-c="${target[1]}"]`); if (sqEl) sqEl.classList.add("drag-hover"); }
+  }
+  window.addEventListener("pointermove", e => { if (!dragState) return; if (Math.hypot(e.clientX - dragState.sx, e.clientY - dragState.sy) > 6) dragState.moved = true; updateDragHover(e.clientX, e.clientY); });
+  window.addEventListener("pointerup", e => {
+    if (!dragState) return; const st = dragState; dragState = null; clearDragVisual();
+    const target = sqFromPoint(e.clientX, e.clientY);
+    if (st.moved && target) { const hit = st.legals.find(m => m.to[0] === target[0] && m.to[1] === target[1]); if (hit) { sel = null; legals = []; if (hit.promotion) return openPromo(hit); return commit(hit, true); } }
+    sel = st.from; legals = st.legals; renderBoard();
+  });
+
+  function onSqClick(r,c){
+    if(pendingPromo)return;
+    if(sel){const hit=legals.find(m=>m.to[0]===r&&m.to[1]===c);if(hit){if(hit.promotion)return openPromo(hit);return commit(hit);}}
+    const p=game.board[r][c]; if(p&&canCtrl(p[0])){sel=[r,c];legals=legalSq(game,r,c);}else{sel=null;legals=[];}
+    renderBoard();
+  }
+  function openPromo(m){
+    pendingPromo=m; const col=game.board[m.from[0]][m.from[1]][0]; const box=document.getElementById("promo-choices"); box.innerHTML="";
+    for(const t of["q","r","b","n"]){const b=document.createElement("button");b.type="button";b.className="promo-btn";b.innerHTML=pieceSvg(col,t);b.onclick=()=>{const fm={...pendingPromo,promotion:t};pendingPromo=null;document.getElementById("promo-modal").classList.remove("open");commit(fm);};box.appendChild(b);}
+    document.getElementById("promo-modal").classList.add("open");
+  }
+  function schedAi(){
+    clearTimeout(aiTimer); if(mode!=="ai"||game.status!=="playing")return;
+    const h=document.getElementById("ai-side").value, ai=h==="w"?"b":"w"; if(game.turn!==ai)return;
+    aiTimer=setTimeout(()=>{const m=pickAi(game,ai,Number(document.getElementById("ai-depth").value)||2);if(m)commit(m);},240);
+  }
+
+  function renderBoard(){
+    const el=document.getElementById("board"); el.innerHTML="";
+    const kp=game.status==="playing"&&inCheck(game.board,game.turn)?findKing(game.board,game.turn):null;
+    for(let vr=0;vr<8;vr++)for(let vc=0;vc<8;vc++){
+      const r=flipped?7-vr:vr, c=flipped?7-vc:vc, sq=document.createElement("div");
+      sq.className=`sq ${(r+c)%2===0?"light":"dark"}`; sq.dataset.r=r; sq.dataset.c=c;
+      if(game.lastMove&&((game.lastMove.from[0]===r&&game.lastMove.from[1]===c)||(game.lastMove.to[0]===r&&game.lastMove.to[1]===c)))sq.classList.add("last");
+      if(sel&&sel[0]===r&&sel[1]===c)sq.classList.add("sel");
+      if(kp&&kp[0]===r&&kp[1]===c)sq.classList.add("chk");
+      if(vc===0)sq.innerHTML+=`<span class="sq-r">${8-r}</span>`;
+      if(vr===7)sq.innerHTML+=`<span class="sq-f">${FILES[c]}</span>`;
+      const hit=legals.find(m=>m.to[0]===r&&m.to[1]===c);
+      if(hit)sq.innerHTML+=`<span class="${hit.capture?"ring-cap":"dot-move"}"></span>`;
+      const p=game.board[r][c];
+      if(p){
+        sq.innerHTML+=pieceSvg(p[0],p[1]);
+        if(canCtrl(p[0])){
+          sq.onpointerdown = e => {
+            if(pendingPromo||(e.button!==undefined&&e.button!==0))return;
+            const l=legalSq(game,r,c); sel=[r,c]; legals=l;
+            dragState={from:[r,c],legals:l,sx:e.clientX,sy:e.clientY,moved:false};
+            clearDragVisual(); dragGhost=document.createElement("div"); dragGhost.className="drag-ghost";
+            dragGhost.innerHTML=pieceSvg(p[0],p[1]); document.body.appendChild(dragGhost);
+            updateDragHover(e.clientX,e.clientY); renderBoard();
+          };
         }
       }
-    } else if (type === "n") {
-      for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
-        const tr = r + dr, tc = c + dc; if (!inBounds(tr, tc)) continue;
-        const t = gs.board[tr][tc]; if (!t) moves.push({ from: [r,c], to: [tr,tc] }); else if (t[0] === enemy) moves.push({ from: [r,c], to: [tr,tc], capture: t });
-      }
-    } else if (type === "b" || type === "r" || type === "q") {
-      const dirs = [];
-      if (type === "b" || type === "q") dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
-      if (type === "r" || type === "q") dirs.push([-1,0],[1,0],[0,-1],[0,1]);
-      for (const [dr, dc] of dirs) {
-        let tr = r + dr, tc = c + dc;
-        while (inBounds(tr, tc)) { const t = gs.board[tr][tc]; if (!t) moves.push({ from: [r,c], to: [tr,tc] }); else { if (t[0] === enemy) moves.push({ from: [r,c], to: [tr,tc], capture: t }); break; } tr += dr; tc += dc; }
-      }
-    } else if (type === "k") {
-      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-        if (!dr && !dc) continue; const tr = r + dr, tc = c + dc; if (!inBounds(tr, tc)) continue;
-        const t = gs.board[tr][tc]; if (!t) moves.push({ from: [r,c], to: [tr,tc] }); else if (t[0] === enemy) moves.push({ from: [r,c], to: [tr,tc], capture: t });
-      }
-      const homeRow = color === "w" ? 7 : 0;
-      if (r === homeRow && c === 4 && !isSquareAttacked(gs.board, homeRow, 4, enemy)) {
-        if ((color === "w" ? gs.castling.wK : gs.castling.bK) && !gs.board[homeRow][5] && !gs.board[homeRow][6] && gs.board[homeRow][7] === color + "r" && !isSquareAttacked(gs.board, homeRow, 5, enemy) && !isSquareAttacked(gs.board, homeRow, 6, enemy)) moves.push({ from: [homeRow,4], to: [homeRow,6], castle: "K" });
-        if ((color === "w" ? gs.castling.wQ : gs.castling.bQ) && !gs.board[homeRow][3] && !gs.board[homeRow][2] && !gs.board[homeRow][1] && gs.board[homeRow][0] === color + "r" && !isSquareAttacked(gs.board, homeRow, 3, enemy) && !isSquareAttacked(gs.board, homeRow, 2, enemy)) moves.push({ from: [homeRow,4], to: [homeRow,2], castle: "Q" });
-      }
+      sq.onclick=()=>onSqClick(r,c); el.appendChild(sq);
     }
-    return moves;
+    if(dragState){const orig=document.querySelector(`.sq[data-r="${dragState.from[0]}"][data-c="${dragState.from[1]}"] .piece-svg`);if(orig)orig.classList.add("piece-dragging");}
+    resizeFx();
   }
 
-  function applyMoveToBoardCopy(gs, move) {
-    const nextBoard = cloneBoard(gs.board), [fr, fc] = move.from, [tr, tc] = move.to, piece = nextBoard[fr][fc];
-    nextBoard[fr][fc] = null;
-    if (move.enPassantCapture) nextBoard[move.enPassantCapture[0]][move.enPassantCapture[1]] = null;
-    nextBoard[tr][tc] = move.promotion ? (piece[0] + move.promotion) : piece;
-    if (move.castle === "K") { nextBoard[tr][5] = nextBoard[tr][7]; nextBoard[tr][7] = null; }
-    else if (move.castle === "Q") { nextBoard[tr][3] = nextBoard[tr][0]; nextBoard[tr][0] = null; }
-    return nextBoard;
+  function renderClocksOnly(){
+    const topC=flipped?"w":"b", botC=flipped?"b":"w";
+    document.getElementById("top-clock").textContent=fmtClock(game.clocks?.[topC]);
+    document.getElementById("bot-clock").textContent=fmtClock(game.clocks?.[botC]);
+    document.getElementById("top-clock").classList.toggle("active",game.turn===topC&&game.status==="playing");
+    document.getElementById("bot-clock").classList.toggle("active",game.turn===botC&&game.status==="playing");
+    document.getElementById("status-text").textContent=game.statusText;
   }
 
-  function getLegalMovesForSquare(gs, r, c) {
-    const piece = gs.board[r][c]; if (!piece || piece[0] !== gs.turn || gs.status !== "playing") return [];
-    return generatePseudoMoves(gs, r, c).filter(m => !isKingInCheck(applyMoveToBoardCopy(gs, m), gs.turn));
-  }
-  function getAllLegalMoves(gs, color = gs.turn) {
-    if (gs.status !== "playing") return [];
-    const all = [];
-    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-      const p = gs.board[r][c];
-      if (p && p[0] === color) for (const m of generatePseudoMoves(gs, r, c)) if (!isKingInCheck(applyMoveToBoardCopy(gs, m), color)) all.push(m);
-    }
-    return all;
-  }
-  function formatCoord(r, c) { return `${FILES[c]}${8 - r}`; }
-
-  function buildMoveNotation(gsBefore, move, nextBoard, nextTurn) {
-    const [fr, fc] = move.from, [tr, tc] = move.to, piece = gsBefore.board[fr][fc], type = piece[1], toName = formatCoord(tr, tc), isCap = Boolean(move.capture);
-    let san = "";
-    if (move.castle === "K") san = "O-O";
-    else if (move.castle === "Q") san = "O-O-O";
-    else if (type === "p") { san = isCap ? `${FILES[fc]}x${toName}` : toName; if (move.promotion) san += `=${move.promotion.toUpperCase()}`; }
-    else {
-      const peers = [];
-      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-        if ((r === fr && c === fc) || gsBefore.board[r][c] !== piece) continue;
-        if (generatePseudoMoves(gsBefore, r, c).some(x => x.to[0] === tr && x.to[1] === tc && !isKingInCheck(applyMoveToBoardCopy(gsBefore, x), gsBefore.turn))) peers.push([r, c]);
-      }
-      let disambig = "";
-      if (peers.length > 0) {
-        if (!peers.some(([, pc]) => pc === fc)) disambig = FILES[fc];
-        else if (!peers.some(([pr]) => pr === fr)) disambig = String(8 - fr);
-        else disambig = formatCoord(fr, fc);
-      }
-      san = `${type.toUpperCase()}${disambig}${isCap ? "x" : ""}${toName}`;
-    }
-    const inCheckNext = isKingInCheck(nextBoard, nextTurn);
-    const hasReply = getAllLegalMoves({ ...gsBefore, board: nextBoard, turn: nextTurn, status: "playing" }, nextTurn).length > 0;
-    if (inCheckNext && !hasReply) san += "#";
-    else if (inCheckNext) san += "+";
-    return san;
-  }
-
-  function executeMove(gs, move, recordUndo = true) {
-    const prevSnapshot = recordUndo ? cloneStateForUndo(gs) : null;
-    const [fr, fc] = move.from, [tr, tc] = move.to, mover = gs.board[fr][fc], moverColor = mover[0];
-    const nextBoard = applyMoveToBoardCopy(gs, move);
-    const nextCastling = { ...gs.castling };
-    if (mover === "wk") { nextCastling.wK = false; nextCastling.wQ = false; }
-    if (mover === "bk") { nextCastling.bK = false; nextCastling.bQ = false; }
-    if (fr === 7 && fc === 7 || tr === 7 && tc === 7) nextCastling.wK = false;
-    if (fr === 7 && fc === 0 || tr === 7 && tc === 0) nextCastling.wQ = false;
-    if (fr === 0 && fc === 7 || tr === 0 && tc === 7) nextCastling.bK = false;
-    if (fr === 0 && fc === 0 || tr === 0 && tc === 0) nextCastling.bQ = false;
-
-    const nextCaptured = { w: [...gs.captured.w], b: [...gs.captured.b] };
-    if (move.capture) nextCaptured[moverColor].push(move.capture[1]);
-    const nextTurn = moverColor === "w" ? "b" : "w";
-    const san = buildMoveNotation(gs, move, nextBoard, nextTurn);
-
-    gs.board = nextBoard; gs.castling = nextCastling; gs.enPassant = move.doublePawn ? [(fr + tr) / 2, fc] : null;
-    gs.captured = nextCaptured; gs.turn = nextTurn; gs.lastMove = { from: [fr, fc], to: [tr, tc] }; gs.movesSan = [...gs.movesSan, san];
-    if (recordUndo) gs.undoStack = [...gs.undoStack, prevSnapshot];
-
-    const inCheck = isKingInCheck(gs.board, gs.turn), legalReplies = getAllLegalMoves(gs, gs.turn);
-    const turnVi = gs.turn === "w" ? "Quân Trắng" : "Quân Đen", winnerVi = moverColor === "w" ? "Quân Trắng" : "Quân Đen";
-
-    if (legalReplies.length === 0) {
-      if (inCheck) { gs.status = "checkmate"; gs.winner = moverColor; gs.statusText = `Chiếu Hết ${winnerVi} Thắng!`; }
-      else { gs.status = "stalemate"; gs.winner = "draw"; gs.statusText = "Hòa cờ (Hết nước đi hợp lệ)!"; }
+  function updateBoardPlayersMeta(){
+    const topC=flipped?"w":"b", botC=flipped?"b":"w";
+    const myEloStr = fmtElo(currentUser), myIsAdmin = isAdminUser(currentUser), myDisp = currentUser ? currentUser.displayName : "Người chơi Trắng";
+    if (mode === "online") {
+      const v = window._roomPlayers || {};
+      const topP = v[topC] || {}, botP = v[botC] || {};
+      const topAdm = isAdmPlayer(topP), botAdm = isAdmPlayer(botP);
+      document.getElementById("top-name").innerHTML = renderNameHtml(topP.name || (topC==="w"?"Trắng":"Đen"), topAdm);
+      document.getElementById("bot-name").innerHTML = renderNameHtml(botP.name || (botC==="w"?"Trắng":"Đen"), botAdm);
+      document.getElementById("top-elo").textContent = topAdm ? "∞" : (topP.elo ?? BASE_ELO);
+      document.getElementById("bot-elo").textContent = botAdm ? "∞" : (botP.elo ?? BASE_ELO);
+      document.getElementById("top-elo").classList.toggle("admin", topAdm);
+      document.getElementById("bot-elo").classList.toggle("admin", botAdm);
+    } else if (mode === "ai") {
+      const h = document.getElementById("ai-side").value;
+      const depth = Number(document.getElementById("ai-depth").value)||2;
+      const aiElo = depth===1?400:(depth===3?1300:800);
+      const topIsHuman = topC === h;
+      document.getElementById("top-name").innerHTML = topIsHuman ? renderNameHtml(myDisp, myIsAdmin) : "Máy AI";
+      document.getElementById("bot-name").innerHTML = !topIsHuman ? renderNameHtml(myDisp, myIsAdmin) : "Máy AI";
+      document.getElementById("top-elo").textContent = topIsHuman ? myEloStr : String(aiElo);
+      document.getElementById("bot-elo").textContent = !topIsHuman ? myEloStr : String(aiElo);
+      document.getElementById("top-elo").classList.toggle("admin", topIsHuman && myIsAdmin);
+      document.getElementById("bot-elo").classList.toggle("admin", !topIsHuman && myIsAdmin);
     } else {
-      gs.status = "playing"; gs.winner = null;
-      gs.statusText = inCheck ? `Chiếu vua! Lượt của ${turnVi}` : `Lượt của ${turnVi}`;
-    }
-    return { captured: Boolean(move.capture), to: [tr, tc], inCheck, isGameOver: gs.status !== "playing", winner: gs.winner };
-  }
-
-  function evaluateBoard(gs, color) {
-    let score = 0;
-    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-      const p = gs.board[r][c]; if (!p) continue;
-      const pColor = p[0], type = p[1], pstRow = pColor === "w" ? r : 7 - r;
-      const val = (PIECE_VALUES[type] || 0) + ((PST[type]?.[pstRow]?.[c]) || 0);
-      score += pColor === color ? val : -val;
-    }
-    return score;
-  }
-
-  function cloneSimState(gs, overrideTurn = null) {
-    return { board: cloneBoard(gs.board), turn: overrideTurn || gs.turn, castling: { ...gs.castling }, enPassant: gs.enPassant ? [...gs.enPassant] : null, lastMove: gs.lastMove, captured: { w: [], b: [] }, movesSan: [], status: "playing", winner: null, statusText: "", undoStack: [] };
-  }
-
-  function minimax(gs, depth, alpha, beta, maximizing, aiColor) {
-    if (depth === 0) return evaluateBoard(gs, aiColor);
-    const legal = getAllLegalMoves(gs, gs.turn);
-    if (legal.length === 0) {
-      if (isKingInCheck(gs.board, gs.turn)) return gs.turn === aiColor ? -100000 - depth * 600 : 100000 + depth * 600;
-      return 0;
-    }
-    legal.sort((a, b) => (b.promotion ? 3 : 0) + (b.capture ? 2 : 0) - ((a.promotion ? 3 : 0) + (a.capture ? 2 : 0)));
-
-    if (maximizing) {
-      let maxEval = -Infinity;
-      for (const m of legal) {
-        const sim = cloneSimState(gs); executeMove(sim, m, false);
-        const ev = minimax(sim, depth - 1, alpha, beta, false, aiColor);
-        if (ev > maxEval) maxEval = ev;
-        if (ev > alpha) alpha = ev;
-        if (beta <= alpha) break;
-      }
-      return maxEval;
-    } else {
-      let minEval = Infinity;
-      for (const m of legal) {
-        const sim = cloneSimState(gs); executeMove(sim, m, false);
-        const ev = minimax(sim, depth - 1, alpha, beta, true, aiColor);
-        if (ev < minEval) minEval = ev;
-        if (ev < beta) beta = ev;
-        if (beta <= alpha) break;
-      }
-      return minEval;
+      document.getElementById("top-name").textContent = "Người chơi Đen";
+      document.getElementById("bot-name").innerHTML = renderNameHtml(myDisp, myIsAdmin);
+      document.getElementById("top-elo").textContent = String(BASE_ELO);
+      document.getElementById("bot-elo").textContent = myEloStr;
+      document.getElementById("top-elo").classList.remove("admin");
+      document.getElementById("bot-elo").classList.toggle("admin", myIsAdmin);
     }
   }
 
-  // Gợi ý thông minh cho Admin: ưu tiên chiếu hết, tấn công, và chạy vua khi bị chiếu
-  function pickSmartHintForColor(gs, color, depth = 3, randomize = false) {
-    const simBase = cloneSimState(gs, color);
-    const legal = getAllLegalMoves(simBase, color);
-    if (!legal.length) return null;
-
-    const enemy = color === "w" ? "b" : "w";
-    const wasInCheck = isKingInCheck(gs.board, color);
-    let bestMove = legal[0], bestScore = -Infinity, tag = "Tối ưu";
-
-    for (const m of legal) {
-      const sim = cloneSimState(simBase, color);
-      const moverPiece = sim.board[m.from[0]][m.from[1]];
-      executeMove(sim, m, false);
-
-      let score = minimax(sim, Math.max(0, depth - 1), -Infinity, Infinity, false, color);
-      let moveTag = "Tối ưu";
-
-      const enemyReplies = getAllLegalMoves(sim, enemy);
-      const enemyInCheck = isKingInCheck(sim.board, enemy);
-
-      if (enemyInCheck && enemyReplies.length === 0) {
-        score += 250000;
-        moveTag = "CHIẾU HẾT";
-      } else if (enemyInCheck) {
-        score += 420;
-        moveTag = "Chiếu vua";
-      }
-
-      if (wasInCheck && moverPiece?.[1] === "k") {
-        const kingSafeSquares = enemyReplies.filter(rm => rm.from[0] === m.to[0] && rm.from[1] === m.to[1]).length;
-        score += 650 - kingSafeSquares * 45;
-        moveTag = "Chạy vua thoát chiếu";
-      }
-
-      if (m.capture) score += (PIECE_VALUES[m.capture[1]] || 0) * 0.25;
-      if (randomize) score += (Math.random() - 0.5) * 8;
-
-      if (score > bestScore) { bestScore = score; bestMove = m; tag = moveTag; }
-    }
-    return { move: bestMove, score: Math.round(bestScore), tag };
+  function renderAll(){
+    renderBoard();
+    const topC=flipped?"w":"b", botC=flipped?"b":"w";
+    document.getElementById("top-avatar").className=`p-avatar ${topC}`; document.getElementById("top-avatar").textContent=topC==="w"?"♔":"♚";
+    document.getElementById("bot-avatar").className=`p-avatar ${botC}`; document.getElementById("bot-avatar").textContent=botC==="w"?"♔":"♚";
+    updateBoardPlayersMeta();
+    document.getElementById("top-caps").textContent=(game.captured[topC]||[]).map(t=>CAP_GLYPHS[botC][t]).join("");
+    document.getElementById("bot-caps").textContent=(game.captured[botC]||[]).map(t=>CAP_GLYPHS[topC][t]).join("");
+    renderClocksOnly();
+    document.getElementById("moves-count").textContent=`${game.movesSan.length} nước`;
+    document.getElementById("moves-list").textContent=game.movesSan.length?game.movesSan.map((s,i)=>i%2===0?`${i/2+1}. ${s}`:s).join("  "):"Chưa có nước đi.";
+    document.getElementById("btn-undo").disabled=mode==="online"||!game.undoStack.length;
   }
 
-  const ADMIN_USER = "admin", ADMIN_PASS = "phuc2009";
-  let currentUser = JSON.parse(localStorage.getItem("chess_account") || "null");
-  let autoHintEnabled = true, currentHint = null, currentHintTag = "";
-  function isAdmin() { return Boolean(currentUser && currentUser.role === "admin"); }
+  document.getElementById("btn-new-game").onclick = ()=>{clearTimeout(aiTimer);clearDragVisual();dragState=null;eloSettled=false;document.getElementById("elo-delta-text").textContent="";game=initGame(selectedMinutes);sel=null;legals=[];document.getElementById("draw-offer-box").style.display="none";renderAll();syncRoomGame(game);startClock();schedAi();};
+  document.getElementById("btn-undo").onclick = ()=>{if(mode==="online"||!game.undoStack.length)return;Object.assign(game,game.undoStack.pop());renderAll();};
+  document.getElementById("btn-draw").onclick = ()=>{
+    if(game.status!=="playing")return;
+    if(mode==="online"&&roomCode){syncRoomDrawOffer({from:myColor,at:Date.now()});game.statusText="Đã gửi đề nghị hòa...";renderClocksOnly();return;}
+    game.status="draw";game.winner="draw";game.statusText="Hòa cờ theo thỏa thuận!";renderAll();applyMatchElo("draw", 800);
+  };
+  document.getElementById("btn-accept-draw").onclick = ()=>{document.getElementById("draw-offer-box").style.display="none";game.status="draw";game.winner="draw";game.statusText="Hòa cờ theo thỏa thuận!";renderAll();applyMatchElo("draw", 800);syncRoomGame(game);};
+  document.getElementById("btn-decline-draw").onclick = ()=>{document.getElementById("draw-offer-box").style.display="none";syncRoomDrawOffer(null);};
+  document.getElementById("btn-resign").onclick = ()=>{if(game.status!=="playing")return;const l=mode==="online"?myColor:game.turn,w=l==="w"?"b":"w";game.status="resigned";game.winner=w;game.statusText=`${l==="w"?"Trắng":"Đen"} đầu hàng. ${w==="w"?"Trắng":"Đen"} thắng!`;renderAll();applyMatchElo(w, 800);syncRoomGame(game);};
+  document.getElementById("btn-exit-board").onclick = exitBoardToLobby;
+  document.getElementById("btn-flip").onclick = ()=>{flipped=!flipped;renderAll();};
+  document.getElementById("board-code-chip").onclick = ()=>{if(roomCode)navigator.clipboard?.writeText(roomCode).catch(()=>{});};
 
-  let mode = "online", flipped = false, gameState = createInitialGameState();
-  let selectedSquare = null, legalForSelected = [], pendingPromotionMove = null, aiTimer = null;
-  let roomCode = null, myColor = null, roomRef = null, roomListener = null, chatListener = null;
-  let friendsRef = null, friendRequestsRef = null, usersPresenceRef = null, latestOnlineUsers = {};
-  let clientId = localStorage.getItem("chess_client_id");
-  if (!clientId) { clientId = "u_" + Math.random().toString(36).slice(2, 10); localStorage.setItem("chess_client_id", clientId); }
+  const authModal = document.getElementById("auth-modal");
+  const loginUserInput = document.getElementById("login-user");
+  const adminSecRow = document.getElementById("admin-sec-row");
+  const loginSecInput = document.getElementById("login-sec");
+  const syncAdminField = () => {
+    const isAdm = normU(loginUserInput.value) === ADMIN_CREDS.username;
+    adminSecRow.style.display = isAdm ? "block" : "none";
+    loginSecInput.required = isAdm;
+  };
+  loginUserInput.addEventListener("input", syncAdminField);
 
-  const boardColumnEl = document.getElementById("board-column"), boardCodeChipEl = document.getElementById("board-code-chip");
-  const boardCodeValueEl = document.getElementById("board-code-value"), boardEl = document.getElementById("board");
-  const hintArrowGroupEl = document.getElementById("hint-arrow-group"), statusBannerEl = document.getElementById("status-banner");
-  const movesBoxEl = document.getElementById("moves-box"), moveCountBadgeEl = document.getElementById("move-count-badge");
-  const roomBannerEl = document.getElementById("room-banner"), playerNameInput = document.getElementById("player-name-input");
-  const joinCodeInput = document.getElementById("join-code-input"), chatMessagesEl = document.getElementById("chat-messages");
-  const chatInputEl = document.getElementById("chat-input"), chatSendEl = document.getElementById("chat-send");
-  const promoModalEl = document.getElementById("promo-modal"), promoChoicesEl = document.getElementById("promo-choices");
-  const authModalEl = document.getElementById("auth-modal"), adminBadgeEl = document.getElementById("admin-badge");
-  const accountSubtitleEl = document.getElementById("account-subtitle"), adminHintBoxEl = document.getElementById("admin-hint-box");
-  const adminHintTitleEl = document.getElementById("admin-hint-title"), hintReadoutEl = document.getElementById("hint-readout");
-  const checkmateOverlayEl = document.getElementById("checkmate-overlay"), checkmateTitleEl = document.getElementById("checkmate-title");
-  const checkmateSubEl = document.getElementById("checkmate-sub"), friendListEl = document.getElementById("friend-list");
-  const friendRequestsEl = document.getElementById("friend-requests"), friendCountBadgeEl = document.getElementById("friend-count-badge");
+  document.getElementById("btn-open-auth").onclick = ()=>{syncAdminField();authModal.classList.add("open");};
+  document.getElementById("m-auth").onclick = ()=>{syncAdminField();authModal.classList.add("open");};
+  document.getElementById("rail-user-card").onclick = ()=>{syncAdminField();authModal.classList.add("open");};
+  document.getElementById("btn-close-auth").onclick = ()=>authModal.classList.remove("open");
+  document.getElementById("tab-login").onclick = ()=>{document.getElementById("tab-login").classList.add("active");document.getElementById("tab-reg").classList.remove("active");document.getElementById("login-form").style.display="block";document.getElementById("reg-form").style.display="none";};
+  document.getElementById("tab-reg").onclick = ()=>{document.getElementById("tab-reg").classList.add("active");document.getElementById("tab-login").classList.remove("active");document.getElementById("reg-form").style.display="block";document.getElementById("login-form").style.display="none";};
 
-  const savedName = localStorage.getItem("chess_player_name");
-  if (savedName) playerNameInput.value = savedName;
-
-  function getAccountKey() { return currentUser ? currentUser.key : clientId; }
-  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
-
-  function getAdminHintColor() {
-    if (mode === "online") return myColor;
-    if (mode === "ai") return document.getElementById("ai-side-select").value;
-    return gameState.turn;
+  function setUser(u){
+    const adm = isAdminUser(u);
+    currentUser = { ...u, isAdmin: adm, elo: adm ? "∞" : (u.elo ?? BASE_ELO) };
+    localStorage.setItem("hp_acc", JSON.stringify(currentUser));
+    document.getElementById("rail-avatar").textContent = adm ? "👑" : (currentUser.displayName||"?")[0].toUpperCase();
+    document.getElementById("rail-user-name").innerHTML = renderNameHtml(currentUser.displayName, adm);
+    document.getElementById("rail-user-id").textContent = `${adm ? "∞ Elo" : `${currentUser.elo} Elo`} • @${currentUser.username}`;
+    document.getElementById("m-elo").textContent = adm ? "∞ Elo" : `${currentUser.elo} Elo`;
+    document.getElementById("m-elo").classList.toggle("admin", adm);
+    document.getElementById("btn-open-auth").style.display="none"; document.getElementById("m-auth").textContent=`#${currentUser.id}`; document.getElementById("btn-logout").style.display="block";
+    document.getElementById("profile-detail").innerHTML=`<b>Tên hiển thị:</b> ${renderNameHtml(currentUser.displayName, adm)}<br><b>Tên tài khoản:</b> @${esc(currentUser.username)}<br><b>ID 6 số:</b> <code style="color:#ffb3a8">#${currentUser.id}</code><br><b>Điểm Elo:</b> <span class="elo-pill ${adm?"admin":""}">${adm?"∞ (Vô hạn)":`${currentUser.elo} Elo`}</span>`;
+    if (roomRef && myColor && !useLocalRoomFallback) roomRef.child(`players/${myColor}`).set(myPlayerPayload()).catch(()=>{});
+    updateBoardPlayersMeta();
   }
 
-  function setFocusMode(enabled) {
-    document.body.classList.toggle("focus-mode", enabled);
-    const btn = document.getElementById("btn-focus");
-    btn.textContent = enabled ? "🎯 Tập trung: Bật" : "🎯 Tập trung: Tắt";
-    btn.classList.toggle("active", enabled);
-    resizeFxCanvas();
-  }
-
-  function syncAccountUI() {
-    const admin = isAdmin();
-    adminBadgeEl.classList.toggle("active", admin);
-    adminHintBoxEl.classList.toggle("active", admin);
-    const authBtn = document.getElementById("btn-auth-open");
-    if (currentUser) {
-      accountSubtitleEl.textContent = `Firebase Realtime • Tài khoản: ${currentUser.username}${admin ? " (Admin)" : ""}`;
-      authBtn.textContent = admin ? "👑 Admin" : `👤 ${currentUser.username}`;
-      if (!playerNameInput.value.trim()) playerNameInput.value = currentUser.username;
-    } else {
-      accountSubtitleEl.textContent = "Firebase Realtime • Mã phòng 6 chữ số • Chưa đăng nhập";
-      authBtn.textContent = "🔐 Đăng nhập";
-    }
-    registerPresenceAndFriends();
-    recomputeAdminHint();
-    renderAll();
-  }
-
-  async function registerPresenceAndFriends() {
-    if (!onlineReady || !db) return;
-    const key = getAccountKey(), displayName = currentUser ? currentUser.username : (playerNameInput.value.trim() || "Khách");
-    const userRef = db.ref(`chess_users/${key}`);
-    await userRef.update({ key, username: displayName, role: isAdmin() ? "admin" : "user", online: true, lastSeen: Date.now() }).catch(() => {});
-    userRef.child("online").onDisconnect().set(false).catch(() => {});
-
-    if (usersPresenceRef) usersPresenceRef.off();
-    usersPresenceRef = db.ref("chess_users");
-    usersPresenceRef.on("value", snap => { latestOnlineUsers = snap.val() || {}; renderFriendsUI(); });
-
-    if (friendsRef) friendsRef.off();
-    friendsRef = db.ref(`chess_friends/${key}`);
-    friendsRef.on("value", () => renderFriendsUI());
-
-    if (friendRequestsRef) friendRequestsRef.off();
-    friendRequestsRef = db.ref(`chess_friend_requests/${key}`);
-    friendRequestsRef.on("value", snap => {
-      const entries = Object.entries(snap.val() || {});
-      if (!entries.length) { friendRequestsEl.style.display = "none"; friendRequestsEl.innerHTML = ""; return; }
-      friendRequestsEl.style.display = "flex";
-      friendRequestsEl.innerHTML = entries.map(([fromKey, r]) => `<div class="friend-item"><div class="friend-meta"><div class="friend-name">${escapeHtml(r.fromName || fromKey)}</div><div class="friend-sub">Lời mời kết bạn</div></div><div style="display:flex;gap:4px"><button class="btn btn-xs btn-primary" data-accept="${escapeHtml(fromKey)}" type="button">✓</button><button class="btn btn-xs btn-danger" data-decline="${escapeHtml(fromKey)}" type="button">✕</button></div></div>`).join("");
-      friendRequestsEl.querySelectorAll("[data-accept]").forEach(btn => {
-        btn.onclick = async () => {
-          const fromKey = btn.dataset.accept, fromMeta = latestOnlineUsers[fromKey] || { username: fromKey };
-          await db.ref(`chess_friends/${key}/${fromKey}`).set({ username: fromMeta.username || fromKey, addedAt: Date.now() });
-          await db.ref(`chess_friends/${fromKey}/${key}`).set({ username: displayName, addedAt: Date.now() });
-          await db.ref(`chess_friend_requests/${key}/${fromKey}`).remove();
-        };
-      });
-      friendRequestsEl.querySelectorAll("[data-decline]").forEach(btn => {
-        btn.onclick = async () => { await db.ref(`chess_friend_requests/${key}/${btn.dataset.decline}`).remove(); };
-      });
-    });
-  }
-
-  function renderFriendsUI() {
-    if (!onlineReady || !db) return;
-    const key = getAccountKey();
-    db.ref(`chess_friends/${key}`).get().then(snap => {
-      const entries = Object.entries(snap.val() || {});
-      friendCountBadgeEl.textContent = String(entries.length);
-      if (!entries.length) { friendListEl.innerHTML = `<div class="hint-text" style="margin-top:0">ID của bạn: <b>${escapeHtml(key)}</b>. Nhập ID/tên bạn bè để kết bạn.</div>`; return; }
-      friendListEl.innerHTML = entries.map(([fKey, meta]) => {
-        const live = latestOnlineUsers[fKey] || {}, isOn = Boolean(live.online), label = live.username || meta.username || fKey;
-        return `<div class="friend-item"><div class="friend-meta"><div class="friend-name"><span class="online-dot ${isOn ? "on" : ""}"></span>${escapeHtml(label)}</div><div class="friend-sub">${isOn ? "Đang online" : "Ngoại tuyến"} • ${escapeHtml(fKey)}</div></div><button class="btn btn-xs" data-invite="${escapeHtml(fKey)}" type="button">Mời</button></div>`;
-      }).join("");
-      friendListEl.querySelectorAll("[data-invite]").forEach(btn => {
-        btn.onclick = async () => {
-          const codeToShare = roomCode || joinCodeInput.value.trim();
-          if (!codeToShare) { alert("Hãy tạo phòng 6 số trước để mời bạn bè."); return; }
-          await db.ref(`chess_chat_invites/${btn.dataset.invite}`).push({ from: currentUser ? currentUser.username : (playerNameInput.value.trim() || "Người chơi"), roomCode: codeToShare, at: Date.now() });
-          btn.textContent = "Đã mời"; setTimeout(() => { btn.textContent = "Mời"; }, 1400);
-        };
-      });
-    }).catch(() => {});
-  }
-
-  function recomputeAdminHint() {
-    const adminColor = getAdminHintColor();
-    if (!isAdmin() || !autoHintEnabled || gameState.status !== "playing" || !adminColor) {
-      currentHint = null; currentHintTag = ""; hintArrowGroupEl.innerHTML = "";
-      if (isAdmin()) {
-        adminHintTitleEl.textContent = `⚡ Gợi ý Admin (${adminColor === "w" ? "Quân Trắng" : adminColor === "b" ? "Quân Đen" : "Chưa chọn phe"})`;
-        hintReadoutEl.textContent = gameState.status !== "playing" ? "Ván đấu đã kết thúc." : "Đang chờ tới lượt phe của bạn hoặc tự động gợi ý đang tắt.";
-      }
-      return;
-    }
-
-    adminHintTitleEl.textContent = `⚡ Gợi ý Admin • Chỉ ${adminColor === "w" ? "Quân Trắng" : "Quân Đen"}`;
-    if (gameState.turn !== adminColor) {
-      currentHint = null; hintArrowGroupEl.innerHTML = "";
-      hintReadoutEl.textContent = `Đang chờ lượt ${adminColor === "w" ? "Quân Trắng" : "Quân Đen"} (không gợi ý phe đối thủ).`;
-      return;
-    }
-
-    const best = pickSmartHintForColor(gameState, adminColor, 3, false);
-    if (!best?.move) { currentHint = null; hintArrowGroupEl.innerHTML = ""; return; }
-    currentHint = best.move; currentHintTag = best.tag;
-    const san = buildMoveNotation(gameState, best.move, applyMoveToBoardCopy(gameState, best.move), adminColor === "w" ? "b" : "w");
-    hintReadoutEl.textContent = `[${best.tag}] ${formatCoord(...best.move.from)} → ${formatCoord(...best.move.to)} (${san}) • Điểm: ${best.score}`;
-    renderHintArrow();
-  }
-
-  function renderHintArrow() {
-    hintArrowGroupEl.innerHTML = "";
-    if (!isAdmin() || !currentHint || gameState.status !== "playing" || gameState.turn !== getAdminHintColor()) return;
-    const f = boardToViewCoord(currentHint.from[0], currentHint.from[1], flipped), t = boardToViewCoord(currentHint.to[0], currentHint.to[1], flipped);
-    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-    line.setAttribute("x1", (f.vc + 0.5) * 100); line.setAttribute("y1", (f.vr + 0.5) * 100);
-    line.setAttribute("x2", (t.vc + 0.5) * 100); line.setAttribute("y2", (t.vr + 0.5) * 100);
-    line.setAttribute("stroke", "rgba(34, 211, 238, 0.92)"); line.setAttribute("stroke-width", "12"); line.setAttribute("stroke-linecap", "round");
-    line.setAttribute("marker-end", "url(#hint-arrow)");
-    hintArrowGroupEl.appendChild(line);
-  }
-
-  function scrollToBoardSmooth() { requestAnimationFrame(() => boardColumnEl.scrollIntoView({ behavior: "smooth", block: "start" })); }
-  function updateBoardCodeChip() {
-    if (mode === "online" && roomCode) { boardCodeValueEl.textContent = roomCode; boardCodeChipEl.classList.add("visible"); }
-    else { boardCodeValueEl.textContent = "------"; boardCodeChipEl.classList.remove("visible"); }
-  }
-  function getMyName() {
-    const val = playerNameInput.value.trim();
-    const finalName = val || (currentUser ? currentUser.username : (myColor === "b" ? "Người chơi Đen" : "Người chơi Trắng"));
-    localStorage.setItem("chess_player_name", finalName); return finalName;
-  }
-
-  function serializeGameForFirebase(gs) {
-    return { board: gs.board.map(r => r.map(c => c || "")), turn: gs.turn, castling: gs.castling, enPassant: gs.enPassant || null, lastMove: gs.lastMove || null, captured: { w: gs.captured.w || [], b: gs.captured.b || [] }, movesSan: gs.movesSan || [], status: gs.status || "playing", winner: gs.winner || null, statusText: gs.statusText || "Lượt của Trắng", updatedAt: Date.now() };
-  }
-  function deserializeGameFromFirebase(raw) {
-    if (!raw || !Array.isArray(raw.board) || raw.board.length !== 8) return createInitialGameState();
-    return { board: raw.board.map(r => Array.from({ length: 8 }, (_, c) => r?.[c] || null)), turn: raw.turn === "b" ? "b" : "w", castling: { wK: Boolean(raw.castling?.wK), wQ: Boolean(raw.castling?.wQ), bK: Boolean(raw.castling?.bK), bQ: Boolean(raw.castling?.bQ) }, enPassant: Array.isArray(raw.enPassant) && raw.enPassant.length === 2 ? raw.enPassant : null, lastMove: raw.lastMove && Array.isArray(raw.lastMove.from) && Array.isArray(raw.lastMove.to) ? raw.lastMove : null, captured: { w: Array.isArray(raw.captured?.w) ? raw.captured.w : [], b: Array.isArray(raw.captured?.b) ? raw.captured.b : [] }, movesSan: Array.isArray(raw.movesSan) ? raw.movesSan : [], status: raw.status || "playing", winner: raw.winner || null, statusText: raw.statusText || "Lượt của Trắng", undoStack: [] };
-  }
-
-  function detachRoomListeners() {
-    if (roomRef && roomListener) roomRef.child("game").off("value", roomListener);
-    if (roomRef && chatListener) roomRef.child("chat").off("child_added", chatListener);
-    roomRef = null; roomListener = null; chatListener = null; roomCode = null; myColor = null;
-    chatInputEl.disabled = true; chatSendEl.disabled = true; updateBoardCodeChip();
-  }
-  function generate6DigitCode() { return String(Math.floor(100000 + Math.random() * 900000)); }
-
-  async function createOnlineRoom() {
-    if (!onlineReady || !db) { alert("Không thể kết nối Firebase Realtime Database."); return; }
-    clearTimeout(aiTimer); detachRoomListeners();
-    const name = getMyName(); let code = generate6DigitCode();
-    for (let i = 0; i < 5; i++) { const snap = await db.ref(`chess_rooms/${code}/createdAt`).get(); if (!snap.exists()) break; code = generate6DigitCode(); }
-    const ref = db.ref(`chess_rooms/${code}`);
-    await ref.set({ code, createdAt: Date.now(), players: { w: { uid: getAccountKey(), name, joinedAt: Date.now() }, b: null }, game: serializeGameForFirebase(createInitialGameState()) });
-    attachToRoom(code, "w"); setFocusMode(true); scrollToBoardSmooth();
-    await ref.child("chat").push({ sender: "Hệ thống", text: `${name} đã tạo phòng #${code} (cầm quân Trắng).`, at: Date.now() });
-  }
-
-  async function joinOnlineRoom() {
-    if (!onlineReady || !db) { alert("Không thể kết nối Firebase Realtime Database."); return; }
-    const code = joinCodeInput.value.replace(/\D/g, "").slice(0, 6);
-    if (code.length !== 6) { alert("Vui lòng nhập đủ mã phòng gồm 6 chữ số."); return; }
-    const name = getMyName(), ref = db.ref(`chess_rooms/${code}`), snap = await ref.get();
-    if (!snap.exists()) { alert(`Không tìm thấy phòng #${code}.`); return; }
-    const players = (snap.val() || {}).players || {}, myKey = getAccountKey();
-    let assignedColor = null;
-    if (players.w?.uid === myKey || players.w?.uid === clientId) assignedColor = "w";
-    else if (players.b?.uid === myKey || players.b?.uid === clientId) assignedColor = "b";
-    else if (!players.b) { assignedColor = "b"; await ref.child("players/b").set({ uid: myKey, name, joinedAt: Date.now() }); }
-    else if (!players.w) { assignedColor = "w"; await ref.child("players/w").set({ uid: myKey, name, joinedAt: Date.now() }); }
-    else { alert("Phòng này đã đủ 2 người chơi."); return; }
-    clearTimeout(aiTimer); detachRoomListeners(); attachToRoom(code, assignedColor); setFocusMode(true); scrollToBoardSmooth();
-    await ref.child("chat").push({ sender: "Hệ thống", text: `${name} đã tham gia phòng với quân ${assignedColor === "w" ? "Trắng" : "Đen"}.`, at: Date.now() });
-  }
-
-  function attachToRoom(code, color) {
-    roomCode = code; myColor = color; flipped = color === "b"; selectedSquare = null; legalForSelected = [];
-    updateBoardCodeChip(); chatMessagesEl.innerHTML = ""; chatInputEl.disabled = false; chatSendEl.disabled = false;
-    roomRef = db.ref(`chess_rooms/${code}`);
-    roomRef.child("players").on("value", pSnap => {
-      const pVal = pSnap.val() || {}, wName = pVal.w?.name || "Đang chờ Trắng...", bName = pVal.b?.name || "Đang chờ Đen...";
-      roomBannerEl.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><div style="font-size:11px;color:var(--muted)">MÃ PHÒNG 6 SỐ (Bạn: <b>${myColor === "w" ? "Trắng" : "Đen"}</b>)</div><div class="room-code-big">${code}</div></div><button id="btn-copy-code" class="btn" type="button">📋 Copy</button></div><div style="margin-top:6px;font-size:12px;color:var(--muted)">♔ Trắng: <b style="color:var(--text)">${escapeHtml(wName)}</b> • ♚ Đen: <b style="color:var(--text)">${escapeHtml(bName)}</b></div>`;
-      const copyBtn = document.getElementById("btn-copy-code");
-      if (copyBtn) copyBtn.onclick = () => { navigator.clipboard?.writeText(code).catch(() => {}); copyBtn.textContent = "✓ Đã copy"; setTimeout(() => { copyBtn.textContent = "📋 Copy"; }, 1400); };
-      renderPlayerStrips(wName, bName);
-    });
-    roomListener = snap => {
-      if (!snap.exists()) return;
-      const incoming = deserializeGameFromFirebase(snap.val()), prevCount = gameState.movesSan.length, prevLast = gameState.lastMove, prevBoard = gameState.board;
-      gameState = incoming; selectedSquare = null; legalForSelected = [];
-      if (gameState.movesSan.length > prevCount && gameState.lastMove) {
-        const [fr, fc] = gameState.lastMove.from, [tr, tc] = gameState.lastMove.to, movedPiece = gameState.board[tr][tc] || prevBoard[fr][fc];
-        spawnFlyingPiece(movedPiece, [fr, fc], [tr, tc], flipped);
-        const didCapture = (gameState.captured.w.length + gameState.captured.b.length) > 0 && (!prevLast || prevLast.to[0] !== tr || prevLast.to[1] !== tc);
-        if (didCapture && movedPiece) { spawnCaptureEffect(tr, tc, movedPiece[0]); sfxCapture(); } else sfxMove();
-        if (isKingInCheck(gameState.board, gameState.turn) && gameState.status === "playing") sfxCheck();
-      }
-      recomputeAdminHint(); renderAll();
-    };
-    roomRef.child("game").on("value", roomListener);
-    chatListener = cSnap => {
-      const msg = cSnap.val(); if (!msg) return;
-      const div = document.createElement("div"); div.className = "chat-msg";
-      if (msg.sender === "Hệ thống") { div.style.color = "var(--muted)"; div.style.fontStyle = "italic"; div.textContent = msg.text; }
-      else div.innerHTML = `<strong>${escapeHtml(msg.sender)}:</strong> ${escapeHtml(msg.text)}`;
-      chatMessagesEl.appendChild(div); chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
-    };
-    roomRef.child("chat").limitToLast(40).on("child_added", chatListener);
-  }
-
-  async function pushOnlineGameState() { if (mode === "online" && roomRef) await roomRef.child("game").set(serializeGameForFirebase(gameState)); }
-
-  function canUserControlColor(color) {
-    if (gameState.status !== "playing") return false;
-    if (mode === "local") return gameState.turn === color;
-    if (mode === "ai") { const humanColor = document.getElementById("ai-side-select").value; return gameState.turn === humanColor && color === humanColor; }
-    if (mode === "online") return Boolean(roomCode && myColor && gameState.turn === myColor && color === myColor);
-    return false;
-  }
-
-  function commitMove(move) {
-    const moverPiece = gameState.board[move.from[0]][move.from[1]], prevCap = gameState.captured.w.length + gameState.captured.b.length;
-    const info = executeMove(gameState, move, mode !== "online");
-    const isRealCapture = (gameState.captured.w.length + gameState.captured.b.length) > prevCap;
-    selectedSquare = null; legalForSelected = [];
-    animateMoveVisual(move, moverPiece, flipped);
-    if (isRealCapture) { spawnCaptureEffect(info.to[0], info.to[1], gameState.turn === "w" ? "b" : "w"); sfxCapture(); } else sfxMove();
-    if (info.isGameOver) {
-      if (mode === "ai") sfxGameOver(info.winner === document.getElementById("ai-side-select").value);
-      else sfxGameOver(info.winner !== "draw");
-    } else if (info.inCheck) sfxCheck();
-    recomputeAdminHint(); renderAll(); pushOnlineGameState(); scheduleAiIfNeeded();
-  }
-
-  function handleSquareClick(r, c) {
-    if (pendingPromotionMove || gameState.status !== "playing") return;
-    if (selectedSquare) {
-      const chosen = legalForSelected.find(m => m.to[0] === r && m.to[1] === c);
-      if (chosen) { if (chosen.promotion) openPromotionModal(chosen); else commitMove(chosen); return; }
-    }
-    const piece = gameState.board[r][c];
-    if (piece && canUserControlColor(piece[0])) {
-      if (selectedSquare && selectedSquare[0] === r && selectedSquare[1] === c) { selectedSquare = null; legalForSelected = []; }
-      else { selectedSquare = [r, c]; legalForSelected = getLegalMovesForSquare(gameState, r, c); }
-      renderBoard();
-    } else { selectedSquare = null; legalForSelected = []; renderBoard(); }
-  }
-
-  function openPromotionModal(move) {
-    pendingPromotionMove = move; const color = gameState.board[move.from[0]][move.from[1]][0]; promoChoicesEl.innerHTML = "";
-    for (const pType of ["q","r","b","n"]) {
-      const btn = document.createElement("button"); btn.type = "button"; btn.className = "promo-btn"; btn.innerHTML = pieceImgMarkup(color, pType);
-      btn.onclick = () => { const finalMove = { ...pendingPromotionMove, promotion: pType }; pendingPromotionMove = null; promoModalEl.classList.remove("open"); commitMove(finalMove); };
-      promoChoicesEl.appendChild(btn);
-    }
-    promoModalEl.classList.add("open");
-  }
-
-  function scheduleAiIfNeeded() {
-    clearTimeout(aiTimer);
-    if (mode !== "ai" || gameState.status !== "playing") return;
-    const humanColor = document.getElementById("ai-side-select").value, aiColor = humanColor === "w" ? "b" : "w";
-    if (gameState.turn !== aiColor) return;
-    const depth = Number(document.getElementById("ai-depth-select").value) || 2;
-    aiTimer = setTimeout(() => {
-      if (mode !== "ai" || gameState.status !== "playing" || gameState.turn !== aiColor) return;
-      const picked = pickSmartHintForColor(gameState, aiColor, depth, true);
-      if (picked?.move) commitMove(picked.move);
-    }, 260);
-  }
-
-  function startNewGame() {
-    clearTimeout(aiTimer); pendingPromotionMove = null; promoModalEl.classList.remove("open"); checkmateOverlayEl.classList.remove("active");
-    selectedSquare = null; legalForSelected = []; gameState = createInitialGameState();
-    if (mode === "ai") flipped = document.getElementById("ai-side-select").value === "b";
-    else if (mode === "online" && myColor) flipped = myColor === "b";
-    setFocusMode(true); recomputeAdminHint(); renderAll();
-    if (mode === "online" && roomRef) { pushOnlineGameState(); roomRef.child("chat").push({ sender: "Hệ thống", text: `${getMyName()} đã bắt đầu ván cờ mới.`, at: Date.now() }); }
-    scheduleAiIfNeeded();
-  }
-
-  function undoLastMove() {
-    if (mode === "online") return; clearTimeout(aiTimer); checkmateOverlayEl.classList.remove("active");
-    if (mode === "ai") {
-      const humanColor = document.getElementById("ai-side-select").value, aiColor = humanColor === "w" ? "b" : "w";
-      let steps = 0;
-      while (gameState.undoStack.length > 0 && steps < 2) { Object.assign(gameState, gameState.undoStack.pop()); steps++; if (gameState.turn === humanColor && steps >= 1) break; }
-      if (gameState.turn === aiColor && gameState.undoStack.length > 0) Object.assign(gameState, gameState.undoStack.pop());
-    } else if (gameState.undoStack.length > 0) Object.assign(gameState, gameState.undoStack.pop());
-    selectedSquare = null; legalForSelected = []; recomputeAdminHint(); renderAll(); scheduleAiIfNeeded();
-  }
-
-  function resignGame() {
-    if (gameState.status !== "playing") return; clearTimeout(aiTimer);
-    const loser = mode === "online" ? myColor : gameState.turn; if (!loser) return;
-    const winner = loser === "w" ? "b" : "w";
-    gameState.status = "resigned"; gameState.winner = winner;
-    gameState.statusText = `${loser === "w" ? "Quân Trắng" : "Quân Đen"} đã đầu hàng. ${winner === "w" ? "Quân Trắng" : "Quân Đen"} thắng!`;
-    sfxGameOver(mode === "ai" ? winner === document.getElementById("ai-side-select").value : true);
-    recomputeAdminHint(); renderAll();
-    if (mode === "online" && roomRef) { pushOnlineGameState(); roomRef.child("chat").push({ sender: "Hệ thống", text: `${getMyName()} (${loser === "w" ? "Trắng" : "Đen"}) đã đầu hàng.`, at: Date.now() }); }
-  }
-
-  function renderPlayerStrips(onlineWName = null, onlineBName = null) {
-    const topColor = !flipped ? "b" : "w", bottomColor = !flipped ? "w" : "b";
-    const getTitle = col => {
-      if (mode === "online") return col === "w" ? (onlineWName || "Trắng") : (onlineBName || "Đen");
-      if (mode === "ai") { const h = document.getElementById("ai-side-select").value; return col === h ? `Bạn (${col === "w" ? "Trắng" : "Đen"})` : `Máy (${col === "w" ? "Trắng" : "Đen"})`; }
-      return col === "w" ? "Người chơi Trắng" : "Người chơi Đen";
-    };
-    const fmtCap = byCol => (gameState.captured[byCol] || []).map(t => CAPTURED_GLYPHS[byCol === "w" ? "b" : "w"][t] || "").join("");
-
-    document.getElementById("top-avatar").className = `avatar-chip ${topColor === "w" ? "avatar-white" : "avatar-black"}`;
-    document.getElementById("top-avatar").textContent = topColor === "w" ? "♔" : "♚";
-    document.getElementById("top-name").textContent = getTitle(topColor); document.getElementById("top-captured").textContent = fmtCap(topColor);
-    const topPill = document.getElementById("top-turn-pill"); topPill.textContent = `Lượt ${topColor === "w" ? "Trắng" : "Đen"}`; topPill.classList.toggle("active", gameState.status === "playing" && gameState.turn === topColor);
-
-    document.getElementById("bottom-avatar").className = `avatar-chip ${bottomColor === "w" ? "avatar-white" : "avatar-black"}`;
-    document.getElementById("bottom-avatar").textContent = bottomColor === "w" ? "♔" : "♚";
-    document.getElementById("bottom-name").textContent = getTitle(bottomColor); document.getElementById("bottom-captured").textContent = fmtCap(bottomColor);
-    const botPill = document.getElementById("bottom-turn-pill"); botPill.textContent = `Lượt ${bottomColor === "w" ? "Trắng" : "Đen"}`; botPill.classList.toggle("active", gameState.status === "playing" && gameState.turn === bottomColor);
-  }
-
-  function renderBoard() {
-    boardEl.innerHTML = "";
-    const checkPos = gameState.status === "playing" && isKingInCheck(gameState.board, gameState.turn) ? findKing(gameState.board, gameState.turn) : null;
-    const showHint = isAdmin() && currentHint && gameState.status === "playing" && gameState.turn === getAdminHintColor();
-
-    for (let vr = 0; vr < 8; vr++) for (let vc = 0; vc < 8; vc++) {
-      const r = flipped ? 7 - vr : vr, c = flipped ? 7 - vc : vc, isLight = (r + c) % 2 === 0;
-      const sq = document.createElement("div"); sq.className = `square ${isLight ? "light" : "dark"}`;
-      if (gameState.lastMove) { const [f1, f2] = gameState.lastMove.from, [t1, t2] = gameState.lastMove.to; if ((f1 === r && f2 === c) || (t1 === r && t2 === c)) sq.classList.add("last-move"); }
-      if (selectedSquare && selectedSquare[0] === r && selectedSquare[1] === c) sq.classList.add("selected");
-      if (checkPos && checkPos[0] === r && checkPos[1] === c) sq.classList.add("in-check");
-      if (showHint) { if (currentHint.from[0] === r && currentHint.from[1] === c) sq.classList.add("hint-from"); if (currentHint.to[0] === r && currentHint.to[1] === c) sq.classList.add("hint-to"); }
-      if (vc === 0) { const rankLbl = document.createElement("span"); rankLbl.className = "coord-rank"; rankLbl.textContent = String(8 - r); sq.appendChild(rankLbl); }
-      if (vr === 7) { const fileLbl = document.createElement("span"); fileLbl.className = "coord-file"; fileLbl.textContent = FILES[c]; sq.appendChild(fileLbl); }
-      const legalHit = legalForSelected.find(m => m.to[0] === r && m.to[1] === c);
-      if (legalHit) { const marker = document.createElement("span"); marker.className = legalHit.capture ? "legal-ring" : "legal-dot"; sq.appendChild(marker); }
-      const piece = gameState.board[r][c];
-      if (piece) sq.innerHTML += pieceImgMarkup(piece[0], piece[1]);
-      sq.addEventListener("click", () => handleSquareClick(r, c)); boardEl.appendChild(sq);
-    }
-    renderHintArrow(); resizeFxCanvas();
-  }
-
-  function renderStatusAndMoves() {
-    statusBannerEl.textContent = gameState.statusText;
-    statusBannerEl.classList.remove("check", "gameover");
-    if (gameState.status !== "playing") statusBannerEl.classList.add("gameover");
-    else if (isKingInCheck(gameState.board, gameState.turn)) statusBannerEl.classList.add("check");
-
-    if (gameState.status === "checkmate") {
-      const winnerLabel = gameState.winner === "w" ? "Quân Trắng" : "Quân Đen";
-      checkmateTitleEl.textContent = `Chiếu Hết ${winnerLabel} Thắng`;
-      checkmateSubEl.textContent = `Hoàn tất sau ${gameState.movesSan.length} nước đi.`;
-      checkmateOverlayEl.classList.add("active");
-    } else {
-      checkmateOverlayEl.classList.remove("active");
-    }
-
-    const totalMoves = gameState.movesSan.length;
-    moveCountBadgeEl.textContent = `${totalMoves} nước`;
-    if (totalMoves === 0) movesBoxEl.textContent = "Chưa có nước đi nào.";
-    else {
-      const pairs = [];
-      for (let i = 0; i < totalMoves; i += 2) pairs.push(`${Math.floor(i / 2) + 1}. ${gameState.movesSan[i] || ""}${gameState.movesSan[i + 1] ? "  " + gameState.movesSan[i + 1] : ""}`);
-      movesBoxEl.textContent = pairs.join("   "); movesBoxEl.scrollTop = movesBoxEl.scrollHeight;
-    }
-    document.getElementById("btn-undo").disabled = mode === "online" || gameState.undoStack.length === 0;
-    document.getElementById("btn-resign").disabled = gameState.status !== "playing" || (mode === "online" && !myColor);
-  }
-
-  function renderAll() { updateBoardCodeChip(); renderPlayerStrips(); renderBoard(); renderStatusAndMoves(); }
-
-  document.getElementById("btn-focus").addEventListener("click", () => setFocusMode(!document.body.classList.contains("focus-mode")));
-  document.getElementById("btn-toggle-setup").addEventListener("click", () => {
-    setFocusMode(false);
-    document.getElementById("mode-setup-block").style.display = "block";
-  });
-  document.getElementById("btn-overlay-new").addEventListener("click", startNewGame);
-  document.getElementById("btn-overlay-hide").addEventListener("click", () => checkmateOverlayEl.classList.remove("active"));
-
-  document.getElementById("btn-auth-open").addEventListener("click", () => { document.getElementById("auth-username").value = currentUser?.username || ""; document.getElementById("auth-password").value = ""; authModalEl.classList.add("open"); });
-  document.getElementById("btn-auth-close").addEventListener("click", () => authModalEl.classList.remove("open"));
-  document.getElementById("btn-auth-logout").addEventListener("click", () => { currentUser = null; localStorage.removeItem("chess_account"); authModalEl.classList.remove("open"); syncAccountUI(); });
-  document.getElementById("auth-form").addEventListener("submit", e => {
+  document.getElementById("login-form").onsubmit = e => {
     e.preventDefault();
-    const user = document.getElementById("auth-username").value.trim(), pass = document.getElementById("auth-password").value;
-    if (!user) return;
-    if (user.toLowerCase() === ADMIN_USER) {
-      if (pass !== ADMIN_PASS) { alert("Mật khẩu tài khoản admin không chính xác."); return; }
-      currentUser = { username: "admin", key: "admin", role: "admin" };
-    } else {
-      currentUser = { username: user, key: user.toLowerCase().replace(/[^a-z0-9_-]/g, "_") || clientId, role: "user" };
+    const rawU = loginUserInput.value.trim();
+    const uNorm = normU(rawU);
+    const pass = document.getElementById("login-pass").value;
+    if (uNorm === ADMIN_CREDS.username) {
+      const sec = loginSecInput.value.trim();
+      if (pass !== ADMIN_CREDS.pass || sec !== ADMIN_CREDS.secCode) {
+        return alert("Sai tài khoản, mật khẩu hoặc mã bảo mật Admin.");
+      }
+      setUser({ id: "000001", username: "admin", displayName: "admin", isAdmin: true, elo: "∞" });
+      authModal.classList.remove("open");
+      return;
     }
-    localStorage.setItem("chess_account", JSON.stringify(currentUser)); playerNameInput.value = currentUser.username; authModalEl.classList.remove("open"); syncAccountUI();
-  });
+    const accounts = JSON.parse(localStorage.getItem("hp_accounts") || "{}");
+    let found = accounts[uNorm] || Object.values(accounts).find(a => a.id === rawU.replace(/^#/, ""));
+    if (!found || found.pass !== pass) return alert("Sai tên tài khoản/ID hoặc mật khẩu.");
+    setUser(found);
+    authModal.classList.remove("open");
+  };
 
-  const btnAutoHint = document.getElementById("btn-auto-hint");
-  btnAutoHint.addEventListener("click", () => { autoHintEnabled = !autoHintEnabled; btnAutoHint.textContent = autoHintEnabled ? "Tự động: Bật" : "Tự động: Tắt"; btnAutoHint.classList.toggle("active", autoHintEnabled); recomputeAdminHint(); renderBoard(); });
-  document.getElementById("btn-apply-hint").addEventListener("click", () => {
-    if (!isAdmin() || gameState.status !== "playing") return;
-    const adminColor = getAdminHintColor();
-    if (!adminColor || gameState.turn !== adminColor) { alert("Chỉ gợi ý và áp dụng cho phe của bạn."); return; }
-    const picked = currentHint ? { move: currentHint } : pickSmartHintForColor(gameState, adminColor, 3, false);
-    if (!picked?.move) return;
-    const legal = getLegalMovesForSquare(gameState, picked.move.from[0], picked.move.from[1]);
-    const exact = legal.find(m => m.to[0] === picked.move.to[0] && m.to[1] === picked.move.to[1] && (!picked.move.promotion || m.promotion === picked.move.promotion)) || picked.move;
-    commitMove(exact);
-  });
+  document.getElementById("reg-form").onsubmit = e => {
+    e.preventDefault();
+    const displayName = document.getElementById("reg-name").value.trim();
+    const username = normU(document.getElementById("reg-user").value);
+    const pass = document.getElementById("reg-pass").value;
+    if (username === ADMIN_CREDS.username) return alert("Tên tài khoản admin được bảo vệ.");
+    if (!username || pass.length < 4) return alert("Tên tài khoản hợp lệ và mật khẩu >= 4 ký tự.");
+    const accounts = JSON.parse(localStorage.getItem("hp_accounts") || "{}");
+    if (accounts[username]) return alert("Tên tài khoản đã tồn tại.");
+    const acc = { id: gen6(), username, displayName, pass, elo: BASE_ELO, isAdmin: false };
+    accounts[username] = acc;
+    localStorage.setItem("hp_accounts", JSON.stringify(accounts));
+    setUser(acc);
+    authModal.classList.remove("open");
+  };
 
-  document.getElementById("friend-add-form").addEventListener("submit", async e => {
-    e.preventDefault(); if (!onlineReady || !db) { alert("Cần kết nối Firebase để kết bạn."); return; }
-    const inputVal = document.getElementById("friend-code-input").value.trim(); if (!inputVal) return;
-    const myKey = getAccountKey(), targetKey = latestOnlineUsers[inputVal] ? inputVal : inputVal.toLowerCase().replace(/[^a-z0-9_-]/g, "_");
-    if (!targetKey || targetKey === myKey) { alert("ID/tên bạn bè không hợp lệ."); return; }
-    await db.ref(`chess_friend_requests/${targetKey}/${myKey}`).set({ fromKey: myKey, fromName: currentUser ? currentUser.username : (playerNameInput.value.trim() || "Người chơi"), at: Date.now() });
-    document.getElementById("friend-code-input").value = ""; alert(`Đã gửi lời mời kết bạn tới ${targetKey}.`);
-  });
+  document.getElementById("btn-google-login").onclick = async () => {
+    if (!onlineReady || !auth) return alert("Chưa tải được Firebase Auth.");
+    const provider = new firebase.auth.GoogleAuthProvider();
+    try { const res = await auth.signInWithPopup(provider); if (res.user) { const id = gen6(); setUser({ id, username: normU((res.user.email||"user").split("@")[0])||("u"+id), displayName: res.user.displayName||"Google User", elo: BASE_ELO, isAdmin: false, provider:"google" }); authModal.classList.remove("open"); } }
+    catch (err) { alert("Đăng nhập Google thất bại: " + (err.message||err.code)); }
+  };
+  document.getElementById("btn-logout").onclick = ()=>{currentUser=null;localStorage.removeItem("hp_acc");location.reload();};
 
-  boardCodeChipEl.addEventListener("click", () => {
-    if (!roomCode) return; navigator.clipboard?.writeText(roomCode).catch(() => {});
-    const prev = boardCodeChipEl.innerHTML; boardCodeChipEl.innerHTML = `<span>✓ Đã copy</span> <code>${roomCode}</code>`;
-    setTimeout(() => { boardCodeChipEl.innerHTML = prev; }, 1300);
-  });
+  const togSnow=()=>{snowEnabled=!snowEnabled;document.getElementById("btn-snow").textContent=snowEnabled?"❄️ Tuyết: Bật":"❄️ Tuyết: Tắt";};
+  const togSound=()=>{soundEnabled=!soundEnabled;document.getElementById("btn-sound").textContent=soundEnabled?"🔊 Âm thanh: Bật":"🔇 Âm thanh: Tắt";};
+  document.getElementById("btn-snow").onclick=togSnow; document.getElementById("m-snow").onclick=togSnow;
+  document.getElementById("btn-sound").onclick=togSound; document.getElementById("m-sound").onclick=togSound;
 
-  document.querySelectorAll(".mode-tab").forEach(tab => {
-    tab.addEventListener("click", () => {
-      const nextMode = tab.dataset.mode; if (nextMode === mode) return; mode = nextMode;
-      document.querySelectorAll(".mode-tab").forEach(t => t.classList.toggle("active", t.dataset.mode === mode));
-      document.getElementById("panel-online").style.display = mode === "online" ? "block" : "none";
-      document.getElementById("panel-ai").style.display = mode === "ai" ? "block" : "none";
-      document.getElementById("panel-local").style.display = mode === "local" ? "block" : "none";
-      clearTimeout(aiTimer); checkmateOverlayEl.classList.remove("active");
-      if (mode !== "online") {
-        detachRoomListeners(); roomBannerEl.textContent = "Chưa vào phòng. Tạo mã 6 số hoặc nhập mã của bạn bè để chơi khác máy.";
-        gameState = createInitialGameState(); selectedSquare = null; legalForSelected = [];
-        flipped = mode === "ai" && document.getElementById("ai-side-select").value === "b";
-        recomputeAdminHint(); renderAll(); scheduleAiIfNeeded();
-      } else { gameState = createInitialGameState(); selectedSquare = null; legalForSelected = []; flipped = false; recomputeAdminHint(); renderAll(); }
-    });
-  });
-
-  document.getElementById("btn-create-room").addEventListener("click", createOnlineRoom);
-  document.getElementById("btn-join-room").addEventListener("click", joinOnlineRoom);
-  joinCodeInput.addEventListener("keydown", e => { if (e.key === "Enter") joinOnlineRoom(); });
-  document.getElementById("ai-side-select").addEventListener("change", () => { if (mode === "ai") startNewGame(); });
-  document.getElementById("btn-new-game").addEventListener("click", startNewGame);
-  document.getElementById("btn-undo").addEventListener("click", undoLastMove);
-  document.getElementById("btn-resign").addEventListener("click", resignGame);
-  document.getElementById("btn-flip").addEventListener("click", () => { flipped = !flipped; renderAll(); });
-
-  const btnSnow = document.getElementById("btn-snow");
-  btnSnow.addEventListener("click", () => { snowEnabled = !snowEnabled; btnSnow.textContent = snowEnabled ? "❄️ Tuyết: Bật" : "❄️ Tuyết: Tắt"; btnSnow.classList.toggle("active", snowEnabled); });
-  const btnSound = document.getElementById("btn-sound");
-  btnSound.addEventListener("click", () => { soundEnabled = !soundEnabled; btnSound.textContent = soundEnabled ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt"; btnSound.classList.toggle("active", soundEnabled); if (soundEnabled) sfxMove(); });
-
-  document.getElementById("chat-form").addEventListener("submit", async e => {
-    e.preventDefault(); if (!roomRef || !myColor) return;
-    const text = chatInputEl.value.trim(); if (!text) return; chatInputEl.value = "";
-    await roomRef.child("chat").push({ sender: getMyName(), text, at: Date.now() });
-  });
-
-  syncAccountUI();
+  try{const s=JSON.parse(localStorage.getItem("hp_acc")||"null");if(s?.id)setUser(s);}catch(e){}
+  renderAll();
 })();
 </script>
 </body>
