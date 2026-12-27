@@ -36,9 +36,9 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body { min-height: 100%; font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg-main); color: var(--text); overflow-x: hidden; }
+  html, body { min-height: 100%; font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg-main); color: var(--text); overflow-x: clip; }
   #snow-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
-  .app-layout { position: relative; z-index: 2; display: flex; min-height: 100vh; }
+  .app-layout { position: relative; z-index: 2; display: flex; min-height: 100vh; width: 100%; }
 
   .side-rail {
     width: 184px; flex-shrink: 0; background: var(--rail-bg); border-right: 1px solid var(--border);
@@ -67,96 +67,65 @@
   .rail-user-name { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rail-user-id { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); }
 
-  /* Admin 7-color sparkle + blazing red flame effect */
   .admin-name-fx {
-    position: relative;
-    display: inline-block;
-    padding-right: 16px;
-    font-weight: 900;
+    position: relative; display: inline-block; padding-right: 16px; font-weight: 900;
     background: linear-gradient(90deg, #ff2a2a, #ff9900, #ffee00, #22ff88, #00d2ff, #9d4edd, #ff2a85, #ff2a2a);
-    background-size: 280% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
+    background-size: 280% 100%; -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
     animation: adminRainbowShift 2.2s linear infinite, adminFlamePulse 1.1s ease-in-out infinite alternate;
     filter: drop-shadow(0 0 6px rgba(255, 45, 20, 0.92)) drop-shadow(0 -4px 9px rgba(255, 20, 20, 0.78));
-    text-shadow: 0 0 10px rgba(255, 50, 20, 0.45);
   }
   .admin-name-fx::after {
-    content: "✦";
-    position: absolute;
-    right: 1px;
-    top: -4px;
-    font-size: 11px;
-    color: #fff6b3;
-    -webkit-text-fill-color: #fff6b3;
+    content: "✦"; position: absolute; right: 1px; top: -4px; font-size: 11px;
+    color: #fff6b3; -webkit-text-fill-color: #fff6b3;
     text-shadow: 0 0 8px #ff3b1f, 0 0 14px #ffae00;
     animation: adminSparkle 0.9s ease-in-out infinite alternate;
   }
-  body.low-fx .admin-name-fx {
-    filter: none;
-    text-shadow: 0 0 8px rgba(255, 40, 20, 0.85);
-  }
-  @keyframes adminRainbowShift {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 280% 50%; }
-  }
+  body.low-fx .admin-name-fx { filter: none; text-shadow: 0 0 8px rgba(255, 40, 20, 0.85); }
+  @keyframes adminRainbowShift { 0% { background-position: 0% 50%; } 100% { background-position: 280% 50%; } }
   @keyframes adminFlamePulse {
     0% { filter: drop-shadow(0 0 5px rgba(255, 30, 15, 0.85)) drop-shadow(0 -3px 7px rgba(220, 20, 20, 0.7)); }
     100% { filter: drop-shadow(0 0 10px rgba(255, 70, 25, 1)) drop-shadow(0 -7px 14px rgba(255, 25, 0, 0.95)); }
   }
-  @keyframes adminSparkle {
-    0% { transform: scale(0.75) rotate(0deg); opacity: 0.65; }
-    100% { transform: scale(1.25) rotate(35deg); opacity: 1; }
-  }
+  @keyframes adminSparkle { 0% { transform: scale(0.75) rotate(0deg); opacity: 0.65; } 100% { transform: scale(1.25) rotate(35deg); opacity: 1; } }
 
   .elo-pill {
-    display: inline-flex; align-items: center; gap: 4px;
-    font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 800;
-    padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #ffd0c9;
+    display: inline-flex; align-items: center; gap: 4px; font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); color: #ffd0c9; flex-shrink: 0;
   }
   .elo-pill.admin {
     background: linear-gradient(90deg, rgba(255,35,20,0.28), rgba(255,140,0,0.22));
-    border: 1px solid rgba(255,85,50,0.65);
-    color: #fff2b2;
+    border: 1px solid rgba(255,85,50,0.65); color: #fff2b2;
     text-shadow: 0 0 8px rgba(255, 45, 15, 0.95);
   }
 
   .mobile-topbar { display: none; align-items: center; justify-content: space-between; background: var(--rail-bg); border-bottom: 1px solid var(--border); padding: 10px 14px; position: sticky; top: 0; z-index: 25; }
   .mobile-nav { display: none; }
 
-  @media (max-width: 860px) {
-    .side-rail { display: none; }
-    .mobile-topbar { display: flex; }
-    .app-layout { flex-direction: column; padding-bottom: 68px; }
-    .mobile-nav { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; bottom: 0; left: 0; right: 0; background: var(--rail-bg); border-top: 1px solid var(--border); z-index: 30; padding: 4px; }
-    .mobile-nav button { border: none; background: transparent; color: var(--text-soft); padding: 8px 4px; font-size: 11.5px; font-weight: 700; border-radius: 6px; cursor: pointer; }
-    .mobile-nav button.active { background: rgba(184, 58, 45, 0.24); color: #ffb3a8; }
-  }
-
-  .workspace { flex: 1; padding: 18px 20px; max-width: 1240px; margin: 0 auto; width: 100%; }
+  .workspace { flex: 1; padding: 18px 20px; max-width: 1240px; margin: 0 auto; width: 100%; min-width: 0; }
   .play-grid { display: grid; grid-template-columns: minmax(0, 1fr) 392px; gap: 22px; align-items: start; }
   .play-grid.lobby-center { grid-template-columns: minmax(0, 540px); justify-content: center; }
+  .play-grid > div { min-width: 0; }
   @media (max-width: 1020px) { .play-grid { grid-template-columns: 1fr; } }
 
-  .board-wrap { display: none; flex-direction: column; gap: 7px; scroll-margin-top: 16px; }
+  .board-wrap { display: none; flex-direction: column; gap: 7px; scroll-margin-top: 16px; min-width: 0; width: 100%; }
   .board-wrap.visible { display: flex; }
 
-  .player-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg-panel); border-radius: 6px; padding: 7px 12px; border: 1px solid var(--border); }
-  .player-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .player-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg-panel); border-radius: 6px; padding: 7px 12px; border: 1px solid var(--border); min-width: 0; width: 100%; }
+  .player-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; }
   .p-avatar { width: 34px; height: 34px; border-radius: 5px; display: grid; place-items: center; font-size: 18px; font-weight: 800; flex-shrink: 0; }
   .p-avatar.w { background: #f4f2ec; color: #191815; }
   .p-avatar.b { background: #141311; color: #f4f2ec; border: 1px solid rgba(255,255,255,0.2); }
   .p-name { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .p-caps { font-size: 12px; color: var(--muted); min-height: 15px; letter-spacing: 1px; }
+  .p-caps { font-size: 12px; color: var(--muted); min-height: 15px; letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .player-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
   .code-badge { display: none; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 5px; background: rgba(184, 58, 45, 0.22); border: 1px solid rgba(207, 75, 60, 0.65); color: #ffd0c9; font-size: 12px; font-weight: 700; cursor: pointer; }
   .code-badge.visible { display: inline-flex; }
   .code-badge code { font-family: "JetBrains Mono", monospace; font-size: 13.5px; letter-spacing: 0.14em; color: #fff; }
 
-  .clock-pill { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 800; padding: 5px 10px; border-radius: 5px; background: #191816; color: var(--muted); border: 1px solid var(--border); min-width: 74px; text-align: center; }
+  .clock-pill { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 800; padding: 5px 10px; border-radius: 5px; background: #191816; color: var(--muted); border: 1px solid var(--border); min-width: 74px; text-align: center; flex-shrink: 0; }
   .clock-pill.active { background: #ffffff; color: #161512; }
 
   .board-box {
@@ -187,10 +156,8 @@
 
   .drag-ghost {
     position: fixed; width: 82px; height: 82px; z-index: 90; pointer-events: none;
-    transform: translate(-50%, -58%) scale(1.16);
-    filter: drop-shadow(0 14px 20px rgba(0,0,0,0.58));
+    transform: translate(-50%, -58%) scale(1.16); filter: drop-shadow(0 14px 20px rgba(0,0,0,0.58));
   }
-
   .flying-piece {
     position: absolute; width: 12.5%; height: 12.5%; z-index: 12; pointer-events: none;
     display: flex; align-items: center; justify-content: center;
@@ -199,7 +166,6 @@
     filter: drop-shadow(0 8px 12px rgba(0,0,0,0.44));
   }
   .flying-piece.go { transform: translate3d(var(--tx1, 0px), var(--ty1, 0px), 0) scale(1); }
-
   #fx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
 
   .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 12px; }
@@ -251,6 +217,77 @@
   .promo-btn:hover { border-color: var(--accent-hover); }
   .view-section { display: none; }
   .view-section.active { display: block; }
+
+  @media (max-width: 860px) {
+    .side-rail { display: none; }
+    .mobile-topbar { display: flex; gap: 6px; padding: 8px 10px; }
+    .mobile-topbar .rail-logo-text { font-size: 16px; }
+    .mobile-topbar .btn-sm { padding: 5px 7px; font-size: 11px; }
+    .mobile-topbar .elo-pill { font-size: 10px; padding: 2px 6px; text-align: center; line-height: 1.15; }
+
+    .app-layout {
+      flex-direction: column;
+      max-width: 100vw;
+      overflow-x: clip;
+      padding-bottom: calc(122px + env(safe-area-inset-bottom));
+    }
+    .workspace {
+      width: 100%;
+      max-width: 100vw;
+      padding: 10px 8px;
+      overflow-x: clip;
+    }
+    .play-grid,
+    .play-grid > div,
+    .board-wrap {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+    .player-bar {
+      padding: 6px 8px;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .player-left { gap: 6px; }
+    .p-avatar { width: 28px; height: 28px; font-size: 14px; }
+    .p-name { font-size: 12.5px; }
+    .player-right { gap: 4px; }
+    .code-badge { padding: 3px 6px; font-size: 10.5px; gap: 4px; }
+    .code-badge code { font-size: 11px; letter-spacing: 0.06em; }
+    .clock-pill { min-width: 52px; padding: 4px 6px; font-size: 11px; }
+
+    .board-box {
+      width: 100%;
+      max-width: min(100%, calc(100dvh - 330px));
+      aspect-ratio: 1 / 1;
+    }
+    .sq-r, .sq-f { font-size: 9px; }
+
+    #game-controls.row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    #game-controls .btn-accent { grid-column: 1 / -1; }
+
+    .mobile-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--rail-bg);
+      border-top: 1px solid var(--border);
+      z-index: 40;
+      padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    }
+    .mobile-nav button {
+      border: none; background: transparent; color: var(--text-soft);
+      padding: 7px 2px; font-size: 11px; font-weight: 700; border-radius: 6px;
+      cursor: pointer; white-space: nowrap;
+    }
+    .mobile-nav button.active { background: rgba(184, 58, 45, 0.24); color: #ffb3a8; }
+  }
 </style>
 </head>
 <body>
@@ -261,7 +298,7 @@
     <svg viewBox="0 0 36 36"><rect width="36" height="36" rx="7" fill="#b83a2d"/><path d="M18 7l3 5-2 2 5 6-2 4h-12l-2-4 5-6-2-2 3-5z" fill="#fff"/></svg>
     <div class="rail-logo-text">HP<span>.com</span></div>
   </div>
-  <div style="display:flex;gap:6px;align-items:center">
+  <div style="display:flex;gap:5px;align-items:center;flex-shrink:0">
     <span class="elo-pill" id="m-elo">300 Elo</span>
     <button class="btn btn-sm" id="m-snow" type="button">❄️</button>
     <button class="btn btn-sm" id="m-sound" type="button">🔊</button>
@@ -310,8 +347,8 @@
           <div class="player-bar">
             <div class="player-left">
               <div class="p-avatar b" id="top-avatar">♚</div>
-              <div>
-                <div style="display:flex;align-items:center;gap:6px">
+              <div style="min-width:0">
+                <div style="display:flex;align-items:center;gap:6px;min-width:0">
                   <div class="p-name" id="top-name">Đen</div>
                   <span class="elo-pill" id="top-elo">300</span>
                 </div>
@@ -335,8 +372,8 @@
           <div class="player-bar">
             <div class="player-left">
               <div class="p-avatar w" id="bot-avatar">♔</div>
-              <div>
-                <div style="display:flex;align-items:center;gap:6px">
+              <div style="min-width:0">
+                <div style="display:flex;align-items:center;gap:6px;min-width:0">
                   <div class="p-name" id="bot-name">Trắng</div>
                   <span class="elo-pill" id="bot-elo">300</span>
                 </div>
@@ -520,8 +557,8 @@
 
   const ADMIN_CREDS = { username: "admin", pass: "Phuc2009.?", secCode: "200985" };
   const BASE_ELO = 300;
+  const SETTLED_GAMES_KEY = "hp_settled_games_v1";
 
-  // Tự giảm hiệu ứng nặng trên thiết bị cấu hình thấp / WebView cũ
   if ((navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4)) {
     document.body.classList.add("low-fx");
   }
@@ -537,7 +574,16 @@
   const roomChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("hp_chess_rooms_v1") : null;
   const LOCAL_ROOMS_KEY = "hp_local_rooms_v1";
   const loadLocalRooms = () => { try { return JSON.parse(localStorage.getItem(LOCAL_ROOMS_KEY) || "{}"); } catch { return {}; } };
-  const saveLocalRooms = (obj) => { try { localStorage.setItem(LOCAL_ROOMS_KEY, JSON.stringify(obj)); } catch {} };
+  const saveLocalRooms = (obj) => {
+    try {
+      const keys = Object.keys(obj);
+      if (keys.length > 20) {
+        keys.sort((a,b) => (obj[a]?.createdAt||0) - (obj[b]?.createdAt||0))
+            .slice(0, keys.length - 20).forEach(k => delete obj[k]);
+      }
+      localStorage.setItem(LOCAL_ROOMS_KEY, JSON.stringify(obj));
+    } catch {}
+  };
 
   async function ensureFirebaseAuth() {
     if (!auth) return false;
@@ -579,7 +625,7 @@
     return `<svg class="piece-svg" viewBox="0 0 45 45">${g[type]||""}</svg>`;
   }
 
-  let soundEnabled = true, snowEnabled = true, selectedMinutes = 10, eloSettled = false;
+  let soundEnabled = true, snowEnabled = true, selectedMinutes = 10, eloSettled = false, suppressNextClick = false;
   function beep(freq, dur=0.07, type="triangle", gain=0.1) {
     if (!soundEnabled) return;
     try {
@@ -618,14 +664,33 @@
     return Math.round(K * (score - expected));
   }
 
-  function applyMatchElo(winner, oppElo = 800) {
+  function getOpponentElo(myCol) {
+    if (mode === "online") {
+      const oppCol = myCol === "w" ? "b" : "w";
+      const opp = window._roomPlayers?.[oppCol];
+      if (!opp || opp.elo === "∞" || isAdmPlayer(opp)) return 800;
+      return Number(opp.elo) || 800;
+    }
+    if (mode === "ai") {
+      const depth = Number(document.getElementById("ai-depth").value) || 2;
+      return depth === 1 ? 400 : (depth === 3 ? 1300 : 800);
+    }
+    return 800;
+  }
+
+  function applyMatchElo(winner, oppEloOverride = null) {
     if (eloSettled) return;
+    const matchKey = `${mode || "local"}_${roomCode || "solo"}_${game.gameId || "g0"}_${game.movesSan.length}_${game.status}`;
+    const settledSet = new Set(JSON.parse(localStorage.getItem(SETTLED_GAMES_KEY) || "[]"));
+    if (settledSet.has(matchKey)) { eloSettled = true; return; }
+
     eloSettled = true;
+    settledSet.add(matchKey);
+    localStorage.setItem(SETTLED_GAMES_KEY, JSON.stringify([...settledSet].slice(-60)));
+
     const myCol = mode === "online" ? myColor : (mode === "ai" ? document.getElementById("ai-side").value : "w");
-    let score = 0.5;
-    if (winner === "draw") score = 0.5;
-    else if (winner === myCol) score = 1;
-    else score = 0;
+    const oppElo = oppEloOverride ?? getOpponentElo(myCol);
+    const score = winner === "draw" ? 0.5 : (winner === myCol ? 1 : 0);
 
     if (currentUser && isAdminUser(currentUser)) {
       document.getElementById("elo-delta-text").textContent = "Elo Admin: ∞ (Vô hạn)";
@@ -664,6 +729,7 @@
   function initGame(mins = selectedMinutes) {
     const sec = mins > 0 ? mins * 60 : null;
     return {
+      gameId: `gm_${Date.now()}_${Math.random().toString(36).slice(2,6)}`,
       board:[["br","bn","bb","bq","bk","bb","bn","br"],["bp","bp","bp","bp","bp","bp","bp","bp"],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],["wp","wp","wp","wp","wp","wp","wp","wp"],["wr","wn","wb","wq","wk","wb","wn","wr"]],
       turn:"w", castling:{wK:true,wQ:true,bK:true,bQ:true}, enPassant:null, lastMove:null, captured:{w:[],b:[]}, movesSan:[], status:"playing", winner:null, statusText:"Lượt của Trắng", undoStack:[],
       timeLimitMin: mins, clocks:{w:sec, b:sec}, lastTickAt: Date.now()
@@ -823,7 +889,7 @@
         const w = game.turn === "w" ? "b" : "w";
         game.status = "timeout"; game.winner = w;
         game.statusText = `Hết giờ! ${w === "w" ? "Trắng" : "Đen"} thắng!`;
-        applyMatchElo(w, 800);
+        applyMatchElo(w);
         syncRoomGame(game);
       }
       renderClocksOnly();
@@ -885,6 +951,7 @@
     if(roomRef&&roomL)roomRef.child("game").off("value",roomL);
     if(roomRef&&chatL)roomRef.child("chat").off("child_added",chatL);
     if(roomRef&&drawL)roomRef.child("drawOffer").off("value",drawL);
+    if(roomRef&&myColor&&!useLocalRoomFallback){roomRef.child(`players/${myColor}`).onDisconnect().cancel().catch(()=>{});}
     roomRef=null;roomCode=null;myColor=null;window._roomPlayers=null;seenChatIds.clear();
     document.getElementById("board-code-chip").classList.remove("visible");
     document.getElementById("chat-input").disabled=true; document.getElementById("chat-send").disabled=true;
@@ -894,8 +961,8 @@
     const adm = isAdminUser(currentUser);
     return { uid: actorUid(), name: myName(), username: currentUser?.username || "", elo: adm ? "∞" : (currentUser?.elo ?? guestElo), isAdmin: adm };
   }
-  function serGame(g){return{board:g.board.map(r=>r.map(x=>x||"")),turn:g.turn,castling:g.castling,enPassant:g.enPassant,lastMove:g.lastMove,captured:g.captured,movesSan:g.movesSan,status:g.status,winner:g.winner,statusText:g.statusText,timeLimitMin:g.timeLimitMin,clocks:g.clocks,lastTickAt:g.lastTickAt||Date.now()};}
-  function deserGame(raw){if(!raw?.board)return initGame(selectedMinutes);return{board:raw.board.map(r=>Array.from({length:8},(_,c)=>r[c]||null)),turn:raw.turn||"w",castling:raw.castling||{wK:true,wQ:true,bK:true,bQ:true},enPassant:raw.enPassant||null,lastMove:raw.lastMove||null,captured:{w:raw.captured?.w||[],b:raw.captured?.b||[]},movesSan:raw.movesSan||[],status:raw.status||"playing",winner:raw.winner||null,statusText:raw.statusText||"Lượt của Trắng",undoStack:[],timeLimitMin:raw.timeLimitMin??selectedMinutes,clocks:raw.clocks||{w:null,b:null},lastTickAt:raw.lastTickAt||Date.now()};}
+  function serGame(g){return{gameId:g.gameId,board:g.board.map(r=>r.map(x=>x||"")),turn:g.turn,castling:g.castling,enPassant:g.enPassant,lastMove:g.lastMove,captured:g.captured,movesSan:g.movesSan,status:g.status,winner:g.winner,statusText:g.statusText,timeLimitMin:g.timeLimitMin,clocks:g.clocks,lastTickAt:g.lastTickAt||Date.now()};}
+  function deserGame(raw){if(!raw?.board)return initGame(selectedMinutes);return{gameId:raw.gameId||"legacy",board:raw.board.map(r=>Array.from({length:8},(_,c)=>r[c]||null)),turn:raw.turn||"w",castling:raw.castling||{wK:true,wQ:true,bK:true,bQ:true},enPassant:raw.enPassant||null,lastMove:raw.lastMove||null,captured:{w:raw.captured?.w||[],b:raw.captured?.b||[]},movesSan:raw.movesSan||[],status:raw.status||"playing",winner:raw.winner||null,statusText:raw.statusText||"Lượt của Trắng",undoStack:[],timeLimitMin:raw.timeLimitMin??selectedMinutes,clocks:raw.clocks||{w:null,b:null},lastTickAt:raw.lastTickAt||Date.now()};}
 
   function applyRemoteRoomSnapshot(roomData) {
     if (!roomData) return;
@@ -911,7 +978,7 @@
         animateMovePiece(next.board[next.lastMove.to[0]]?.[next.lastMove.to[1]], next.lastMove.from, next.lastMove.to);
       }
       game = next; sel = null; legals = []; renderAll();
-      if (game.status !== "playing" && game.winner) applyMatchElo(game.winner, 800);
+      if (game.status !== "playing" && game.winner) applyMatchElo(game.winner);
     }
   }
 
@@ -932,7 +999,7 @@
     if (mode !== "online" || !roomCode) return;
     if (useLocalRoomFallback || !roomRef) {
       const rooms = loadLocalRooms();
-      if (!rooms[roomCode]) rooms[roomCode] = { code: roomCode, players: { w: myPlayerPayload(), b: null }, chat: [] };
+      if (!rooms[roomCode]) rooms[roomCode] = { code: roomCode, createdAt: Date.now(), players: { w: myPlayerPayload(), b: null }, chat: [] };
       rooms[roomCode].game = serGame(g);
       delete rooms[roomCode].drawOffer;
       saveLocalRooms(rooms);
@@ -995,6 +1062,7 @@
     }
 
     roomRef = db.ref(`hp_rooms/${code}`);
+    roomRef.child(`players/${col}`).onDisconnect().remove().catch(()=>{});
     roomRef.child("players").on("value", s => { window._roomPlayers = s.val() || {}; updateBoardPlayersMeta(); });
     roomL = roomRef.child("game").on("value", s => {
       if (!s.exists()) return;
@@ -1004,7 +1072,7 @@
         animateMovePiece(next.board[next.lastMove.to[0]]?.[next.lastMove.to[1]], next.lastMove.from, next.lastMove.to);
       }
       game = next; sel = null; legals = []; renderAll();
-      if (game.status !== "playing" && game.winner) applyMatchElo(game.winner, 800);
+      if (game.status !== "playing" && game.winner) applyMatchElo(game.winner);
     });
     drawL = roomRef.child("drawOffer").on("value", s => {
       const d = s.val();
@@ -1103,11 +1171,7 @@
     if(!skipSlide) animateMovePiece(movingPiece,m.from,m.to);
     beep(isCap?210:310, 0.08, isCap?"sawtooth":"triangle", 0.11);
     renderAll();
-    if(game.status!=="playing"&&game.winner){
-      const depth=Number(document.getElementById("ai-depth").value)||2;
-      const aiElo = depth===1?400:(depth===3?1300:800);
-      applyMatchElo(game.winner, mode==="ai"?aiElo:800);
-    }
+    if(game.status!=="playing"&&game.winner) applyMatchElo(game.winner);
     syncRoomGame(game);
     schedAi();
   }
@@ -1132,12 +1196,19 @@
   window.addEventListener("pointerup", e => {
     if (!dragState) return; const st = dragState; dragState = null; clearDragVisual();
     const target = sqFromPoint(e.clientX, e.clientY);
-    if (st.moved && target) { const hit = st.legals.find(m => m.to[0] === target[0] && m.to[1] === target[1]); if (hit) { sel = null; legals = []; if (hit.promotion) return openPromo(hit); return commit(hit, true); } }
+    if (st.moved) {
+      suppressNextClick = true;
+      setTimeout(() => { suppressNextClick = false; }, 60);
+      if (target) {
+        const hit = st.legals.find(m => m.to[0] === target[0] && m.to[1] === target[1]);
+        if (hit) { sel = null; legals = []; if (hit.promotion) return openPromo(hit); return commit(hit, true); }
+      }
+    }
     sel = st.from; legals = st.legals; renderBoard();
   });
 
   function onSqClick(r,c){
-    if(pendingPromo)return;
+    if(suppressNextClick || pendingPromo)return;
     if(sel){const hit=legals.find(m=>m.to[0]===r&&m.to[1]===c);if(hit){if(hit.promotion)return openPromo(hit);return commit(hit);}}
     const p=game.board[r][c]; if(p&&canCtrl(p[0])){sel=[r,c];legals=legalSq(game,r,c);}else{sel=null;legals=[];}
     renderBoard();
@@ -1248,11 +1319,11 @@
   document.getElementById("btn-draw").onclick = ()=>{
     if(game.status!=="playing")return;
     if(mode==="online"&&roomCode){syncRoomDrawOffer({from:myColor,at:Date.now()});game.statusText="Đã gửi đề nghị hòa...";renderClocksOnly();return;}
-    game.status="draw";game.winner="draw";game.statusText="Hòa cờ theo thỏa thuận!";renderAll();applyMatchElo("draw", 800);
+    game.status="draw";game.winner="draw";game.statusText="Hòa cờ theo thỏa thuận!";renderAll();applyMatchElo("draw");
   };
-  document.getElementById("btn-accept-draw").onclick = ()=>{document.getElementById("draw-offer-box").style.display="none";game.status="draw";game.winner="draw";game.statusText="Hòa cờ theo thỏa thuận!";renderAll();applyMatchElo("draw", 800);syncRoomGame(game);};
+  document.getElementById("btn-accept-draw").onclick = ()=>{document.getElementById("draw-offer-box").style.display="none";game.status="draw";game.winner="draw";game.statusText="Hòa cờ theo thỏa thuận!";renderAll();applyMatchElo("draw");syncRoomGame(game);};
   document.getElementById("btn-decline-draw").onclick = ()=>{document.getElementById("draw-offer-box").style.display="none";syncRoomDrawOffer(null);};
-  document.getElementById("btn-resign").onclick = ()=>{if(game.status!=="playing")return;const l=mode==="online"?myColor:game.turn,w=l==="w"?"b":"w";game.status="resigned";game.winner=w;game.statusText=`${l==="w"?"Trắng":"Đen"} đầu hàng. ${w==="w"?"Trắng":"Đen"} thắng!`;renderAll();applyMatchElo(w, 800);syncRoomGame(game);};
+  document.getElementById("btn-resign").onclick = ()=>{if(game.status!=="playing")return;const l=mode==="online"?myColor:game.turn,w=l==="w"?"b":"w";game.status="resigned";game.winner=w;game.statusText=`${l==="w"?"Trắng":"Đen"} đầu hàng. ${w==="w"?"Trắng":"Đen"} thắng!`;renderAll();applyMatchElo(w);syncRoomGame(game);};
   document.getElementById("btn-exit-board").onclick = exitBoardToLobby;
   document.getElementById("btn-flip").onclick = ()=>{flipped=!flipped;renderAll();};
   document.getElementById("board-code-chip").onclick = ()=>{if(roomCode)navigator.clipboard?.writeText(roomCode).catch(()=>{});};
@@ -1330,8 +1401,21 @@
   document.getElementById("btn-google-login").onclick = async () => {
     if (!onlineReady || !auth) return alert("Chưa tải được Firebase Auth.");
     const provider = new firebase.auth.GoogleAuthProvider();
-    try { const res = await auth.signInWithPopup(provider); if (res.user) { const id = gen6(); setUser({ id, username: normU((res.user.email||"user").split("@")[0])||("u"+id), displayName: res.user.displayName||"Google User", elo: BASE_ELO, isAdmin: false, provider:"google" }); authModal.classList.remove("open"); } }
-    catch (err) { alert("Đăng nhập Google thất bại: " + (err.message||err.code)); }
+    try {
+      const res = await auth.signInWithPopup(provider);
+      if (res.user) {
+        const uidHash = Array.from(res.user.uid).reduce((acc, ch) => ((acc * 31 + ch.charCodeAt(0)) % 900000), 100000);
+        const id = String(uidHash).padStart(6, "0");
+        const accounts = JSON.parse(localStorage.getItem("hp_accounts") || "{}");
+        const uname = normU((res.user.email || "google").split("@")[0]) || ("g" + id);
+        const saved = accounts[uname];
+        const acc = { id, username: uname, displayName: res.user.displayName || "Google User", elo: saved?.elo ?? BASE_ELO, isAdmin: false, provider: "google" };
+        accounts[uname] = acc;
+        localStorage.setItem("hp_accounts", JSON.stringify(accounts));
+        setUser(acc);
+        authModal.classList.remove("open");
+      }
+    } catch (err) { alert("Đăng nhập Google thất bại: " + (err.message || err.code)); }
   };
   document.getElementById("btn-logout").onclick = ()=>{currentUser=null;localStorage.removeItem("hp_acc");location.reload();};
 
